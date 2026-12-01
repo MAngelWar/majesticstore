@@ -5,17 +5,18 @@
       "name": "S:P Little Knight — Secret Rare (1st Ed.)",
       "category": "cartas",
       "categoryLabel": "Cartas Sueltas",
-      "price": 0.5,
+      "price": 28.5,
       "stock": 3,
       "badge": "Competitivo",
       "brand": "Yu-Gi-Oh! TCG",
       "specs": {
-        "Categoría": "Cartas Sueltas",
-        "Garantía": "Original verificado"
+        "Estado": "Near Mint (NM)",
+        "Rareza": "Secret Rare",
+        "Idioma": "Inglés",
+        "Protección": "Incluye Toploader"
       },
       "description": "Staple de Extra Deck indispensable en el formato actual. Verificada original y enviada con doble protección.",
-      "image": "https://images.ygoprodeck.com/images/cards/29301450.jpg",
-      "visible": true
+      "image": "https://images.ygoprodeck.com/images/cards/29301450.jpg"
     },
     {
       "id": "ygo-card-02",
@@ -63,12 +64,13 @@
       "badge": "Sellado",
       "brand": "TCG Oficial",
       "specs": {
-        "Categoría": "Sobres y Sellados",
-        "Garantía": "Original verificado"
+        "Contenido": "9 cartas por sobre",
+        "Sellado": "Fábrica original",
+        "Garantía": "1 Foil por sobre",
+        "Idioma": "Inglés"
       },
       "description": "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
-      "image": "resources/1796154481027.jpg",
-      "visible": true
+      "image": "resources/cartas.jpg"
     },
     {
       "id": "seal-02",
@@ -80,12 +82,13 @@
       "badge": "Agotado",
       "brand": "Yu-Gi-Oh! TCG",
       "specs": {
-        "Categoría": "Sobres y Sellados",
-        "Garantía": "Original verificado"
+        "Contenido": "46 cartas + tapete guía",
+        "Sellado": "Caja original",
+        "Nivel": "Listo para jugar",
+        "Idioma": "Español"
       },
       "description": "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
-      "image": "resources/1796154583373.jpg",
-      "visible": true
+      "image": "resources/hero.jpg"
     },
     {
       "id": "slv-01",
@@ -220,7 +223,7 @@
       "label": "Cartas Sueltas",
       "badge": "Singles & Foil",
       "subtitle": "Staples competitivas, Secret Rares y cartas de colección.",
-      "image": "resources/1796154583373.jpg",
+      "image": "resources/cartas.jpg",
       "visible": true
     },
     {
@@ -228,7 +231,7 @@
       "label": "Sobres y Sellados",
       "badge": "Sellado Oficial",
       "subtitle": "Booster packs y decks preconstruidos sellados de fábrica.",
-      "image": "resources/1796154481027.jpg",
+      "image": "resources/hero.jpg",
       "visible": true
     },
     {
@@ -264,9 +267,10 @@
       "title": "Combo Competitivo: Forros Matte + Deckbox Magnético",
       "subtitle": "Llévate protección completa de torneo con 15% de descuento al armar tu combo esta semana.",
       "ctaText": "Ver Forros y Deckboxes",
-      "ctaUrl": "#catalogo",
+      "ctaUrl": "#cat:forros",
       "theme": "gold",
-      "image": "resources/deckboxes.jpg"
+      "image": "resources/deckboxes.jpg",
+      "openInNewTab": false
     },
     {
       "id": "bnr-2",
@@ -275,9 +279,10 @@
       "title": "Singles Verificadas & Quarter Century Secret Rare",
       "subtitle": "Ya disponibles S:P Little Knight, Ash Blossom y staples de formato en estado Near Mint.",
       "ctaText": "Explorar Cartas",
-      "ctaUrl": "#catalogo",
+      "ctaUrl": "#cat:cartas",
       "theme": "arcane",
-      "image": "resources/cartas.jpg"
+      "image": "resources/cartas.jpg",
+      "openInNewTab": false
     },
     {
       "id": "bnr-3",
@@ -288,7 +293,8 @@
       "ctaText": "Ver Publicaciones",
       "ctaUrl": "#publicaciones",
       "theme": "emerald",
-      "image": "resources/hero.jpg"
+      "image": "resources/hero.jpg",
+      "openInNewTab": false
     }
   ],
   "posts": [
@@ -454,5 +460,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-01T22:01:19.484Z"
-    }
+  "updatedAt": "2026-12-01T16:31:26.000Z"
+}
