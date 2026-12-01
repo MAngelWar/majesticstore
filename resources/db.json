@@ -5,18 +5,17 @@
       "name": "S:P Little Knight — Secret Rare (1st Ed.)",
       "category": "cartas",
       "categoryLabel": "Cartas Sueltas",
-      "price": 28.5,
+      "price": 0.5,
       "stock": 3,
       "badge": "Competitivo",
       "brand": "Yu-Gi-Oh! TCG",
       "specs": {
-        "Estado": "Near Mint (NM)",
-        "Rareza": "Secret Rare",
-        "Idioma": "Inglés",
-        "Protección": "Incluye Toploader"
+        "Categoría": "Cartas Sueltas",
+        "Garantía": "Original verificado"
       },
       "description": "Staple de Extra Deck indispensable en el formato actual. Verificada original y enviada con doble protección.",
-      "image": "https://images.ygoprodeck.com/images/cards/29301450.jpg"
+      "image": "https://images.ygoprodeck.com/images/cards/29301450.jpg",
+      "visible": true
     },
     {
       "id": "ygo-card-02",
@@ -64,13 +63,12 @@
       "badge": "Sellado",
       "brand": "TCG Oficial",
       "specs": {
-        "Contenido": "9 cartas por sobre",
-        "Sellado": "Fábrica original",
-        "Garantía": "1 Foil por sobre",
-        "Idioma": "Inglés"
+        "Categoría": "Sobres y Sellados",
+        "Garantía": "Original verificado"
       },
       "description": "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
-      "image": "resources/cartas.jpg"
+      "image": "resources/1796154481027.jpg",
+      "visible": true
     },
     {
       "id": "seal-02",
@@ -82,13 +80,12 @@
       "badge": "Agotado",
       "brand": "Yu-Gi-Oh! TCG",
       "specs": {
-        "Contenido": "46 cartas + tapete guía",
-        "Sellado": "Caja original",
-        "Nivel": "Listo para jugar",
-        "Idioma": "Español"
+        "Categoría": "Sobres y Sellados",
+        "Garantía": "Original verificado"
       },
       "description": "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
-      "image": "resources/hero.jpg"
+      "image": "resources/1796154583373.jpg",
+      "visible": true
     },
     {
       "id": "slv-01",
@@ -223,7 +220,7 @@
       "label": "Cartas Sueltas",
       "badge": "Singles & Foil",
       "subtitle": "Staples competitivas, Secret Rares y cartas de colección.",
-      "image": "resources/cartas.jpg",
+      "image": "resources/1796154583373.jpg",
       "visible": true
     },
     {
@@ -231,7 +228,7 @@
       "label": "Sobres y Sellados",
       "badge": "Sellado Oficial",
       "subtitle": "Booster packs y decks preconstruidos sellados de fábrica.",
-      "image": "resources/hero.jpg",
+      "image": "resources/1796154481027.jpg",
       "visible": true
     },
     {
@@ -457,5 +454,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-01T16:31:26.000Z"
-}
+  "updatedAt": "2026-12-01T22:01:19.484Z"
+    }
