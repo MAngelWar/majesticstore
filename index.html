@@ -140,7 +140,7 @@
   <header class="sticky top-0 z-40 glass-nav border-b border-obsidian-700/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#inicio" class="flex items-center gap-2 sm:gap-3 min-w-0 group">
-        <img src="resources/logo.jpg" alt="MAJESTIC Logo"
+        <img src="logo.jpg" alt="MAJESTIC Logo"
           width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl object-contain bg-black/80 p-0.5 border border-gold-500/40 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform" />
         <div class="leading-tight min-w-0">
           <span class="block text-base sm:text-lg font-extrabold tracking-wider text-white truncate">MAJESTIC</span>
@@ -197,7 +197,7 @@
     <!-- Hero Section -->
     <section id="inicio" class="relative overflow-hidden border-b border-obsidian-800">
       <div class="absolute inset-0">
-        <img src="resources/hero.jpg"
+        <img src="hero.jpg"
           alt="Exhibición de cartas TCG holográficas"
           class="w-full h-full object-cover opacity-35" />
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/80 to-obsidian-950/40"></div>
@@ -441,7 +441,7 @@
   <footer class="border-t border-obsidian-800 bg-obsidian-950 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
       <div class="flex items-center gap-3">
-        <img src="resources/logo.jpg" alt="MAJESTIC Logo" width="36" height="36" class="w-9 h-9 rounded-lg object-contain bg-black/80 p-0.5 border border-gold-500/30" />
+        <img src="logo.jpg" alt="MAJESTIC Logo" width="36" height="36" class="w-9 h-9 rounded-lg object-contain bg-black/80 p-0.5 border border-gold-500/30" />
         <span class="font-extrabold text-white tracking-wider">MAJESTIC</span>
         <span>·</span>
         <span>Comunidad y Tienda TCG</span>
@@ -601,7 +601,7 @@
       </div>
       <ol class="space-y-2.5 text-sm text-gray-300 list-decimal list-inside">
         <li>Crea un repositorio público en GitHub (por ejemplo, <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">majestic-tcg</code>).</li>
-        <li>Sube <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">index.html</code> en la raíz del repositorio junto con la carpeta <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">resources/</code> donde se almacenan en caché todas las imágenes.</li>
+        <li>Sube <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">index.html</code> en la raíz del repositorio junto con <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">publicaciones.html</code>, <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">db.json</code> y tus imágenes en la misma carpeta.</li>
         <li>Ve a <strong>Settings → Pages</strong>, selecciona la rama <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">main</code> y carpeta <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">/ (root)</code>.</li>
         <li>Personaliza el array <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">PRODUCTS</code> y tu número <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">WHATSAPP_NUMBER</code> dentro del script para actualizar precios o stock.</li>
       </ol>
@@ -671,7 +671,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-admin-reset-data" type="button" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-300">
-            Recargar resources/db.json
+            Recargar db.json
           </button>
           <button id="btn-admin-logout" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
             Cerrar sesión
@@ -712,7 +712,7 @@
     // Si completas estos datos aquí, todos los visitantes leerán el catálogo desde la nube.
     const DEFAULT_DB_CONFIG = {
       provider: "resources", // "resources" | "local" | "firebase" | "supabase"
-      resourcesPath: "resources/db.json",
+      resourcesPath: "db.json",
       firebaseUrl: "",   // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
       supabaseUrl: "",   // Ej: "https://xxxxx.supabase.co"
       supabaseKey: "",   // Anon public key de Supabase
@@ -720,12 +720,12 @@
     };
 
     const IMG = {
-      logo: "resources/logo.jpg",
-      hero: "resources/hero.jpg",
-      cartas: "resources/cartas.jpg",
-      forros: "resources/forros.jpg",
-      deckboxes: "resources/deckboxes.jpg",
-      accesorios: "resources/accesorios.jpg"
+      logo: "logo.jpg",
+      hero: "hero.jpg",
+      cartas: "cartas.jpg",
+      forros: "forros.jpg",
+      deckboxes: "deckboxes.jpg",
+      accesorios: "accesorios.jpg"
     };
 
     const PRODUCTS = [];
@@ -1653,7 +1653,7 @@
       const badge = document.getElementById("admin-db-status-badge");
       if (!badge) return;
       const isDirty = (() => { try { return localStorage.getItem("majestic_tcg_local_dirty") === "1"; } catch (e) { return false; } })();
-      const provLabel = dbConfig.provider === "resources" ? "resources/db.json" : dbConfig.provider === "firebase" ? "Firebase" : dbConfig.provider === "supabase" ? "Supabase" : "Local (IndexedDB)";
+      const provLabel = dbConfig.provider === "resources" ? "db.json" : dbConfig.provider === "firebase" ? "Firebase" : dbConfig.provider === "supabase" ? "Supabase" : "Local (IndexedDB)";
       if (dbSyncState.status === "syncing") {
         badge.textContent = `BD: Sincronizando (${provLabel})...`;
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300";
@@ -1661,7 +1661,7 @@
         badge.textContent = `BD: Error (${provLabel})`;
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 border border-rose-500/40 text-rose-300";
       } else if (dbConfig.provider === "resources") {
-        badge.textContent = isDirty ? "BD: resources/db.json (cambios sin exportar)" : "BD: resources/db.json";
+        badge.textContent = isDirty ? "BD: db.json (cambios sin exportar)" : "BD: db.json";
         badge.className = isDirty
           ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300"
           : "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300";
@@ -1753,7 +1753,7 @@
     }
 
     async function pullFromResourcesJson() {
-      const resPath = (dbConfig.resourcesPath || "resources/db.json").trim();
+      const resPath = (dbConfig.resourcesPath || "db.json").trim();
       try {
         const res = await fetch(resPath, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1762,7 +1762,7 @@
         updateDbStatusBadge();
         return { ok: true, data };
       } catch (err) {
-        return { ok: false, error: err.message || "No se pudo leer resources/db.json" };
+        return { ok: false, error: err.message || "No se pudo leer db.json" };
       }
     }
 
@@ -2627,7 +2627,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
               <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1">Proveedor de Base de Datos</label>
                 <select id="db-provider" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="resources" ${dbConfig.provider === 'resources' ? 'selected' : ''}>Archivo local en resources/db.json (Recomendado)</option>
+                  <option value="resources" ${dbConfig.provider === 'resources' ? 'selected' : ''}>Archivo local en db.json (junto al HTML) (Recomendado)</option>
                   <option value="local" ${dbConfig.provider === 'local' ? 'selected' : ''}>Solo navegador (IndexedDB + localStorage)</option>
                   <option value="firebase" ${dbConfig.provider === 'firebase' ? 'selected' : ''}>Firebase Realtime Database (Nube, sin SQL)</option>
                   <option value="supabase" ${dbConfig.provider === 'supabase' ? 'selected' : ''}>Supabase (PostgreSQL REST API)</option>
@@ -2636,15 +2636,15 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
 
               <div id="db-resources-fields" class="space-y-2.5 ${dbConfig.provider === 'resources' ? '' : 'hidden'}">
                 <label class="block text-xs font-semibold text-gray-300">Ruta del archivo JSON local</label>
-                <input id="db-resources-path" type="text" placeholder="resources/db.json" value="${dbConfig.resourcesPath || 'resources/db.json'}"
+                <input id="db-resources-path" type="text" placeholder="db.json" value="${dbConfig.resourcesPath || 'db.json'}"
                   class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                <p class="text-[11px] text-gray-400">Al abrir la tienda se carga automáticamente <code class="text-gold-400">resources/db.json</code>. Cuando edites algo en Admin, pulsa <strong>Guardar en resources/db.json</strong> para actualizar el archivo.</p>
+                <p class="text-[11px] text-gray-400">Al abrir la tienda se carga automáticamente <code class="text-gold-400">db.json</code>. Cuando edites algo en Admin, pulsa <strong>Guardar en db.json</strong> para actualizar el archivo.</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" id="btn-db-save-resources" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
-                    Guardar en resources/db.json
+                    Guardar en db.json
                   </button>
                   <button type="button" id="btn-db-reload-resources" class="px-3.5 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
-                    Recargar desde resources/db.json
+                    Recargar desde db.json
                   </button>
                 </div>
               </div>
@@ -2775,9 +2775,9 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           await saveToIndexedDB(res.data);
           updateDbStatusBadge();
           renderAdminTabContent();
-          showToast("Datos recargados desde resources/db.json");
+          showToast("Datos recargados desde db.json");
         } else {
-          showToast("No se pudo cargar resources/db.json: " + (res.error || ""), "error");
+          showToast("No se pudo cargar db.json: " + (res.error || ""), "error");
         }
       });
 
@@ -3174,7 +3174,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         e.preventDefault();
         dbConfig = {
           provider: document.getElementById("db-provider").value,
-          resourcesPath: (document.getElementById("db-resources-path")?.value || "resources/db.json").trim(),
+          resourcesPath: (document.getElementById("db-resources-path")?.value || "db.json").trim(),
           firebaseUrl: document.getElementById("db-firebase-url").value.trim(),
           supabaseUrl: document.getElementById("db-supabase-url").value.trim(),
           supabaseKey: document.getElementById("db-supabase-key").value.trim(),
@@ -3204,7 +3204,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           const res = await saveSnapshotToResourcesFile(getStoreSnapshot());
           if (res.ok) {
             renderAdminTabContent();
-            showToast(res.method === "picker" ? "Archivo resources/db.json guardado" : "Descargado db.json — colócalo en resources/db.json");
+            showToast(res.method === "picker" ? "Archivo db.json guardado" : "Descargado db.json — colócalo junto a index.html");
           }
         } else if (id === "btn-db-reload-resources") {
           const res = await pullFromResourcesJson();
@@ -3215,9 +3215,9 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             await saveToIndexedDB(res.data);
             updateDbStatusBadge();
             renderAdminTabContent();
-            showToast("Catálogo recargado desde resources/db.json");
+            showToast("Catálogo recargado desde db.json");
           } else {
-            showToast("No se pudo leer resources/db.json: " + (res.error || ""), "error");
+            showToast("No se pudo leer db.json: " + (res.error || ""), "error");
           }
         } else if (id === "btn-db-push") {
           if (dbConfig.provider === "local") {
