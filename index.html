@@ -6,6 +6,7 @@
   <title>MAJESTIC — Comunidad y Tienda TCG</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -698,6 +699,87 @@
       <div id="admin-tab-content" class="flex-1 overflow-y-auto p-5">
         <!-- Rendered by JS -->
       </div>
+    </div>
+  </div>
+
+  <!-- YDK + CDB Import Modal -->
+  <div id="ydk-import-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div id="ydk-import-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-xl rounded-3xl bg-obsidian-900 border border-obsidian-700 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-arcane-500/20 border border-arcane-500/40 flex items-center justify-center text-arcane-400">
+            <i data-lucide="file-up" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Importar Mazo (.ydk + .cdb)</h3>
+            <p class="text-xs text-gray-400">Crea productos automáticamente con info del .cdb e imagen desde internet</p>
+          </div>
+        </div>
+        <button id="btn-close-ydk-modal" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="ydk-import-form" class="space-y-3.5">
+        <div class="p-3.5 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-2">
+          <label class="block text-xs font-bold text-white">1. Archivo de mazo (.ydk)</label>
+          <input id="ydk-file-input" type="file" accept=".ydk,.txt" required
+            class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-obsidian-950 hover:file:bg-gold-400 cursor-pointer" />
+          <p id="ydk-file-summary" class="text-[11px] text-gray-400">Selecciona un archivo .ydk exportado de EDOPro / YGOPro / Master Duel.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-2">
+          <label class="block text-xs font-bold text-white">2. Base de datos de cartas (.cdb)</label>
+          <input id="cdb-file-input" type="file" accept=".cdb,.sqlite,.db"
+            class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-arcane-500 file:text-white hover:file:bg-arcane-400 cursor-pointer" />
+          <p id="cdb-file-summary" class="text-[11px] text-gray-400">Selecciona tu archivo <code class="text-gold-400">cards.cdb</code> para leer nombres, textos, ATK/DEF y tipos.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Precio base (USD)</label>
+            <input id="ydk-default-price" type="number" step="0.01" min="0" value="1.00" required
+              class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Etiqueta (Badge)</label>
+            <input id="ydk-default-badge" type="text" value="Single"
+              class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">Si ya existe</label>
+            <select id="ydk-duplicate-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
+              <option value="add_stock">Sumar stock</option>
+              <option value="skip">Omitir</option>
+              <option value="overwrite">Actualizar info</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+            <input id="ydk-visible" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500" />
+            <span>Publicar cartas al instante</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+            <input id="ydk-api-fallback" type="checkbox" checked class="w-4 h-4 rounded text-gold-500" />
+            <span>Respaldo online (YGOPRODeck) si falta en .cdb</span>
+          </label>
+        </div>
+
+        <p id="ydk-import-progress" class="hidden text-xs text-gold-400 font-semibold"></p>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" id="btn-cancel-ydk-modal" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-200">
+            Cancelar
+          </button>
+          <button type="submit" id="btn-submit-ydk-import" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Importar Cartas al Catálogo</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2176,6 +2258,17 @@
             </form>
 
             <div class="lg:col-span-2 space-y-3">
+              <div class="p-3.5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs">
+                  <span class="font-bold text-white block">Importar mazo Yu-Gi-Oh! (.ydk + .cdb)</span>
+                  <span class="text-gray-400">Crea publicaciones de cartas automáticamente con su info del .cdb e imagen online</span>
+                </div>
+                <button type="button" id="btn-open-ydk-import"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-arcane-500 hover:bg-arcane-400 text-white font-bold text-xs transition-colors">
+                  <i data-lucide="file-up" class="w-4 h-4"></i>
+                  <span>Importar .ydk</span>
+                </button>
+              </div>
               <form id="admin-rate-form" class="p-3.5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs">
                   <span class="font-bold text-white block">Tasa de cambio USD → CUP (elTOQUE)</span>
@@ -3266,8 +3359,327 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           copyTextFallback(sql);
         } else if (id === "btn-copy-dbcfg") {
           copyTextFallback("const DEFAULT_DB_CONFIG = " + JSON.stringify(dbConfig, null, 2) + ";");
+        } else if (id === "btn-open-ydk-import" || e.target.closest("#btn-open-ydk-import")) {
+          openYdkImportModal();
         }
       });
+
+      initYdkImporter();
+    }
+
+    const ydkImporter = {
+      parsedDeck: null, // Map<passcode, { count, sections: Set }>
+      cdbDb: null,
+      cdbFileName: "",
+      sqlPromise: null
+    };
+
+    function openYdkImportModal() {
+      const m = document.getElementById("ydk-import-modal");
+      if (!m) return;
+      const prog = document.getElementById("ydk-import-progress");
+      if (prog) prog.classList.add("hidden");
+      if (ydkImporter.cdbDb && ydkImporter.cdbFileName) {
+        document.getElementById("cdb-file-summary").textContent = `Base .cdb cargada en memoria: ${ydkImporter.cdbFileName}`;
+      }
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeYdkImportModal() {
+      const m = document.getElementById("ydk-import-modal");
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function parseYdkText(text) {
+      const lines = (text || "").split(/\r?\n/);
+      let section = "Main";
+      const map = new Map();
+      let total = 0;
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) continue;
+        if (line === "#main") { section = "Main"; continue; }
+        if (line === "#extra") { section = "Extra"; continue; }
+        if (line === "!side") { section = "Side"; continue; }
+        if (line.startsWith("#") || line.startsWith("!")) continue;
+        const code = line.replace(/[^0-9]/g, "");
+        if (!code) continue;
+        const idNum = parseInt(code, 10);
+        if (!idNum) continue;
+        total++;
+        if (!map.has(idNum)) map.set(idNum, { id: idNum, count: 0, sections: new Set() });
+        const entry = map.get(idNum);
+        entry.count += 1;
+        entry.sections.add(section);
+      }
+      return { map, total };
+    }
+
+    function decodeYgoType(t) {
+      const parts = [];
+      if (t & 0x1) parts.push("Monstruo");
+      if (t & 0x2) parts.push("Mágica");
+      if (t & 0x4) parts.push("Trampa");
+      if (t & 0x10) parts.push("Normal");
+      if (t & 0x20) parts.push("Efecto");
+      if (t & 0x40) parts.push("Fusión");
+      if (t & 0x80) parts.push("Ritual");
+      if (t & 0x2000) parts.push("Sincronía");
+      if (t & 0x800000) parts.push("Xyz");
+      if (t & 0x1000000) parts.push("Péndulo");
+      if (t & 0x4000000) parts.push("Enlace");
+      if (t & 0x1000) parts.push("Cantante");
+      if (t & 0x10000) parts.push("Juego Rápido");
+      if (t & 0x20000) parts.push("Continua");
+      if (t & 0x40000) parts.push("Equipo");
+      if (t & 0x80000) parts.push("Campo");
+      if (t & 0x100000) parts.push("Contraefecto");
+      return parts.join(" / ") || "Carta";
+    }
+
+    function decodeYgoAttr(a) {
+      const attrs = { 1: "TIERRA", 2: "AGUA", 4: "FUEGO", 8: "VIENTO", 16: "LUZ", 32: "OSCURIDAD", 64: "DIVINO" };
+      return attrs[a] || "";
+    }
+
+    function decodeYgoRace(r) {
+      const races = {
+        1: "Guerrero", 2: "Lanzador de Conjuros", 4: "Hada", 8: "Demonio", 16: "Zombi",
+        32: "Máquina", 64: "Aqua", 128: "Piro", 256: "Roca", 512: "Bestia Alada",
+        1024: "Planta", 2048: "Insecto", 4096: "Trueno", 8192: "Dragón", 16384: "Bestia",
+        32768: "Guerrero-Bestia", 65536: "Dinosaurio", 131072: "Pez", 262144: "Serpiente Marina",
+        524288: "Reptil", 1048576: "Psíquico", 2097152: "Bestia Divina", 4194304: "Dios Creador",
+        8388608: "Wyrm", 16777216: "Ciberso", 33554432: "Ilusión"
+      };
+      return races[r] || "";
+    }
+
+    async function getSqlJsInstance() {
+      if (typeof initSqlJs !== "function") {
+        throw new Error("No se cargó la librería sql.js para leer .cdb");
+      }
+      if (!ydkImporter.sqlPromise) {
+        ydkImporter.sqlPromise = initSqlJs({
+          locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/${file}`
+        });
+      }
+      return ydkImporter.sqlPromise;
+    }
+
+    function queryCardsFromCdb(db, ids) {
+      const result = new Map();
+      if (!db || ids.length === 0) return result;
+      const chunkSize = 200;
+      for (let i = 0; i < ids.length; i += chunkSize) {
+        const chunk = ids.slice(i, i + chunkSize);
+        const placeholders = chunk.map(() => "?").join(",");
+        const sql = `SELECT t.id, t.name, t.desc, d.type, d.atk, d.def, d.level, d.race, d.attribute
+                     FROM texts t LEFT JOIN datas d ON t.id = d.id
+                     WHERE t.id IN (${placeholders})`;
+        const stmt = db.prepare(sql);
+        stmt.bind(chunk);
+        while (stmt.step()) {
+          const row = stmt.getAsObject();
+          result.set(Number(row.id), row);
+        }
+        stmt.free();
+      }
+      return result;
+    }
+
+    async function fetchMissingFromYgoproApi(ids) {
+      const result = new Map();
+      if (ids.length === 0) return result;
+      const chunkSize = 40;
+      for (let i = 0; i < ids.length; i += chunkSize) {
+        const chunk = ids.slice(i, i + chunkSize);
+        try {
+          const res = await fetch(`https://db.ygoprodeck.com/api/v7/cardinfo.php?id=${chunk.join(",")}`);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (Array.isArray(json.data)) {
+            for (const c of json.data) {
+              result.set(Number(c.id), {
+                id: Number(c.id),
+                name: c.name,
+                desc: c.desc,
+                apiType: c.type,
+                apiAttr: c.attribute || "",
+                apiRace: c.race || "",
+                apiLevel: c.level ?? c.linkval ?? null,
+                apiAtk: c.atk ?? null,
+                apiDef: c.def ?? null
+              });
+            }
+          }
+        } catch (e) {}
+      }
+      return result;
+    }
+
+    function initYdkImporter() {
+      const btnClose = document.getElementById("btn-close-ydk-modal");
+      const btnCancel = document.getElementById("btn-cancel-ydk-modal");
+      const backdrop = document.getElementById("ydk-import-backdrop");
+      [btnClose, btnCancel, backdrop].forEach(el => {
+        if (el) el.addEventListener("click", closeYdkImportModal);
+      });
+
+      const ydkInput = document.getElementById("ydk-file-input");
+      if (ydkInput) {
+        ydkInput.addEventListener("change", async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const text = await file.text();
+          const parsed = parseYdkText(text);
+          ydkImporter.parsedDeck = parsed;
+          document.getElementById("ydk-file-summary").textContent =
+            `Detectadas ${parsed.map.size} cartas únicas (${parsed.total} copias en total) en ${file.name}.`;
+        });
+      }
+
+      const cdbInput = document.getElementById("cdb-file-input");
+      if (cdbInput) {
+        cdbInput.addEventListener("change", async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const summaryEl = document.getElementById("cdb-file-summary");
+          summaryEl.textContent = "Cargando base de datos .cdb...";
+          try {
+            const SQL = await getSqlJsInstance();
+            const buf = await file.arrayBuffer();
+            if (ydkImporter.cdbDb) ydkImporter.cdbDb.close();
+            ydkImporter.cdbDb = new SQL.Database(new Uint8Array(buf));
+            ydkImporter.cdbFileName = file.name;
+            summaryEl.textContent = `Base .cdb lista: ${file.name}`;
+            showToast(`Base .cdb cargada (${file.name})`);
+          } catch (err) {
+            summaryEl.textContent = "Error al leer .cdb: " + (err.message || err);
+            showToast("No se pudo abrir el archivo .cdb", "error");
+          }
+        });
+      }
+
+      const form = document.getElementById("ydk-import-form");
+      if (form) {
+        form.addEventListener("submit", async e => {
+          e.preventDefault();
+          if (!ydkImporter.parsedDeck || ydkImporter.parsedDeck.map.size === 0) {
+            showToast("Primero selecciona un archivo .ydk válido", "error");
+            return;
+          }
+          const prog = document.getElementById("ydk-import-progress");
+          const submitBtn = document.getElementById("btn-submit-ydk-import");
+          submitBtn.disabled = true;
+          prog.classList.remove("hidden");
+          prog.textContent = "Leyendo cartas del .cdb y preparando imágenes...";
+
+          try {
+            const entries = Array.from(ydkImporter.parsedDeck.map.values());
+            const ids = entries.map(x => x.id);
+            const cdbMap = queryCardsFromCdb(ydkImporter.cdbDb, ids);
+            const missingIds = ids.filter(id => !cdbMap.has(id));
+            let apiMap = new Map();
+            if (missingIds.length > 0 && document.getElementById("ydk-api-fallback").checked) {
+              prog.textContent = `Consultando ${missingIds.length} carta(s) faltante(s) en internet...`;
+              apiMap = await fetchMissingFromYgoproApi(missingIds);
+            }
+
+            const basePrice = parseFloat(document.getElementById("ydk-default-price").value) || 0;
+            const badge = document.getElementById("ydk-default-badge").value.trim() || "Single";
+            const dupMode = document.getElementById("ydk-duplicate-mode").value;
+            const isVisible = document.getElementById("ydk-visible").checked;
+
+            const catObj = adminState.categories.find(c => c.id === "cartas") || adminState.categories[0];
+            const catId = catObj ? catObj.id : "cartas";
+            const catLabel = catObj ? catObj.label : "Cartas Sueltas";
+
+            let created = 0;
+            let updated = 0;
+
+            for (const entry of entries) {
+              const id = entry.id;
+              const cdbRow = cdbMap.get(id);
+              const apiRow = apiMap.get(id);
+
+              const cardName = (cdbRow && cdbRow.name) || (apiRow && apiRow.name) || `Carta #${id}`;
+              const cardDesc = (cdbRow && cdbRow.desc) || (apiRow && apiRow.desc) || "Carta importada desde archivo .ydk.";
+              const specs = {
+                "Código": String(id),
+                "Sección YDK": Array.from(entry.sections).join(", "),
+                "Estado": "Near Mint (NM)"
+              };
+
+              if (cdbRow && cdbRow.type != null) {
+                specs["Tipo"] = decodeYgoType(Number(cdbRow.type));
+                const attr = decodeYgoAttr(Number(cdbRow.attribute));
+                const race = decodeYgoRace(Number(cdbRow.race));
+                if (attr) specs["Atributo"] = attr;
+                if (race) specs["Raza"] = race;
+                if (Number(cdbRow.type) & 0x1) {
+                  const lvl = Number(cdbRow.level) & 0xff;
+                  if (lvl) specs[(Number(cdbRow.type) & 0x4000000) ? "Link" : (Number(cdbRow.type) & 0x800000) ? "Rango" : "Nivel"] = String(lvl);
+                  const atkStr = Number(cdbRow.atk) === -2 ? "?" : String(cdbRow.atk);
+                  const defStr = (Number(cdbRow.type) & 0x4000000) ? "-" : (Number(cdbRow.def) === -2 ? "?" : String(cdbRow.def));
+                  specs["ATK / DEF"] = `${atkStr} / ${defStr}`;
+                }
+              } else if (apiRow) {
+                if (apiRow.apiType) specs["Tipo"] = apiRow.apiType;
+                if (apiRow.apiAttr) specs["Atributo"] = apiRow.apiAttr;
+                if (apiRow.apiRace) specs["Raza"] = apiRow.apiRace;
+                if (apiRow.apiLevel != null) specs["Nivel / Link"] = String(apiRow.apiLevel);
+                if (apiRow.apiAtk != null) specs["ATK / DEF"] = `${apiRow.apiAtk} / ${apiRow.apiDef ?? "-"}`;
+              }
+
+              const prodId = "ygo-" + id;
+              const existingIdx = PRODUCTS.findIndex(p => p.id === prodId || p.name.toLowerCase() === cardName.toLowerCase());
+              const cardObj = {
+                id: prodId,
+                name: cardName,
+                category: catId,
+                categoryLabel: catLabel,
+                price: basePrice,
+                stock: entry.count,
+                badge: badge,
+                brand: "Yu-Gi-Oh! TCG",
+                visible: isVisible,
+                specs: specs,
+                description: cardDesc,
+                image: `https://images.ygoprodeck.com/images/cards/${id}.jpg`
+              };
+
+              if (existingIdx >= 0) {
+                if (dupMode === "skip") continue;
+                if (dupMode === "add_stock") {
+                  PRODUCTS[existingIdx].stock = (Number(PRODUCTS[existingIdx].stock) || 0) + entry.count;
+                  updated++;
+                } else {
+                  PRODUCTS[existingIdx] = { ...PRODUCTS[existingIdx], ...cardObj };
+                  updated++;
+                }
+              } else {
+                PRODUCTS.unshift(cardObj);
+                created++;
+              }
+            }
+
+            persistAdminData();
+            renderProducts();
+            renderAdminTabContent();
+            closeYdkImportModal();
+            showToast(`Importación lista: ${created} nuevas, ${updated} actualizadas`);
+          } catch (err) {
+            showToast("Error al importar: " + (err.message || err), "error");
+          } finally {
+            submitBtn.disabled = false;
+            prog.classList.add("hidden");
+          }
+        });
+      }
     }
   </script>
 </body>
