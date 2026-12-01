@@ -152,7 +152,7 @@
         <a href="#catalogo" class="hover:text-gold-400 transition-colors">Catálogo</a>
         <a href="#categorias" class="hover:text-gold-400 transition-colors">Categorías</a>
         <a href="#nosotros" class="hover:text-gold-400 transition-colors">Comunidad</a>
-        <a href="#publicaciones" class="hover:text-gold-400 transition-colors">Publicaciones</a>
+        <a href="publicaciones.html" class="hover:text-gold-400 transition-colors">Publicaciones</a>
         <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
       </nav>
 
@@ -187,7 +187,7 @@
       <a href="#catalogo" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Catálogo completo</a>
       <a href="#categorias" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Categorías</a>
       <a href="#nosotros" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Comunidad y Torneos</a>
-      <a href="#publicaciones" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Publicaciones</a>
+      <a href="publicaciones.html" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Publicaciones</a>
       <a href="#faq" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Envíos y FAQ</a>
       <button id="btn-mobile-admin" type="button" class="w-full text-left py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gold-400 font-semibold">Panel Admin</button>
     </div>
@@ -372,11 +372,16 @@
     <section id="publicaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-obsidian-800">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-5">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl font-bold text-white">Publicaciones y Torneos</h2>
               <p class="text-sm text-gray-400 mt-0.5">Novedades, eventos locales y anuncios de la comunidad.</p>
             </div>
+            <a href="publicaciones.html"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-bold text-gold-400 transition-colors">
+              <span>Ver página de Publicaciones</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
           </div>
           <div id="public-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Rendered by JS -->
@@ -2309,7 +2314,8 @@
                 <select id="ab-cta-preset" class="w-full px-3 py-1.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-[11px] text-gray-300">
                   <option value="">-- Elegir destino rápido (opcional) --</option>
                   <option value="#catalogo">Ir al Catálogo completo (#catalogo)</option>
-                  <option value="#publicaciones">Ir a Publicaciones y Torneos (#publicaciones)</option>
+                  <option value="publicaciones.html">Ir a Página de Publicaciones (publicaciones.html)</option>
+                  <option value="#publicaciones">Ir a sección Publicaciones (#publicaciones)</option>
                   ${adminState.categories.map(c => `<option value="#cat:${c.id}">Filtrar categoría: ${c.label} (#cat:${c.id})</option>`).join("")}
                   <option value="https://wa.me/${WHATSAPP_NUMBER}">Abrir WhatsApp de la tienda</option>
                 </select>
