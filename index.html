@@ -40,13 +40,70 @@
     };
   </script>
   <style>
+    :root {
+      --bg-body: #07080d;
+      --bg-surface: #0d0f17;
+      --bg-card: #141724;
+      --bg-elevated: #1d2133;
+      --border-color: #1d2133;
+      --text-primary: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-primary: #d4af37;
+      --accent-secondary: #8b5cf6;
+      --accent-text: #07080d;
+    }
     body {
-      background-color: #07080d;
-      color: #f3f4f6;
+      background-color: var(--bg-body) !important;
+      color: var(--text-primary) !important;
       font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    /* Dynamic Theme Token Overrides */
+    .bg-obsidian-950, .bg-obsidian-950\/70, .bg-obsidian-950\/80, .bg-obsidian-950\/85 { background-color: var(--bg-body) !important; }
+    .bg-obsidian-900, .bg-obsidian-900\/90, .bg-obsidian-900\/50 { background-color: var(--bg-surface) !important; }
+    .bg-obsidian-800, .bg-obsidian-800\/90, .bg-obsidian-800\/80, .bg-obsidian-800\/70, .bg-obsidian-800\/60 { background-color: var(--bg-card) !important; }
+    .bg-obsidian-700 { background-color: var(--bg-elevated) !important; }
+    .border-obsidian-800, .border-obsidian-700, .border-obsidian-700\/80, .border-obsidian-700\/70, .border-obsidian-600, .border-obsidian-600\/80 { border-color: var(--border-color) !important; }
+    .text-white, .text-gray-100, .text-gray-200 { color: var(--text-primary) !important; }
+    .text-gray-300, .text-gray-400, .text-gray-500 { color: var(--text-muted) !important; }
+    .text-gold-400, .text-gold-300 { color: var(--accent-primary) !important; }
+    .bg-gold-500 { background-color: var(--accent-primary) !important; color: var(--accent-text) !important; }
+    .bg-gold-500:hover, .hover\:bg-gold-400:hover { filter: brightness(1.08); }
+    .border-gold-500\/30, .border-gold-500\/40, .border-gold-500\/50, .focus\:border-gold-500:focus { border-color: var(--accent-primary) !important; }
+    .text-arcane-400 { color: var(--accent-secondary) !important; }
+    .bg-arcane-500 { background-color: var(--accent-secondary) !important; }
+
+    /* Frutiger Aero Special Glossy Glass Mode */
+    body.theme-aero {
+      background: linear-gradient(160deg, #b6e6ff 0%, #e4f7ff 45%, #d2f8e5 100%) fixed !important;
+    }
+    body.theme-aero .glass-nav {
+      background: linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(220,245,255,0.75) 100%) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.9) !important;
+      box-shadow: 0 4px 20px rgba(0, 140, 210, 0.14);
+    }
+    body.theme-aero .bg-obsidian-900,
+    body.theme-aero .bg-obsidian-900\/90,
+    body.theme-aero .bg-obsidian-800,
+    body.theme-aero .bg-obsidian-800\/90,
+    body.theme-aero .bg-obsidian-800\/80,
+    body.theme-aero .bg-obsidian-800\/70,
+    body.theme-aero .bg-obsidian-800\/60 {
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(235,249,255,0.78) 100%) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.10), inset 0 1px 0 rgba(255,255,255,0.95);
+    }
+    body.theme-aero .bg-gold-500 {
+      background: linear-gradient(180deg, #4fd1ff 0%, var(--accent-primary) 52%, #0284c7 100%) !important;
+      box-shadow: 0 4px 14px rgba(0, 168, 232, 0.35), inset 0 1px 1px rgba(255,255,255,0.75) !important;
+    }
+    body.theme-aero #inicio .bg-gradient-to-t,
+    body.theme-aero #inicio .bg-gradient-to-r {
+      background: linear-gradient(120deg, rgba(224,247,255,0.92) 0%, rgba(224,247,255,0.72) 55%, rgba(210,248,229,0.45) 100%) !important;
     }
     .glass-nav {
-      background: rgba(13, 15, 23, 0.86);
+      background: var(--bg-surface);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -75,7 +132,7 @@
   <div class="bg-gradient-to-r from-obsidian-900 via-obsidian-800 to-obsidian-900 border-b border-obsidian-700/70 text-xs text-gray-300 py-2 px-4 text-center">
     <span class="inline-flex items-center gap-1.5">
       <span class="inline-block w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
-      <span>Envío gratis en pedidos desde <strong class="text-gold-400">$50 USD</strong> · Catálogo actualizado para torneos locales y coleccionistas</span>
+      <span>Envío gratis desde <strong class="text-gold-400">$50 USD</strong> · Tasa <a href="https://eltoque.com/tasas-de-cambio-cuba/dolar" target="_blank" rel="noopener" class="underline hover:text-gold-400">elTOQUE</a>: <strong id="top-cup-rate" class="text-gold-400">1 USD = 985 CUP</strong></span>
     </span>
   </div>
 
@@ -670,6 +727,7 @@
         <button type="button" data-admin-tab="posts" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
         <button type="button" data-admin-tab="links" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
         <button type="button" data-admin-tab="users" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
+        <button type="button" data-admin-tab="themes" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Temas</button>
       </div>
 
       <!-- Admin Body -->
@@ -881,6 +939,12 @@
       return "$" + Number(n || 0).toFixed(2);
     }
 
+    function formatCUP(usd) {
+      const rate = Number(adminState?.cupRate || 985);
+      const cup = Math.round(Number(usd || 0) * rate);
+      return cup.toLocaleString("es-CU") + " CUP";
+    }
+
     function showToast(message, type = "gold") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -981,7 +1045,10 @@
 
               <div class="pt-3 border-t border-obsidian-700/80 flex items-center justify-between gap-2">
                 <div>
-                  <span class="block text-lg font-extrabold text-white">${formatMoney(p.price)}</span>
+                  <div class="flex flex-wrap items-baseline gap-1.5">
+                    <span class="text-lg font-extrabold text-white">${formatMoney(p.price)}</span>
+                    <span class="text-xs font-semibold text-gold-400">${formatCUP(p.price)}</span>
+                  </div>
                   <span class="block text-[11px] ${outOfStock ? "text-rose-400" : "text-emerald-400"}">
                     ${outOfStock ? "Sin unidades" : `${p.stock} disponibles`}
                   </span>
@@ -1088,7 +1155,7 @@
       const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
       const subtotal = getCartSubtotal();
 
-      subtotalEl.textContent = formatMoney(subtotal);
+      subtotalEl.innerHTML = `${formatMoney(subtotal)} <span class="block text-xs font-semibold text-gray-300 text-right">${formatCUP(subtotal)}</span>`;
       checkoutBtn.disabled = entries.length === 0;
 
       const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
@@ -1123,7 +1190,7 @@
             <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-obsidian-900" />
             <div class="flex-1 min-w-0">
               <h4 class="text-sm font-semibold text-white truncate">${p.name}</h4>
-              <p class="text-xs text-gold-400 font-bold mt-0.5">${formatMoney(p.price)} c/u</p>
+              <p class="text-xs text-gold-400 font-bold mt-0.5">${formatMoney(p.price)} <span class="text-gray-400 font-normal">(${formatCUP(p.price)})</span> c/u</p>
               <div class="flex items-center justify-between mt-2">
                 <div class="inline-flex items-center rounded-lg bg-obsidian-900 border border-obsidian-600">
                   <button type="button" data-cart-dec="${p.id}" class="px-2.5 py-1 text-xs font-bold text-gray-300 hover:text-white">−</button>
@@ -1162,7 +1229,7 @@
               <span class="text-xs text-gray-400">${p.brand}</span>
             </div>
             <h3 class="text-xl font-bold text-white leading-snug">${p.name}</h3>
-            <p class="text-2xl font-extrabold text-gold-400">${formatMoney(p.price)}</p>
+            <div class="flex flex-wrap items-baseline gap-2.5"><p class="text-2xl font-extrabold text-gold-400">${formatMoney(p.price)}</p><span class="text-sm font-bold text-gray-300 bg-obsidian-800 px-2.5 py-0.5 rounded-lg border border-obsidian-700">${formatCUP(p.price)}</span></div>
             <p class="text-sm text-gray-300 leading-relaxed">${p.description}</p>
             <div class="pt-2">${specRows}</div>
           </div>
@@ -1213,12 +1280,12 @@
         if (qty <= 0) return;
         const p = PRODUCTS.find(item => item.id === id);
         if (p) {
-          lines.push(`• ${qty}x ${p.name} — ${formatMoney(p.price * qty)}`);
+          lines.push(`• ${qty}x ${p.name} — ${formatMoney(p.price * qty)} (${formatCUP(p.price * qty)})`);
         }
       });
 
       const subtotal = getCartSubtotal();
-      lines.push("", `*Total estimado:* ${formatMoney(subtotal)}`);
+      lines.push("", `*Total estimado:* ${formatMoney(subtotal)} / ${formatCUP(subtotal)} (Tasa: ${adminState.cupRate} CUP)`);
       return lines.join("\n");
     }
 
@@ -1431,6 +1498,8 @@
       });
 
       // Inicializar secciones públicas dinámicas y Admin
+      applyTheme(getActiveTheme());
+      updateTopCupRateLabel();
       renderPromoBanner();
       renderPublicPosts();
       renderPublicLinks();
@@ -1441,6 +1510,99 @@
     // DATOS Y ESTADO DEL PANEL DE ADMINISTRACIÓN
     // =========================================================
     const ADMIN_CREDS = { user: "admin", pass: "1q2w3e4r" };
+
+    const DEFAULT_THEMES = [
+      {
+        id: "obsidian-gold",
+        name: "Obsidian Gold (Clásico)",
+        styleMode: "dark",
+        builtIn: true,
+        colors: {
+          bgBody: "#07080d",
+          bgSurface: "#0d0f17",
+          bgCard: "#141724",
+          bgElevated: "#1d2133",
+          borderColor: "#1d2133",
+          textPrimary: "#f3f4f6",
+          textMuted: "#9ca3af",
+          accentPrimary: "#d4af37",
+          accentSecondary: "#8b5cf6",
+          accentText: "#07080d"
+        }
+      },
+      {
+        id: "frutiger-aero",
+        name: "Frutiger Aero (Cristal 2000s)",
+        styleMode: "aero",
+        builtIn: true,
+        colors: {
+          bgBody: "#d8f3ff",
+          bgSurface: "#ebf9ff",
+          bgCard: "#ffffff",
+          bgElevated: "#cceeff",
+          borderColor: "#7dd3fc",
+          textPrimary: "#0c2d48",
+          textMuted: "#33658a",
+          accentPrimary: "#0096d6",
+          accentSecondary: "#10b981",
+          accentText: "#ffffff"
+        }
+      },
+      {
+        id: "cyber-neon",
+        name: "Cyber Neon",
+        styleMode: "dark",
+        builtIn: true,
+        colors: {
+          bgBody: "#050510",
+          bgSurface: "#0b0c1e",
+          bgCard: "#121430",
+          bgElevated: "#1d204a",
+          borderColor: "#272b5c",
+          textPrimary: "#f0f4ff",
+          textMuted: "#94a3b8",
+          accentPrimary: "#00f5d4",
+          accentSecondary: "#f72585",
+          accentText: "#050510"
+        }
+      },
+      {
+        id: "bosque-esmeralda",
+        name: "Bosque Esmeralda",
+        styleMode: "dark",
+        builtIn: true,
+        colors: {
+          bgBody: "#06120e",
+          bgSurface: "#0b1d17",
+          bgCard: "#112920",
+          bgElevated: "#193b2e",
+          borderColor: "#1d4234",
+          textPrimary: "#ecfdf5",
+          textMuted: "#86efac",
+          accentPrimary: "#10b981",
+          accentSecondary: "#fbbf24",
+          accentText: "#06120e"
+        }
+      },
+      {
+        id: "minimal-light",
+        name: "Minimalista Claro",
+        styleMode: "light",
+        builtIn: true,
+        colors: {
+          bgBody: "#f1f5f9",
+          bgSurface: "#ffffff",
+          bgCard: "#ffffff",
+          bgElevated: "#e2e8f0",
+          borderColor: "#cbd5e1",
+          textPrimary: "#0f172a",
+          textMuted: "#475569",
+          accentPrimary: "#2563eb",
+          accentSecondary: "#7c3aed",
+          accentText: "#ffffff"
+        }
+      }
+    ];
 
     const DEFAULT_BANNER = {
       active: true,
@@ -1495,7 +1657,10 @@
       banner: JSON.parse(JSON.stringify(DEFAULT_BANNER)),
       posts: JSON.parse(JSON.stringify(DEFAULT_POSTS)),
       links: JSON.parse(JSON.stringify(DEFAULT_LINKS)),
-      users: JSON.parse(JSON.stringify(DEFAULT_USERS))
+      users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+      themes: JSON.parse(JSON.stringify(DEFAULT_THEMES)),
+      activeThemeId: "obsidian-gold",
+      cupRate: 985
     };
 
     try {
@@ -1516,6 +1681,15 @@
       const savedUsers = localStorage.getItem("majestic_tcg_users");
       if (savedUsers) adminState.users = JSON.parse(savedUsers) || adminState.users;
       if (localStorage.getItem("majestic_tcg_admin_auth") === "1") adminState.isAuthenticated = true;
+      const savedThemes = localStorage.getItem("majestic_tcg_themes");
+      if (savedThemes) {
+        const parsedT = JSON.parse(savedThemes);
+        if (Array.isArray(parsedT) && parsedT.length > 0) adminState.themes = parsedT;
+      }
+      const savedActiveTheme = localStorage.getItem("majestic_tcg_active_theme");
+      if (savedActiveTheme) adminState.activeThemeId = savedActiveTheme;
+      const savedCupRate = localStorage.getItem("majestic_tcg_cup_rate");
+      if (savedCupRate && Number(savedCupRate) > 0) adminState.cupRate = Number(savedCupRate);
     } catch (e) {}
 
     function persistAdminData() {
@@ -1525,7 +1699,36 @@
         localStorage.setItem("majestic_tcg_posts", JSON.stringify(adminState.posts));
         localStorage.setItem("majestic_tcg_links", JSON.stringify(adminState.links));
         localStorage.setItem("majestic_tcg_users", JSON.stringify(adminState.users));
+        localStorage.setItem("majestic_tcg_themes", JSON.stringify(adminState.themes));
+        localStorage.setItem("majestic_tcg_active_theme", adminState.activeThemeId);
+        localStorage.setItem("majestic_tcg_cup_rate", String(adminState.cupRate));
       } catch (e) {}
+    }
+
+    function updateTopCupRateLabel() {
+      const el = document.getElementById("top-cup-rate");
+      if (el) el.textContent = `1 USD = ${adminState.cupRate} CUP`;
+    }
+
+    function getActiveTheme() {
+      return adminState.themes.find(t => t.id === adminState.activeThemeId) || adminState.themes[0];
+    }
+
+    function applyTheme(theme) {
+      if (!theme || !theme.colors) return;
+      const root = document.documentElement;
+      const c = theme.colors;
+      root.style.setProperty("--bg-body", c.bgBody);
+      root.style.setProperty("--bg-surface", c.bgSurface);
+      root.style.setProperty("--bg-card", c.bgCard);
+      root.style.setProperty("--bg-elevated", c.bgElevated);
+      root.style.setProperty("--border-color", c.borderColor);
+      root.style.setProperty("--text-primary", c.textPrimary);
+      root.style.setProperty("--text-muted", c.textMuted);
+      root.style.setProperty("--accent-primary", c.accentPrimary);
+      root.style.setProperty("--accent-secondary", c.accentSecondary);
+      root.style.setProperty("--accent-text", c.accentText);
+      document.body.classList.toggle("theme-aero", theme.styleMode === "aero");
     }
 
     function renderPromoBanner() {
@@ -1708,7 +1911,18 @@
               </div>
             </form>
 
-            <div class="lg:col-span-2 space-y-2.5">
+            <div class="lg:col-span-2 space-y-3">
+              <form id="admin-rate-form" class="p-3.5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs">
+                  <span class="font-bold text-white block">Tasa de cambio USD → CUP (elTOQUE)</span>
+                  <span class="text-gray-400">Actualiza la conversión automática en todo el catálogo</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="admin-cup-rate-input" type="number" min="1" step="0.5" value="${adminState.cupRate}"
+                    class="w-24 px-3 py-1.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs font-bold text-gold-400" />
+                  <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">Aplicar tasa</button>
+                </div>
+              </form>
               ${PRODUCTS.map(p => `
                 <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-800/60 border border-obsidian-700">
                   <div class="flex items-center gap-3 min-w-0">
@@ -1911,6 +2125,115 @@
             </div>
           </div>
         `;
+      } else if (tab === "themes") {
+        const active = getActiveTheme();
+        const c = active.colors;
+        const colorFields = [
+          ["bgBody", "Fondo principal"],
+          ["bgSurface", "Superficies / Secciones"],
+          ["bgCard", "Tarjetas"],
+          ["bgElevated", "Elementos elevados"],
+          ["borderColor", "Bordes"],
+          ["textPrimary", "Texto principal"],
+          ["textMuted", "Texto secundario"],
+          ["accentPrimary", "Acento principal (CTA)"],
+          ["accentSecondary", "Acento secundario"],
+          ["accentText", "Texto sobre botón"]
+        ];
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-5">
+              <div>
+                <h4 class="font-bold text-white text-sm mb-3">Temas disponibles</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  ${adminState.themes.map(t => {
+                    const isAct = t.id === adminState.activeThemeId;
+                    return `
+                      <div class="p-4 rounded-2xl bg-obsidian-800/70 border ${isAct ? 'border-gold-500 ring-1 ring-gold-500/40' : 'border-obsidian-700'} flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-2">
+                          <div>
+                            <p class="font-bold text-white text-sm">${t.name}</p>
+                            <p class="text-[11px] text-gray-400 uppercase tracking-wider">${t.styleMode === 'aero' ? 'Frutiger Aero Glass' : t.styleMode === 'light' ? 'Claro' : 'Oscuro'}</p>
+                          </div>
+                          ${isAct ? '<span class="px-2 py-0.5 rounded-md bg-gold-500 text-obsidian-950 text-[10px] font-bold">Activo</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          ${[t.colors.bgBody, t.colors.bgCard, t.colors.accentPrimary, t.colors.accentSecondary, t.colors.textPrimary].map(col =>
+                            `<span class="w-5 h-5 rounded-full border border-white/20" style="background:${col}"></span>`
+                          ).join("")}
+                        </div>
+                        <div class="flex gap-2">
+                          <button type="button" data-theme-select="${t.id}" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold ${isAct ? 'bg-obsidian-700 text-gray-300' : 'bg-gold-500 text-obsidian-950'}">
+                            ${isAct ? 'Seleccionado' : 'Activar tema'}
+                          </button>
+                          ${!t.builtIn ? `<button type="button" data-theme-del="${t.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-xs text-rose-300">Eliminar</button>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm">Personalizar colores de: <span class="text-gold-400">${active.name}</span></h4>
+                  <select id="theme-edit-mode" class="px-3 py-1.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                    <option value="dark" ${active.styleMode === 'dark' ? 'selected' : ''}>Estilo Oscuro</option>
+                    <option value="aero" ${active.styleMode === 'aero' ? 'selected' : ''}>Estilo Frutiger Aero (Cristal)</option>
+                    <option value="light" ${active.styleMode === 'light' ? 'selected' : ''}>Estilo Claro</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                  ${colorFields.map(([key, label]) => `
+                    <label class="p-2.5 rounded-xl bg-obsidian-900 border border-obsidian-700 flex flex-col gap-1.5 cursor-pointer">
+                      <span class="text-[11px] text-gray-300 font-medium truncate">${label}</span>
+                      <div class="flex items-center gap-2">
+                        <input type="color" data-theme-color="${key}" value="${c[key]}" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0 p-0" />
+                        <span class="text-[11px] font-mono text-gray-400">${c[key]}</span>
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <form id="admin-new-theme-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <h4 class="font-bold text-white text-sm">Crear tema nuevo</h4>
+              <input id="nt-name" type="text" required placeholder="Nombre del tema (ej. Blue-Eyes Ice)"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <select id="nt-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                <option value="dark">Base: Oscuro</option>
+                <option value="aero">Base: Frutiger Aero (Cristal)</option>
+                <option value="light">Base: Claro</option>
+              </select>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center justify-between p-2 rounded-xl bg-obsidian-900 border border-obsidian-700">
+                  <span class="text-gray-300">Fondo</span>
+                  <input id="nt-bg" type="color" value="#0f172a" class="w-6 h-6 bg-transparent border-0" />
+                </label>
+                <label class="flex items-center justify-between p-2 rounded-xl bg-obsidian-900 border border-obsidian-700">
+                  <span class="text-gray-300">Tarjetas</span>
+                  <input id="nt-card" type="color" value="#1e293b" class="w-6 h-6 bg-transparent border-0" />
+                </label>
+                <label class="flex items-center justify-between p-2 rounded-xl bg-obsidian-900 border border-obsidian-700">
+                  <span class="text-gray-300">Acento 1</span>
+                  <input id="nt-acc1" type="color" value="#38bdf8" class="w-6 h-6 bg-transparent border-0" />
+                </label>
+                <label class="flex items-center justify-between p-2 rounded-xl bg-obsidian-900 border border-obsidian-700">
+                  <span class="text-gray-300">Acento 2</span>
+                  <input id="nt-acc2" type="color" value="#a855f7" class="w-6 h-6 bg-transparent border-0" />
+                </label>
+                <label class="flex items-center justify-between p-2 rounded-xl bg-obsidian-900 border border-obsidian-700 col-span-2">
+                  <span class="text-gray-300">Texto principal</span>
+                  <input id="nt-text" type="color" value="#f8fafc" class="w-6 h-6 bg-transparent border-0" />
+                </label>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                Crear y Activar Tema
+              </button>
+            </form>
+          </div>
+        `;
       }
 
       if (window.lucide) lucide.createIcons();
@@ -1965,6 +2288,11 @@
         adminState.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
         adminState.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
         adminState.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+        adminState.themes = JSON.parse(JSON.stringify(DEFAULT_THEMES));
+        adminState.activeThemeId = "obsidian-gold";
+        localStorage.removeItem("majestic_tcg_themes");
+        localStorage.removeItem("majestic_tcg_active_theme");
+        applyTheme(getActiveTheme());
         renderPromoBanner();
         renderPublicPosts();
         renderPublicLinks();
@@ -2040,13 +2368,40 @@
           adminState.editingUserId = null;
           renderAdminTabContent();
         }
+        // Temas
+        else if (t.dataset.themeSelect) {
+          adminState.activeThemeId = t.dataset.themeSelect;
+          applyTheme(getActiveTheme());
+          persistAdminData();
+          renderAdminTabContent();
+          showToast("Tema activado: " + getActiveTheme().name);
+        } else if (t.dataset.themeDel) {
+          adminState.themes = adminState.themes.filter(th => th.id !== t.dataset.themeDel);
+          if (adminState.activeThemeId === t.dataset.themeDel) {
+            adminState.activeThemeId = adminState.themes[0].id;
+            applyTheme(getActiveTheme());
+          }
+          persistAdminData();
+          renderAdminTabContent();
+          showToast("Tema eliminado");
+        }
       });
 
       contentBox.addEventListener("submit", e => {
         e.preventDefault();
         const fid = e.target.id;
 
-        if (fid === "admin-product-form") {
+        if (fid === "admin-rate-form") {
+          const val = parseFloat(document.getElementById("admin-cup-rate-input").value);
+          if (val > 0) {
+            adminState.cupRate = val;
+            persistAdminData();
+            updateTopCupRateLabel();
+            renderProducts();
+            renderCart();
+            showToast(`Tasa actualizada: 1 USD = ${val} CUP`);
+          }
+        } else if (fid === "admin-product-form") {
           const catMap = { cartas: "Cartas Sueltas", sellados: "Sobres y Sellados", forros: "Forros / Sleeves", deckboxes: "Deckboxes", accesorios: "Accesorios" };
           const cat = document.getElementById("ap-cat").value;
           const imgVal = document.getElementById("ap-image").value.trim() || IMG[cat] || IMG.cartas;
@@ -2145,6 +2500,55 @@
             adminState.users.push(data);
             showToast("Usuario creado");
           }
+          persistAdminData();
+          renderAdminTabContent();
+        } else if (fid === "admin-new-theme-form") {
+          const mode = document.getElementById("nt-mode").value;
+          const isLight = mode === "light" || mode === "aero";
+          const newTheme = {
+            id: "theme-" + Date.now(),
+            name: document.getElementById("nt-name").value.trim(),
+            styleMode: mode,
+            builtIn: false,
+            colors: {
+              bgBody: document.getElementById("nt-bg").value,
+              bgSurface: document.getElementById("nt-bg").value,
+              bgCard: document.getElementById("nt-card").value,
+              bgElevated: document.getElementById("nt-card").value,
+              borderColor: isLight ? "#94a3b8" : "#334155",
+              textPrimary: document.getElementById("nt-text").value,
+              textMuted: isLight ? "#475569" : "#94a3b8",
+              accentPrimary: document.getElementById("nt-acc1").value,
+              accentSecondary: document.getElementById("nt-acc2").value,
+              accentText: isLight ? "#ffffff" : "#07080d"
+            }
+          };
+          adminState.themes.push(newTheme);
+          adminState.activeThemeId = newTheme.id;
+          applyTheme(newTheme);
+          persistAdminData();
+          renderAdminTabContent();
+          showToast("Tema creado y activado");
+        }
+      });
+
+      contentBox.addEventListener("input", e => {
+        const key = e.target.dataset.themeColor;
+        if (key) {
+          const active = getActiveTheme();
+          active.colors[key] = e.target.value;
+          const hexSpan = e.target.nextElementSibling;
+          if (hexSpan) hexSpan.textContent = e.target.value;
+          applyTheme(active);
+          persistAdminData();
+        }
+      });
+
+      contentBox.addEventListener("change", e => {
+        if (e.target.id === "theme-edit-mode") {
+          const active = getActiveTheme();
+          active.styleMode = e.target.value;
+          applyTheme(active);
           persistAdminData();
           renderAdminTabContent();
         }
