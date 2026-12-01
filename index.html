@@ -1900,7 +1900,15 @@
       };
       const cls = themeOverlay[b.theme] || themeOverlay.gold;
       const btnCls = btnMap[b.theme] || btnMap.gold;
-      const isExternal = b.ctaUrl && b.ctaUrl.startsWith("http");
+      const rawUrl = (b.ctaUrl || "").trim();
+      const isCatLink = rawUrl.startsWith("#cat:");
+      const normalizedUrl = !rawUrl
+        ? "#catalogo"
+        : (rawUrl.startsWith("#") || rawUrl.startsWith("/") || /^(https?:|mailto:|tel:)/i.test(rawUrl))
+          ? rawUrl
+          : "https://" + rawUrl;
+      const isExternal = /^(https?:)/i.test(normalizedUrl) || Boolean(b.openInNewTab);
+      const btnLabel = (b.ctaText || "").trim() || (rawUrl ? "Ver más" : "");
       const bgImg = b.image || IMG.hero;
 
       sec.innerHTML = `
@@ -1914,11 +1922,12 @@
               <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-tight">${b.title}</h2>
               <p class="text-sm text-gray-200 leading-relaxed">${b.subtitle}</p>
             </div>
-            ${b.ctaText ? `
-              <a href="${b.ctaUrl || '#catalogo'}" ${isExternal ? 'target="_blank" rel="noopener"' : ''}
+            ${btnLabel ? `
+              <a id="banner-cta-btn" href="${isCatLink ? '#catalogo' : normalizedUrl}" ${isExternal && !isCatLink ? 'target="_blank" rel="noopener"' : ''}
+                ${isCatLink ? `data-banner-cat="${rawUrl.slice(5)}"` : ''}
                 class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all shadow-lg ${btnCls}">
-                <span>${b.ctaText}</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>${btnLabel}</span>
+                <i data-lucide="${isExternal && !isCatLink ? 'external-link' : 'arrow-right'}" class="w-4 h-4"></i>
               </a>
             ` : ''}
           </div>
@@ -1943,6 +1952,19 @@
       `;
 
       if (window.lucide) lucide.createIcons();
+
+      const ctaBtn = document.getElementById("banner-cta-btn");
+      if (ctaBtn && ctaBtn.dataset.bannerCat) {
+        ctaBtn.addEventListener("click", e => {
+          e.preventDefault();
+          state.category = ctaBtn.dataset.bannerCat;
+          state.wishlistOnly = false;
+          renderCategoryTabs();
+          updateBadges();
+          renderProducts();
+          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
+      }
 
       if (slides.length > 1) {
         const prevBtn = document.getElementById("banner-prev");
@@ -2271,11 +2293,23 @@
                   <option value="accesorios">Playmats &amp; Accesorios</option>
                 </select>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <input id="ab-cta-text" type="text" placeholder="Texto botón" value="${ed ? ed.ctaText : 'Ver Catálogo'}"
-                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                <input id="ab-cta-url" type="text" placeholder="#catalogo o https://..." value="${ed ? ed.ctaUrl : '#catalogo'}"
-                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-gray-400 mb-1">Texto del botón</label>
+                    <input id="ab-cta-text" type="text" placeholder="Texto botón" value="${ed ? (ed.ctaText || '') : 'Ver Catálogo'}"
+                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-gray-400 mb-1">Enlace del botón</label>
+                    <input id="ab-cta-url" type="text" placeholder="https://..., #catalogo o #cat:forros" value="${ed ? (ed.ctaUrl || '') : '#catalogo'}"
+                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                  <input id="ab-new-tab" type="checkbox" ${ed?.openInNewTab ? 'checked' : ''} class="w-4 h-4 rounded text-gold-500" />
+                  <span>Abrir enlace en nueva pestaña</span>
+                </label>
               </div>
               <div class="flex gap-2">
                 <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
@@ -2297,6 +2331,7 @@
                       </div>
                       <p class="text-sm font-bold text-white truncate">${b.title}</p>
                       <p class="text-xs text-gray-400 truncate">${b.subtitle}</p>
+                      <p class="text-[11px] text-gold-400/90 truncate mt-0.5">Botón: ${b.ctaText || 'Ver más'} → ${b.ctaUrl || '#catalogo'}</p>
                     </div>
                   </div>
                   <div class="flex gap-1.5 shrink-0">
@@ -2938,6 +2973,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             subtitle: document.getElementById("ab-subtitle").value.trim(),
             ctaText: document.getElementById("ab-cta-text").value.trim(),
             ctaUrl: document.getElementById("ab-cta-url").value.trim(),
+            openInNewTab: Boolean(document.getElementById("ab-new-tab")?.checked),
             image: finalImg
           };
           if (adminState.editingBannerId) {
