@@ -96,10 +96,17 @@
         <a href="#catalogo" class="hover:text-gold-400 transition-colors">Catálogo</a>
         <a href="#categorias" class="hover:text-gold-400 transition-colors">Categorías</a>
         <a href="#nosotros" class="hover:text-gold-400 transition-colors">Comunidad</a>
-        <a href="#faq" class="hover:text-gold-400 transition-colors">Envíos y FAQ</a>
+        <a href="#publicaciones" class="hover:text-gold-400 transition-colors">Publicaciones</a>
+        <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-open-admin" type="button" title="Panel de Administración"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-200 hover:text-gold-400 text-xs font-semibold transition-colors">
+          <i data-lucide="shield" class="w-4 h-4 text-gold-400"></i>
+          <span>Admin</span>
+        </button>
+
         <button id="btn-wishlist-filter" type="button" title="Ver favoritos"
           class="relative p-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-300 hover:text-rose-400 transition-colors">
           <i data-lucide="heart" class="w-5 h-5"></i>
@@ -124,7 +131,9 @@
       <a href="#catalogo" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Catálogo completo</a>
       <a href="#categorias" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Categorías</a>
       <a href="#nosotros" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Comunidad y Torneos</a>
+      <a href="#publicaciones" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Publicaciones</a>
       <a href="#faq" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Envíos y FAQ</a>
+      <button id="btn-mobile-admin" type="button" class="w-full text-left py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gold-400 font-semibold">Panel Admin</button>
     </div>
   </header>
 
@@ -183,6 +192,11 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Promo Banner Section (Managed from Admin) -->
+    <section id="promo-banner-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <!-- Rendered by JS -->
     </section>
 
     <!-- Category Showcase Cards -->
@@ -351,6 +365,33 @@
             </div>
             <h3 class="text-lg font-bold text-white">Pedido Directo sin Comisiones</h3>
             <p class="text-sm text-gray-400 leading-relaxed">Arma tu carrito en la web y genera tu resumen de pedido al instante para coordinar pago y entrega por WhatsApp o mensaje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publicaciones y Enlaces de Comunidad (Managed from Admin) -->
+    <section id="publicaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-obsidian-800">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-bold text-white">Publicaciones y Torneos</h2>
+              <p class="text-sm text-gray-400 mt-0.5">Novedades, eventos locales y anuncios de la comunidad.</p>
+            </div>
+          </div>
+          <div id="public-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Enlaces Oficiales</h2>
+            <p class="text-sm text-gray-400 mt-0.5">Conecta con nuestros canales y recursos.</p>
+          </div>
+          <div id="public-links-list" class="space-y-3">
+            <!-- Rendered by JS -->
           </div>
         </div>
       </div>
@@ -552,6 +593,88 @@
         <button id="btn-ok-ghpages" type="button" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm">
           Entendido
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="admin-login-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-sm rounded-3xl bg-obsidian-900 border border-obsidian-700 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Acceso Admin</h3>
+            <p class="text-xs text-gray-400">MAJESTIC TCG</p>
+          </div>
+        </div>
+        <button id="btn-close-admin-login" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="admin-login-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Usuario</label>
+          <input id="admin-user-input" type="text" required autocomplete="username" placeholder="admin"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Contraseña</label>
+          <input id="admin-pass-input" type="password" required autocomplete="current-password" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-rose-400 font-medium">Usuario o contraseña incorrectos.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm transition-colors">
+          Ingresar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5">
+    <div id="admin-panel-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-6xl h-[92vh] rounded-3xl bg-obsidian-900 border border-obsidian-700 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-5 py-4 border-b border-obsidian-700 bg-obsidian-950/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center text-obsidian-950">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Panel de Administración</h3>
+            <p class="text-xs text-gray-400">Gestión en vivo de catálogo, banner, publicaciones, enlaces y usuarios</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-admin-reset-data" type="button" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-300">
+            Restaurar demo
+          </button>
+          <button id="btn-admin-logout" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
+            Cerrar sesión
+          </button>
+          <button id="btn-close-admin-panel" type="button" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-obsidian-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="px-5 py-3 border-b border-obsidian-700/80 bg-obsidian-900 flex flex-wrap gap-2" id="admin-tabs">
+        <button type="button" data-admin-tab="products" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Productos</button>
+        <button type="button" data-admin-tab="banner" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Banner Publicitario</button>
+        <button type="button" data-admin-tab="posts" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
+        <button type="button" data-admin-tab="links" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
+        <button type="button" data-admin-tab="users" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
+      </div>
+
+      <!-- Admin Body -->
+      <div id="admin-tab-content" class="flex-1 overflow-y-auto p-5">
+        <!-- Rendered by JS -->
       </div>
     </div>
   </div>
@@ -1306,7 +1429,727 @@
         content.classList.toggle("hidden");
         if (icon) icon.classList.toggle("rotate-180");
       });
+
+      // Inicializar secciones públicas dinámicas y Admin
+      renderPromoBanner();
+      renderPublicPosts();
+      renderPublicLinks();
+      initAdminHandlers();
     });
+
+    // =========================================================
+    // DATOS Y ESTADO DEL PANEL DE ADMINISTRACIÓN
+    // =========================================================
+    const ADMIN_CREDS = { user: "admin", pass: "1q2w3e4r" };
+
+    const DEFAULT_BANNER = {
+      active: true,
+      badge: "OFERTA ESPECIAL",
+      title: "Combo Competitivo: Forros Matte + Deckbox Magnético",
+      subtitle: "Llévate protección completa de torneo con 15% de descuento al armar tu combo esta semana.",
+      ctaText: "Ver Forros y Deckboxes",
+      ctaUrl: "#catalogo",
+      theme: "gold"
+    };
+
+    const DEFAULT_POSTS = [
+      {
+        id: "post-1",
+        title: "Torneo Local OTS — Sábado 4:00 PM",
+        category: "Torneo",
+        date: "2026-12-05",
+        summary: "Inscripción $10 USD con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes.",
+        url: "#catalogo",
+        status: "Publicado"
+      },
+      {
+        id: "post-2",
+        title: "Nueva remesa de Singles y Quarter Century",
+        category: "Noticia",
+        date: "2026-12-01",
+        summary: "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck.",
+        url: "#catalogo",
+        status: "Publicado"
+      }
+    ];
+
+    const DEFAULT_LINKS = [
+      { id: "lnk-1", label: "Canal de WhatsApp — Pedidos", url: "https://wa.me/5350000000", icon: "message-circle", visible: true },
+      { id: "lnk-2", label: "Comunidad Discord Majestic", url: "https://discord.com", icon: "users", visible: true },
+      { id: "lnk-3", label: "Base de Cartas YGOPRODeck", url: "https://ygoprodeck.com", icon: "external-link", visible: true }
+    ];
+
+    const DEFAULT_USERS = [
+      { id: "usr-1", username: "admin", name: "Administrador Principal", role: "Admin", contact: "admin@majestictcg.com", status: "Activo" },
+      { id: "usr-2", username: "carlos_duel", name: "Carlos Pérez", role: "Cliente VIP", contact: "@carlosp", status: "Activo" },
+      { id: "usr-3", username: "elena_judge", name: "Elena Gómez", role: "Moderador", contact: "@elenajudge", status: "Activo" }
+    ];
+
+    const adminState = {
+      isAuthenticated: false,
+      activeTab: "products",
+      editingProductId: null,
+      editingPostId: null,
+      editingLinkId: null,
+      editingUserId: null,
+      banner: JSON.parse(JSON.stringify(DEFAULT_BANNER)),
+      posts: JSON.parse(JSON.stringify(DEFAULT_POSTS)),
+      links: JSON.parse(JSON.stringify(DEFAULT_LINKS)),
+      users: JSON.parse(JSON.stringify(DEFAULT_USERS))
+    };
+
+    try {
+      const savedProducts = localStorage.getItem("majestic_tcg_products");
+      if (savedProducts) {
+        const parsed = JSON.parse(savedProducts);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          PRODUCTS.length = 0;
+          parsed.forEach(item => PRODUCTS.push(item));
+        }
+      }
+      const savedBanner = localStorage.getItem("majestic_tcg_banner");
+      if (savedBanner) adminState.banner = JSON.parse(savedBanner) || adminState.banner;
+      const savedPosts = localStorage.getItem("majestic_tcg_posts");
+      if (savedPosts) adminState.posts = JSON.parse(savedPosts) || adminState.posts;
+      const savedLinks = localStorage.getItem("majestic_tcg_links");
+      if (savedLinks) adminState.links = JSON.parse(savedLinks) || adminState.links;
+      const savedUsers = localStorage.getItem("majestic_tcg_users");
+      if (savedUsers) adminState.users = JSON.parse(savedUsers) || adminState.users;
+      if (localStorage.getItem("majestic_tcg_admin_auth") === "1") adminState.isAuthenticated = true;
+    } catch (e) {}
+
+    function persistAdminData() {
+      try {
+        localStorage.setItem("majestic_tcg_products", JSON.stringify(PRODUCTS));
+        localStorage.setItem("majestic_tcg_banner", JSON.stringify(adminState.banner));
+        localStorage.setItem("majestic_tcg_posts", JSON.stringify(adminState.posts));
+        localStorage.setItem("majestic_tcg_links", JSON.stringify(adminState.links));
+        localStorage.setItem("majestic_tcg_users", JSON.stringify(adminState.users));
+      } catch (e) {}
+    }
+
+    function renderPromoBanner() {
+      const sec = document.getElementById("promo-banner-section");
+      if (!sec) return;
+      const b = adminState.banner;
+      if (!b.active) {
+        sec.innerHTML = "";
+        sec.classList.add("hidden");
+        return;
+      }
+      sec.classList.remove("hidden");
+      const themeMap = {
+        gold: "from-gold-500/20 via-obsidian-800 to-obsidian-900 border-gold-500/40",
+        arcane: "from-arcane-500/20 via-obsidian-800 to-obsidian-900 border-arcane-500/40",
+        emerald: "from-emerald-500/20 via-obsidian-800 to-obsidian-900 border-emerald-500/40"
+      };
+      const btnMap = {
+        gold: "bg-gold-500 hover:bg-gold-400 text-obsidian-950",
+        arcane: "bg-arcane-500 hover:bg-arcane-400 text-white",
+        emerald: "bg-emerald-500 hover:bg-emerald-400 text-obsidian-950"
+      };
+      const cls = themeMap[b.theme] || themeMap.gold;
+      const btnCls = btnMap[b.theme] || btnMap.gold;
+      const isExternal = b.ctaUrl && b.ctaUrl.startsWith("http");
+
+      sec.innerHTML = `
+        <div class="rounded-3xl bg-gradient-to-r ${cls} border p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xl">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-white/10 text-gold-400 text-[11px] font-bold uppercase tracking-wider">${b.badge || "PROMO"}</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">${b.title}</h2>
+            <p class="text-sm text-gray-300">${b.subtitle}</p>
+          </div>
+          ${b.ctaText ? `
+            <a href="${b.ctaUrl || '#catalogo'}" ${isExternal ? 'target="_blank" rel="noopener"' : ''}
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-colors ${btnCls}">
+              <span>${b.ctaText}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          ` : ''}
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPublicPosts() {
+      const grid = document.getElementById("public-posts-grid");
+      if (!grid) return;
+      const published = adminState.posts.filter(p => p.status === "Publicado");
+      if (published.length === 0) {
+        grid.innerHTML = `<p class="text-sm text-gray-500 col-span-full">No hay publicaciones activas en este momento.</p>`;
+        return;
+      }
+      grid.innerHTML = published.map(p => `
+        <article class="p-5 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-0.5 rounded-md bg-gold-500/15 text-gold-400 font-semibold">${p.category}</span>
+              <span class="text-gray-400">${p.date || ""}</span>
+            </div>
+            <h3 class="font-bold text-white text-base">${p.title}</h3>
+            <p class="text-xs text-gray-300 leading-relaxed">${p.summary}</p>
+          </div>
+          ${p.url ? `
+            <a href="${p.url}" ${p.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}
+              class="inline-flex items-center gap-1 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Ver más</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          ` : ''}
+        </article>
+      `).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPublicLinks() {
+      const list = document.getElementById("public-links-list");
+      if (!list) return;
+      const visible = adminState.links.filter(l => l.visible);
+      if (visible.length === 0) {
+        list.innerHTML = `<p class="text-sm text-gray-500">Sin enlaces configurados.</p>`;
+        return;
+      }
+      list.innerHTML = visible.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener"
+          class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-800/80 hover:bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all group">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-obsidian-900 border border-obsidian-600 flex items-center justify-center text-gold-400 shrink-0">
+              <i data-lucide="${l.icon || 'link'}" class="w-4 h-4"></i>
+            </div>
+            <span class="text-sm font-semibold text-white group-hover:text-gold-400 truncate">${l.label}</span>
+          </div>
+          <i data-lucide="external-link" class="w-4 h-4 text-gray-400 group-hover:text-gold-400 shrink-0"></i>
+        </a>
+      `).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAdminEntry() {
+      if (adminState.isAuthenticated) {
+        openAdminPanel();
+      } else {
+        document.getElementById("admin-login-error").classList.add("hidden");
+        document.getElementById("admin-login-form").reset();
+        const m = document.getElementById("admin-login-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+    }
+
+    function closeAdminLogin() {
+      const m = document.getElementById("admin-login-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openAdminPanel() {
+      const m = document.getElementById("admin-panel-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      renderAdminTabs();
+      renderAdminTabContent();
+    }
+
+    function closeAdminPanel() {
+      const m = document.getElementById("admin-panel-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function renderAdminTabs() {
+      document.querySelectorAll(".admin-tab").forEach(btn => {
+        const active = btn.dataset.adminTab === adminState.activeTab;
+        btn.className = active
+          ? "admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 transition-colors"
+          : "admin-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 border border-obsidian-700 transition-colors";
+      });
+    }
+
+    function renderAdminTabContent() {
+      const box = document.getElementById("admin-tab-content");
+      const tab = adminState.activeTab;
+
+      if (tab === "products") {
+        const editing = PRODUCTS.find(p => p.id === adminState.editingProductId);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="admin-product-form" class="lg:col-span-1 p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <h4 class="font-bold text-white text-sm">${editing ? "Editar producto" : "Nuevo producto"}</h4>
+              <input id="ap-name" type="text" required placeholder="Nombre del producto" value="${editing ? editing.name.replace(/"/g, '&quot;') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="ap-cat" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="cartas" ${editing?.category === 'cartas' ? 'selected' : ''}>Cartas Sueltas</option>
+                  <option value="sellados" ${editing?.category === 'sellados' ? 'selected' : ''}>Sobres y Sellados</option>
+                  <option value="forros" ${editing?.category === 'forros' ? 'selected' : ''}>Forros / Sleeves</option>
+                  <option value="deckboxes" ${editing?.category === 'deckboxes' ? 'selected' : ''}>Deckboxes</option>
+                  <option value="accesorios" ${editing?.category === 'accesorios' ? 'selected' : ''}>Accesorios</option>
+                </select>
+                <input id="ap-brand" type="text" placeholder="Marca / TCG" value="${editing ? editing.brand : 'Majestic Pro'}"
+                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="ap-price" type="number" step="0.01" min="0" required placeholder="Precio" value="${editing ? editing.price : ''}"
+                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <input id="ap-stock" type="number" min="0" required placeholder="Stock" value="${editing ? editing.stock : '5'}"
+                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <input id="ap-badge" type="text" placeholder="Etiqueta" value="${editing ? editing.badge : 'Nuevo'}"
+                  class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              </div>
+              <input id="ap-image" type="text" placeholder="URL de imagen (opcional)" value="${editing ? editing.image : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <textarea id="ap-desc" rows="3" placeholder="Descripción breve"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">${editing ? editing.description : ''}</textarea>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                  ${editing ? "Guardar cambios" : "Agregar producto"}
+                </button>
+                ${editing ? `<button type="button" id="ap-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+              </div>
+            </form>
+
+            <div class="lg:col-span-2 space-y-2.5">
+              ${PRODUCTS.map(p => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-800/60 border border-obsidian-700">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${p.image}" alt="" class="w-12 h-12 rounded-xl object-cover bg-obsidian-950 shrink-0" />
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-white truncate">${p.name}</p>
+                      <p class="text-xs text-gray-400">${p.categoryLabel} · <strong class="text-gold-400">${formatMoney(p.price)}</strong> · Stock: ${p.stock}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-ap-edit="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-xs text-white">Editar</button>
+                    <button type="button" data-ap-del="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "banner") {
+        const b = adminState.banner;
+        box.innerHTML = `
+          <form id="admin-banner-form" class="max-w-2xl mx-auto p-6 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-white">Configuración del Banner Publicitario</h4>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-gray-200 cursor-pointer">
+                <input id="ab-active" type="checkbox" ${b.active ? "checked" : ""} class="w-4 h-4 rounded text-gold-500" />
+                <span>Banner visible en tienda</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Etiqueta superior</label>
+                <input id="ab-badge" type="text" value="${b.badge}" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Tema de color</label>
+                <select id="ab-theme" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white">
+                  <option value="gold" ${b.theme === 'gold' ? 'selected' : ''}>Dorado Majestic</option>
+                  <option value="arcane" ${b.theme === 'arcane' ? 'selected' : ''}>Violeta Arcano</option>
+                  <option value="emerald" ${b.theme === 'emerald' ? 'selected' : ''}>Esmeralda</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Título del anuncio</label>
+              <input id="ab-title" type="text" required value="${b.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Subtítulo / Descripción</label>
+              <textarea id="ab-subtitle" rows="2" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white">${b.subtitle}</textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Texto del botón</label>
+                <input id="ab-cta-text" type="text" value="${b.ctaText}" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Enlace destino</label>
+                <input id="ab-cta-url" type="text" value="${b.ctaUrl}" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm text-white" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm">
+              Guardar y Actualizar Banner
+            </button>
+          </form>
+        `;
+      } else if (tab === "posts") {
+        const ed = adminState.posts.find(p => p.id === adminState.editingPostId);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="admin-post-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <h4 class="font-bold text-white text-sm">${ed ? "Editar publicación" : "Nueva publicación"}</h4>
+              <input id="post-title" type="text" required placeholder="Título" value="${ed ? ed.title.replace(/"/g, '&quot;') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="post-cat" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="Torneo" ${ed?.category === 'Torneo' ? 'selected' : ''}>Torneo</option>
+                  <option value="Noticia" ${ed?.category === 'Noticia' ? 'selected' : ''}>Noticia</option>
+                  <option value="Oferta" ${ed?.category === 'Oferta' ? 'selected' : ''}>Oferta</option>
+                </select>
+                <select id="post-status" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="Publicado" ${ed?.status === 'Publicado' ? 'selected' : ''}>Publicado</option>
+                  <option value="Borrador" ${ed?.status === 'Borrador' ? 'selected' : ''}>Borrador</option>
+                </select>
+              </div>
+              <input id="post-date" type="date" value="${ed ? ed.date : '2026-12-01'}" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="post-url" type="text" placeholder="Enlace opcional (#catalogo o https://...)" value="${ed ? ed.url : '#catalogo'}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <textarea id="post-summary" rows="3" required placeholder="Resumen de la publicación"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">${ed ? ed.summary : ''}</textarea>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Publicar"}</button>
+                ${ed ? `<button type="button" id="post-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+              </div>
+            </form>
+            <div class="lg:col-span-2 space-y-2.5">
+              ${adminState.posts.map(p => `
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 font-semibold">${p.category}</span>
+                      <span class="px-2 py-0.5 rounded ${p.status === 'Publicado' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-gray-600/30 text-gray-300'}">${p.status}</span>
+                      <span class="text-gray-400">${p.date}</span>
+                    </div>
+                    <h5 class="font-bold text-white text-sm mt-1">${p.title}</h5>
+                    <p class="text-xs text-gray-400 mt-1">${p.summary}</p>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" data-post-edit="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
+                    <button type="button" data-post-del="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "links") {
+        const ed = adminState.links.find(l => l.id === adminState.editingLinkId);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="admin-link-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <h4 class="font-bold text-white text-sm">${ed ? "Editar enlace" : "Nuevo enlace"}</h4>
+              <input id="lnk-label" type="text" required placeholder="Título del enlace" value="${ed ? ed.label.replace(/"/g, '&quot;') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="lnk-url" type="url" required placeholder="https://..." value="${ed ? ed.url : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <select id="lnk-icon" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                <option value="message-circle" ${ed?.icon === 'message-circle' ? 'selected' : ''}>WhatsApp / Chat</option>
+                <option value="users" ${ed?.icon === 'users' ? 'selected' : ''}>Comunidad / Discord</option>
+                <option value="globe" ${ed?.icon === 'globe' ? 'selected' : ''}>Sitio Web</option>
+                <option value="external-link" ${ed?.icon === 'external-link' ? 'selected' : ''}>Enlace Externo</option>
+              </select>
+              <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                <input id="lnk-visible" type="checkbox" ${ed ? (ed.visible ? 'checked' : '') : 'checked'} class="w-4 h-4 rounded" />
+                <span>Visible en la página</span>
+              </label>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Agregar enlace"}</button>
+                ${ed ? `<button type="button" id="lnk-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+              </div>
+            </form>
+            <div class="lg:col-span-2 space-y-2.5">
+              ${adminState.links.map(l => `
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-bold text-white text-sm truncate">${l.label} ${!l.visible ? '<span class="text-xs text-gray-500">(Oculto)</span>' : ''}</p>
+                    <p class="text-xs text-gold-400 truncate">${l.url}</p>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" data-lnk-edit="${l.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
+                    <button type="button" data-lnk-del="${l.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "users") {
+        const ed = adminState.users.find(u => u.id === adminState.editingUserId);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="admin-user-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <h4 class="font-bold text-white text-sm">${ed ? "Editar usuario" : "Nuevo usuario"}</h4>
+              <input id="usr-name" type="text" required placeholder="Nombre completo" value="${ed ? ed.name.replace(/"/g, '&quot;') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="usr-username" type="text" required placeholder="Usuario / Nick" value="${ed ? ed.username : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="usr-contact" type="text" placeholder="Email o WhatsApp" value="${ed ? ed.contact : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="usr-role" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="Cliente" ${ed?.role === 'Cliente' ? 'selected' : ''}>Cliente</option>
+                  <option value="Cliente VIP" ${ed?.role === 'Cliente VIP' ? 'selected' : ''}>Cliente VIP</option>
+                  <option value="Moderador" ${ed?.role === 'Moderador' ? 'selected' : ''}>Moderador</option>
+                  <option value="Admin" ${ed?.role === 'Admin' ? 'selected' : ''}>Admin</option>
+                </select>
+                <select id="usr-status" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="Activo" ${ed?.status === 'Activo' ? 'selected' : ''}>Activo</option>
+                  <option value="Suspendido" ${ed?.status === 'Suspendido' ? 'selected' : ''}>Suspendido</option>
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Crear usuario"}</button>
+                ${ed ? `<button type="button" id="usr-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+              </div>
+            </form>
+            <div class="lg:col-span-2 space-y-2.5">
+              ${adminState.users.map(u => `
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-bold text-white text-sm">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
+                    <p class="text-xs text-gray-400 mt-0.5">${u.role} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span> · ${u.contact}</p>
+                  </div>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" data-usr-edit="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
+                    ${u.username !== 'admin' ? `<button type="button" data-usr-del="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>` : ''}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initAdminHandlers() {
+      document.getElementById("btn-open-admin").addEventListener("click", openAdminEntry);
+      const mobAdmin = document.getElementById("btn-mobile-admin");
+      if (mobAdmin) {
+        mobAdmin.addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+          openAdminEntry();
+        });
+      }
+      document.getElementById("btn-close-admin-login").addEventListener("click", closeAdminLogin);
+      document.getElementById("admin-login-backdrop").addEventListener("click", closeAdminLogin);
+
+      document.getElementById("admin-login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const u = document.getElementById("admin-user-input").value.trim();
+        const p = document.getElementById("admin-pass-input").value;
+        if (u === ADMIN_CREDS.user && p === ADMIN_CREDS.pass) {
+          adminState.isAuthenticated = true;
+          try { localStorage.setItem("majestic_tcg_admin_auth", "1"); } catch (err) {}
+          closeAdminLogin();
+          openAdminPanel();
+          showToast("Sesión de administrador iniciada");
+        } else {
+          document.getElementById("admin-login-error").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-close-admin-panel").addEventListener("click", closeAdminPanel);
+      document.getElementById("admin-panel-backdrop").addEventListener("click", closeAdminPanel);
+
+      document.getElementById("btn-admin-logout").addEventListener("click", () => {
+        adminState.isAuthenticated = false;
+        try { localStorage.removeItem("majestic_tcg_admin_auth"); } catch (err) {}
+        closeAdminPanel();
+        showToast("Sesión cerrada");
+      });
+
+      document.getElementById("btn-admin-reset-data").addEventListener("click", () => {
+        try {
+          localStorage.removeItem("majestic_tcg_products");
+          localStorage.removeItem("majestic_tcg_banner");
+          localStorage.removeItem("majestic_tcg_posts");
+          localStorage.removeItem("majestic_tcg_links");
+          localStorage.removeItem("majestic_tcg_users");
+        } catch (err) {}
+        adminState.banner = JSON.parse(JSON.stringify(DEFAULT_BANNER));
+        adminState.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+        adminState.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+        adminState.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+        renderPromoBanner();
+        renderPublicPosts();
+        renderPublicLinks();
+        renderAdminTabContent();
+        showToast("Datos de demostración restaurados");
+      });
+
+      document.getElementById("admin-tabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-admin-tab]");
+        if (!btn) return;
+        adminState.activeTab = btn.dataset.adminTab;
+        renderAdminTabs();
+        renderAdminTabContent();
+      });
+
+      const contentBox = document.getElementById("admin-tab-content");
+
+      contentBox.addEventListener("click", e => {
+        const t = e.target;
+        // Productos
+        if (t.dataset.apEdit) {
+          adminState.editingProductId = t.dataset.apEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.apDel) {
+          const idx = PRODUCTS.findIndex(p => p.id === t.dataset.apDel);
+          if (idx >= 0) PRODUCTS.splice(idx, 1);
+          persistAdminData();
+          renderProducts();
+          renderAdminTabContent();
+          showToast("Producto eliminado");
+        } else if (t.id === "ap-cancel") {
+          adminState.editingProductId = null;
+          renderAdminTabContent();
+        }
+        // Publicaciones
+        else if (t.dataset.postEdit) {
+          adminState.editingPostId = t.dataset.postEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.postDel) {
+          adminState.posts = adminState.posts.filter(p => p.id !== t.dataset.postDel);
+          persistAdminData();
+          renderPublicPosts();
+          renderAdminTabContent();
+          showToast("Publicación eliminada");
+        } else if (t.id === "post-cancel") {
+          adminState.editingPostId = null;
+          renderAdminTabContent();
+        }
+        // Enlaces
+        else if (t.dataset.lnkEdit) {
+          adminState.editingLinkId = t.dataset.lnkEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.lnkDel) {
+          adminState.links = adminState.links.filter(l => l.id !== t.dataset.lnkDel);
+          persistAdminData();
+          renderPublicLinks();
+          renderAdminTabContent();
+          showToast("Enlace eliminado");
+        } else if (t.id === "lnk-cancel") {
+          adminState.editingLinkId = null;
+          renderAdminTabContent();
+        }
+        // Usuarios
+        else if (t.dataset.usrEdit) {
+          adminState.editingUserId = t.dataset.usrEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.usrDel) {
+          adminState.users = adminState.users.filter(u => u.id !== t.dataset.usrDel);
+          persistAdminData();
+          renderAdminTabContent();
+          showToast("Usuario eliminado");
+        } else if (t.id === "usr-cancel") {
+          adminState.editingUserId = null;
+          renderAdminTabContent();
+        }
+      });
+
+      contentBox.addEventListener("submit", e => {
+        e.preventDefault();
+        const fid = e.target.id;
+
+        if (fid === "admin-product-form") {
+          const catMap = { cartas: "Cartas Sueltas", sellados: "Sobres y Sellados", forros: "Forros / Sleeves", deckboxes: "Deckboxes", accesorios: "Accesorios" };
+          const cat = document.getElementById("ap-cat").value;
+          const imgVal = document.getElementById("ap-image").value.trim() || IMG[cat] || IMG.cartas;
+          const data = {
+            id: adminState.editingProductId || ("prod-" + Date.now()),
+            name: document.getElementById("ap-name").value.trim(),
+            category: cat,
+            categoryLabel: catMap[cat] || "Otros",
+            price: parseFloat(document.getElementById("ap-price").value) || 0,
+            stock: parseInt(document.getElementById("ap-stock").value, 10) || 0,
+            badge: document.getElementById("ap-badge").value.trim() || "Nuevo",
+            brand: document.getElementById("ap-brand").value.trim() || "Majestic",
+            specs: { "Categoría": catMap[cat] || "TCG", "Garantía": "Original verificado" },
+            description: document.getElementById("ap-desc").value.trim() || "Producto disponible en tienda.",
+            image: imgVal
+          };
+          if (adminState.editingProductId) {
+            const idx = PRODUCTS.findIndex(p => p.id === adminState.editingProductId);
+            if (idx >= 0) PRODUCTS[idx] = { ...PRODUCTS[idx], ...data };
+            adminState.editingProductId = null;
+            showToast("Producto actualizado");
+          } else {
+            PRODUCTS.unshift(data);
+            showToast("Producto agregado al catálogo");
+          }
+          persistAdminData();
+          renderProducts();
+          renderAdminTabContent();
+        } else if (fid === "admin-banner-form") {
+          adminState.banner = {
+            active: document.getElementById("ab-active").checked,
+            badge: document.getElementById("ab-badge").value.trim(),
+            theme: document.getElementById("ab-theme").value,
+            title: document.getElementById("ab-title").value.trim(),
+            subtitle: document.getElementById("ab-subtitle").value.trim(),
+            ctaText: document.getElementById("ab-cta-text").value.trim(),
+            ctaUrl: document.getElementById("ab-cta-url").value.trim()
+          };
+          persistAdminData();
+          renderPromoBanner();
+          showToast("Banner publicitario actualizado");
+        } else if (fid === "admin-post-form") {
+          const data = {
+            id: adminState.editingPostId || ("post-" + Date.now()),
+            title: document.getElementById("post-title").value.trim(),
+            category: document.getElementById("post-cat").value,
+            status: document.getElementById("post-status").value,
+            date: document.getElementById("post-date").value,
+            url: document.getElementById("post-url").value.trim(),
+            summary: document.getElementById("post-summary").value.trim()
+          };
+          if (adminState.editingPostId) {
+            adminState.posts = adminState.posts.map(p => p.id === adminState.editingPostId ? data : p);
+            adminState.editingPostId = null;
+            showToast("Publicación actualizada");
+          } else {
+            adminState.posts.unshift(data);
+            showToast("Publicación creada");
+          }
+          persistAdminData();
+          renderPublicPosts();
+          renderAdminTabContent();
+        } else if (fid === "admin-link-form") {
+          const data = {
+            id: adminState.editingLinkId || ("lnk-" + Date.now()),
+            label: document.getElementById("lnk-label").value.trim(),
+            url: document.getElementById("lnk-url").value.trim(),
+            icon: document.getElementById("lnk-icon").value,
+            visible: document.getElementById("lnk-visible").checked
+          };
+          if (adminState.editingLinkId) {
+            adminState.links = adminState.links.map(l => l.id === adminState.editingLinkId ? data : l);
+            adminState.editingLinkId = null;
+            showToast("Enlace actualizado");
+          } else {
+            adminState.links.push(data);
+            showToast("Enlace agregado");
+          }
+          persistAdminData();
+          renderPublicLinks();
+          renderAdminTabContent();
+        } else if (fid === "admin-user-form") {
+          const data = {
+            id: adminState.editingUserId || ("usr-" + Date.now()),
+            name: document.getElementById("usr-name").value.trim(),
+            username: document.getElementById("usr-username").value.trim(),
+            contact: document.getElementById("usr-contact").value.trim(),
+            role: document.getElementById("usr-role").value,
+            status: document.getElementById("usr-status").value
+          };
+          if (adminState.editingUserId) {
+            adminState.users = adminState.users.map(u => u.id === adminState.editingUserId ? data : u);
+            adminState.editingUserId = null;
+            showToast("Usuario actualizado");
+          } else {
+            adminState.users.push(data);
+            showToast("Usuario creado");
+          }
+          persistAdminData();
+          renderAdminTabContent();
+        }
+      });
+    }
   </script>
 </body>
 </html>
