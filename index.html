@@ -645,7 +645,10 @@
             <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-white">Panel de Administración</h3>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-base sm:text-lg font-bold text-white">Panel de Administración</h3>
+              <span id="admin-db-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300">BD: Local (IndexedDB)</span>
+            </div>
             <p class="text-xs text-gray-400">Gestión en vivo de catálogo, banner, publicaciones, enlaces y usuarios</p>
           </div>
         </div>
@@ -671,6 +674,7 @@
         <button type="button" data-admin-tab="links" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
         <button type="button" data-admin-tab="users" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
         <button type="button" data-admin-tab="themes" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Temas</button>
+        <button type="button" data-admin-tab="database" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Base de Datos</button>
       </div>
 
       <!-- Admin Body -->
@@ -686,6 +690,17 @@
   <script>
     const WHATSAPP_NUMBER = "5351027266";
     const FREE_SHIPPING_THRESHOLD = 5;
+
+    // Configuración pública de Base de Datos (opcional para GitHub Pages).
+    // Si completas estos datos aquí, todos los visitantes leerán el catálogo desde la nube.
+    const DEFAULT_DB_CONFIG = {
+      provider: "resources", // "resources" | "local" | "firebase" | "supabase"
+      resourcesPath: "resources/db.json",
+      firebaseUrl: "",   // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
+      supabaseUrl: "",   // Ej: "https://xxxxx.supabase.co"
+      supabaseKey: "",   // Anon public key de Supabase
+      supabaseTable: "majestic_store"
+    };
 
     const IMG = {
       logo: "resources/logo.jpg",
@@ -1488,6 +1503,7 @@
       renderPublicPosts();
       renderPublicLinks();
       initAdminHandlers();
+      initDatabaseSync();
     });
 
     // =========================================================
@@ -1722,7 +1738,60 @@
       if (savedCupRate && Number(savedCupRate) > 0) adminState.cupRate = Number(savedCupRate);
     } catch (e) {}
 
-    function persistAdminData() {
+    // =========================================================
+    // CAPA DE BASE DE DATOS (IndexedDB + Firebase / Supabase)
+    // =========================================================
+    let dbConfig = { ...DEFAULT_DB_CONFIG };
+    try {
+      const savedDbCfg = localStorage.getItem("majestic_tcg_db_config");
+      if (savedDbCfg) dbConfig = { ...DEFAULT_DB_CONFIG, ...JSON.parse(savedDbCfg) };
+    } catch (e) {}
+
+    let dbSyncState = { status: "idle", lastSync: null, error: "" };
+
+    function getStoreSnapshot() {
+      return {
+        products: PRODUCTS,
+        categories: adminState.categories,
+        banners: adminState.banners,
+        posts: adminState.posts,
+        links: adminState.links,
+        users: adminState.users,
+        themes: adminState.themes,
+        activeThemeId: adminState.activeThemeId,
+        cupRate: adminState.cupRate,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function applyStoreSnapshot(snap) {
+      if (!snap || typeof snap !== "object") return false;
+      if (Array.isArray(snap.products) && snap.products.length > 0) {
+        PRODUCTS.length = 0;
+        snap.products.forEach(item => PRODUCTS.push(item));
+      }
+      if (Array.isArray(snap.categories) && snap.categories.length > 0) adminState.categories = snap.categories;
+      if (Array.isArray(snap.banners) && snap.banners.length > 0) adminState.banners = snap.banners;
+      if (Array.isArray(snap.posts)) adminState.posts = snap.posts;
+      if (Array.isArray(snap.links)) adminState.links = snap.links;
+      if (Array.isArray(snap.users) && snap.users.length > 0) adminState.users = snap.users;
+      if (Array.isArray(snap.themes) && snap.themes.length > 0) adminState.themes = snap.themes;
+      if (snap.activeThemeId) adminState.activeThemeId = snap.activeThemeId;
+      if (snap.cupRate && Number(snap.cupRate) > 0) adminState.cupRate = Number(snap.cupRate);
+
+      applyTheme(getActiveTheme());
+      updateTopCupRateLabel();
+      renderCategoryShowcase();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      renderPromoBanner();
+      renderPublicPosts();
+      renderPublicLinks();
+      return true;
+    }
+
+    function saveToLocalStorageOnly() {
       try {
         localStorage.setItem("majestic_tcg_products", JSON.stringify(PRODUCTS));
         localStorage.setItem("majestic_tcg_categories", JSON.stringify(adminState.categories));
@@ -1734,6 +1803,244 @@
         localStorage.setItem("majestic_tcg_active_theme", adminState.activeThemeId);
         localStorage.setItem("majestic_tcg_cup_rate", String(adminState.cupRate));
       } catch (e) {}
+    }
+
+    function openIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB no disponible"));
+        const req = indexedDB.open("majestic_tcg_db", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("store_state")) {
+            db.createObjectStore("store_state");
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIndexedDB(snapshot) {
+      try {
+        const db = await openIndexedDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("store_state", "readwrite");
+          tx.objectStore("store_state").put(snapshot, "main");
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (e) {}
+    }
+
+    async function loadFromIndexedDB() {
+      try {
+        const db = await openIndexedDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction("store_state", "readonly");
+          const req = tx.objectStore("store_state").get("main");
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return data || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateDbStatusBadge() {
+      const badge = document.getElementById("admin-db-status-badge");
+      if (!badge) return;
+      const isDirty = (() => { try { return localStorage.getItem("majestic_tcg_local_dirty") === "1"; } catch (e) { return false; } })();
+      const provLabel = dbConfig.provider === "resources" ? "resources/db.json" : dbConfig.provider === "firebase" ? "Firebase" : dbConfig.provider === "supabase" ? "Supabase" : "Local (IndexedDB)";
+      if (dbSyncState.status === "syncing") {
+        badge.textContent = `BD: Sincronizando (${provLabel})...`;
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300";
+      } else if (dbSyncState.status === "error") {
+        badge.textContent = `BD: Error (${provLabel})`;
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 border border-rose-500/40 text-rose-300";
+      } else if (dbConfig.provider === "resources") {
+        badge.textContent = isDirty ? "BD: resources/db.json (cambios sin exportar)" : "BD: resources/db.json";
+        badge.className = isDirty
+          ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300"
+          : "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300";
+      } else if (dbConfig.provider === "local") {
+        badge.textContent = "BD: Local (IndexedDB)";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300";
+      } else {
+        badge.textContent = `BD: ${provLabel} Conectado`;
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300";
+      }
+    }
+
+    async function pushSnapshotToCloud(snapshot) {
+      if (dbConfig.provider === "local") return { ok: true, mode: "local" };
+      dbSyncState = { status: "syncing", lastSync: dbSyncState.lastSync, error: "" };
+      updateDbStatusBadge();
+      try {
+        if (dbConfig.provider === "firebase") {
+          const base = (dbConfig.firebaseUrl || "").trim().replace(/\/+$/, "");
+          if (!base) throw new Error("Falta la URL de Firebase Realtime Database");
+          const res = await fetch(`${base}/majestic_store.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(snapshot)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } else if (dbConfig.provider === "supabase") {
+          const base = (dbConfig.supabaseUrl || "").trim().replace(/\/+$/, "");
+          const key = (dbConfig.supabaseKey || "").trim();
+          const table = (dbConfig.supabaseTable || "majestic_store").trim();
+          if (!base || !key) throw new Error("Falta URL o Anon Key de Supabase");
+          const res = await fetch(`${base}/rest/v1/${encodeURIComponent(table)}?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": key,
+              "Authorization": `Bearer ${key}`,
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify({ id: "main", data: snapshot, updated_at: snapshot.updatedAt })
+          });
+          if (!res.ok) {
+            const errTxt = await res.text();
+            throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 120)}`);
+          }
+        }
+        dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
+        updateDbStatusBadge();
+        return { ok: true };
+      } catch (err) {
+        dbSyncState = { status: "error", lastSync: dbSyncState.lastSync, error: err.message || "Error de red" };
+        updateDbStatusBadge();
+        return { ok: false, error: dbSyncState.error };
+      }
+    }
+
+    async function pullSnapshotFromCloud() {
+      if (dbConfig.provider === "local") return { ok: true, data: null };
+      dbSyncState = { status: "syncing", lastSync: dbSyncState.lastSync, error: "" };
+      updateDbStatusBadge();
+      try {
+        let remoteData = null;
+        if (dbConfig.provider === "firebase") {
+          const base = (dbConfig.firebaseUrl || "").trim().replace(/\/+$/, "");
+          if (!base) throw new Error("Falta la URL de Firebase Realtime Database");
+          const res = await fetch(`${base}/majestic_store.json`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          remoteData = await res.json();
+        } else if (dbConfig.provider === "supabase") {
+          const base = (dbConfig.supabaseUrl || "").trim().replace(/\/+$/, "");
+          const key = (dbConfig.supabaseKey || "").trim();
+          const table = (dbConfig.supabaseTable || "majestic_store").trim();
+          if (!base || !key) throw new Error("Falta URL o Anon Key de Supabase");
+          const res = await fetch(`${base}/rest/v1/${encodeURIComponent(table)}?id=eq.main&select=data`, {
+            headers: { "apikey": key, "Authorization": `Bearer ${key}` }
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          remoteData = Array.isArray(rows) && rows[0] ? rows[0].data : null;
+        }
+        dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
+        updateDbStatusBadge();
+        return { ok: true, data: remoteData };
+      } catch (err) {
+        dbSyncState = { status: "error", lastSync: dbSyncState.lastSync, error: err.message || "Error de red" };
+        updateDbStatusBadge();
+        return { ok: false, error: dbSyncState.error };
+      }
+    }
+
+    async function pullFromResourcesJson() {
+      const resPath = (dbConfig.resourcesPath || "resources/db.json").trim();
+      try {
+        const res = await fetch(resPath, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
+        updateDbStatusBadge();
+        return { ok: true, data };
+      } catch (err) {
+        return { ok: false, error: err.message || "No se pudo leer resources/db.json" };
+      }
+    }
+
+    async function saveSnapshotToResourcesFile(snapshot) {
+      const jsonText = JSON.stringify(snapshot, null, 2);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "db.json",
+            types: [{ description: "JSON Database", accept: { "application/json": [".json"] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (e) {}
+          updateDbStatusBadge();
+          return { ok: true, method: "picker" };
+        } catch (err) {
+          if (err && err.name === "AbortError") return { ok: false, aborted: true };
+        }
+      }
+      const blob = new Blob([jsonText], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "db.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (e) {}
+      updateDbStatusBadge();
+      return { ok: true, method: "download" };
+    }
+
+    async function initDatabaseSync() {
+      updateDbStatusBadge();
+      const idbData = await loadFromIndexedDB();
+      if (idbData && !localStorage.getItem("majestic_tcg_products")) {
+        applyStoreSnapshot(idbData);
+        saveToLocalStorageOnly();
+      }
+      if (dbConfig.provider === "resources") {
+        let isDirty = false;
+        try { isDirty = localStorage.getItem("majestic_tcg_local_dirty") === "1"; } catch (e) {}
+        if (!isDirty) {
+          const res = await pullFromResourcesJson();
+          if (res.ok && res.data) {
+            applyStoreSnapshot(res.data);
+            saveToLocalStorageOnly();
+            await saveToIndexedDB(res.data);
+          }
+        }
+      } else if (dbConfig.provider !== "local") {
+        const res = await pullSnapshotFromCloud();
+        if (res.ok && res.data) {
+          applyStoreSnapshot(res.data);
+          saveToLocalStorageOnly();
+          await saveToIndexedDB(res.data);
+          if (adminState.isAuthenticated && adminState.activeTab === "database") {
+            renderAdminTabContent();
+          }
+        }
+      }
+    }
+
+    function persistAdminData() {
+      saveToLocalStorageOnly();
+      const snap = getStoreSnapshot();
+      saveToIndexedDB(snap);
+      if (dbConfig.provider === "resources") {
+        try { localStorage.setItem("majestic_tcg_local_dirty", "1"); } catch (e) {}
+        updateDbStatusBadge();
+      } else if (dbConfig.provider !== "local") {
+        pushSnapshotToCloud(snap).then(res => {
+          if (!res.ok) showToast(`Guardado local, pero falló la nube: ${res.error}`, "error");
+        });
+      }
     }
 
     function updateTopCupRateLabel() {
@@ -2409,6 +2716,124 @@
             </form>
           </div>
         `;
+      } else if (tab === "database") {
+        const sqlSnippet = `create table if not exists ${dbConfig.supabaseTable || "majestic_store"} (
+  id text primary key,
+  data jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table ${dbConfig.supabaseTable || "majestic_store"} enable row level security;
+create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store"} for all using (true) with check (true);`;
+        const configSnippet = JSON.stringify(dbConfig, null, 2);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="admin-db-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-4 h-fit">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-white text-sm">Conexión a Base de Datos</h4>
+                <span class="text-[11px] font-semibold ${dbSyncState.status === 'error' ? 'text-rose-400' : 'text-emerald-400'}">
+                  ${dbSyncState.lastSync ? 'Última sinc: ' + dbSyncState.lastSync : (dbConfig.provider === 'local' ? 'Modo Local Activo' : 'Listo')}
+                </span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Proveedor de Base de Datos</label>
+                <select id="db-provider" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="resources" ${dbConfig.provider === 'resources' ? 'selected' : ''}>Archivo local en resources/db.json (Recomendado)</option>
+                  <option value="local" ${dbConfig.provider === 'local' ? 'selected' : ''}>Solo navegador (IndexedDB + localStorage)</option>
+                  <option value="firebase" ${dbConfig.provider === 'firebase' ? 'selected' : ''}>Firebase Realtime Database (Nube, sin SQL)</option>
+                  <option value="supabase" ${dbConfig.provider === 'supabase' ? 'selected' : ''}>Supabase (PostgreSQL REST API)</option>
+                </select>
+              </div>
+
+              <div id="db-resources-fields" class="space-y-2.5 ${dbConfig.provider === 'resources' ? '' : 'hidden'}">
+                <label class="block text-xs font-semibold text-gray-300">Ruta del archivo JSON local</label>
+                <input id="db-resources-path" type="text" placeholder="resources/db.json" value="${dbConfig.resourcesPath || 'resources/db.json'}"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <p class="text-[11px] text-gray-400">Al abrir la tienda se carga automáticamente <code class="text-gold-400">resources/db.json</code>. Cuando edites algo en Admin, pulsa <strong>Guardar en resources/db.json</strong> para actualizar el archivo.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="btn-db-save-resources" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
+                    Guardar en resources/db.json
+                  </button>
+                  <button type="button" id="btn-db-reload-resources" class="px-3.5 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
+                    Recargar desde resources/db.json
+                  </button>
+                </div>
+              </div>
+
+              <div id="db-firebase-fields" class="space-y-2 ${dbConfig.provider === 'firebase' ? '' : 'hidden'}">
+                <label class="block text-xs font-semibold text-gray-300">URL de Firebase Realtime Database</label>
+                <input id="db-firebase-url" type="url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" value="${dbConfig.firebaseUrl || ''}"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <p class="text-[11px] text-gray-400">En Firebase Console → Realtime Database → Reglas, asegúrate de permitir lectura pública (<code class="text-gold-400">.read: true</code>) para tus visitantes.</p>
+              </div>
+
+              <div id="db-supabase-fields" class="space-y-2.5 ${dbConfig.provider === 'supabase' ? '' : 'hidden'}">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Supabase Project URL</label>
+                  <input id="db-supabase-url" type="url" placeholder="https://xxxxx.supabase.co" value="${dbConfig.supabaseUrl || ''}"
+                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Supabase Anon Public Key</label>
+                  <input id="db-supabase-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." value="${dbConfig.supabaseKey || ''}"
+                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre de la tabla</label>
+                  <input id="db-supabase-table" type="text" placeholder="majestic_store" value="${dbConfig.supabaseTable || 'majestic_store'}"
+                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                </div>
+              </div>
+
+              ${dbSyncState.error ? `<p class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">Error: ${dbSyncState.error}</p>` : ''}
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                  Guardar configuración
+                </button>
+                <button type="button" id="btn-db-push" class="py-2.5 px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs">
+                  Subir a la nube
+                </button>
+                <button type="button" id="btn-db-pull" class="py-2.5 px-3.5 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
+                  Descargar
+                </button>
+              </div>
+            </form>
+
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3">
+                <h4 class="font-bold text-white text-sm">Respaldo Manual (JSON)</h4>
+                <p class="text-xs text-gray-400">Descarga todo tu catálogo, banners, temas, publicaciones y usuarios en un archivo JSON o restaura desde uno.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="btn-db-export" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                    Exportar respaldo (.json)
+                  </button>
+                  <label class="px-4 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs cursor-pointer">
+                    Importar respaldo (.json)
+                    <input id="input-db-import" type="file" accept=".json,application/json" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-white text-sm">SQL para Supabase (si usas Supabase)</h4>
+                  <button type="button" id="btn-copy-sql" class="px-2.5 py-1 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-[11px] font-semibold text-gold-400">Copiar SQL</button>
+                </div>
+                <pre class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-[11px] text-gray-300 overflow-x-auto font-mono">${sqlSnippet}</pre>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-white text-sm">Para GitHub Pages (todos los visitantes)</h4>
+                  <button type="button" id="btn-copy-dbcfg" class="px-2.5 py-1 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-[11px] font-semibold text-gold-400">Copiar DEFAULT_DB_CONFIG</button>
+                </div>
+                <p class="text-[11px] text-gray-400">Pega esto en <code class="text-gold-400">DEFAULT_DB_CONFIG</code> dentro de <code class="text-gold-400">index.html</code> antes de subir a GitHub para que cualquier visitante cargue la base de datos automáticamente.</p>
+                <pre class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-[11px] text-gray-300 overflow-x-auto font-mono">const DEFAULT_DB_CONFIG = ${configSnippet};</pre>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       if (window.lucide) lucide.createIcons();
@@ -2836,6 +3261,130 @@
           applyTheme(active);
           persistAdminData();
           renderAdminTabContent();
+        } else if (e.target.id === "db-provider") {
+          const prov = e.target.value;
+          const resBox = document.getElementById("db-resources-fields");
+          if (resBox) resBox.classList.toggle("hidden", prov !== "resources");
+          document.getElementById("db-firebase-fields").classList.toggle("hidden", prov !== "firebase");
+          document.getElementById("db-supabase-fields").classList.toggle("hidden", prov !== "supabase");
+        } else if (e.target.id === "input-db-import" && e.target.files && e.target.files[0]) {
+          const file = e.target.files[0];
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (applyStoreSnapshot(parsed)) {
+                persistAdminData();
+                renderAdminTabContent();
+                showToast("Respaldo JSON importado y guardado");
+              } else {
+                showToast("El archivo JSON no tiene un formato válido", "error");
+              }
+            } catch (err) {
+              showToast("Error al leer el archivo JSON", "error");
+            }
+          };
+          reader.readAsText(file);
+        }
+      });
+
+      contentBox.addEventListener("submit", async e => {
+        if (e.target.id !== "admin-db-form") return;
+        e.preventDefault();
+        dbConfig = {
+          provider: document.getElementById("db-provider").value,
+          resourcesPath: (document.getElementById("db-resources-path")?.value || "resources/db.json").trim(),
+          firebaseUrl: document.getElementById("db-firebase-url").value.trim(),
+          supabaseUrl: document.getElementById("db-supabase-url").value.trim(),
+          supabaseKey: document.getElementById("db-supabase-key").value.trim(),
+          supabaseTable: document.getElementById("db-supabase-table").value.trim() || "majestic_store"
+        };
+        try { localStorage.setItem("majestic_tcg_db_config", JSON.stringify(dbConfig)); } catch (err) {}
+        updateDbStatusBadge();
+        if (dbConfig.provider === "resources") {
+          saveToIndexedDB(getStoreSnapshot());
+          renderAdminTabContent();
+          showToast("Configurado para leer desde " + dbConfig.resourcesPath);
+        } else if (dbConfig.provider === "local") {
+          saveToIndexedDB(getStoreSnapshot());
+          renderAdminTabContent();
+          showToast("Modo Local (IndexedDB) guardado");
+        } else {
+          const res = await pushSnapshotToCloud(getStoreSnapshot());
+          renderAdminTabContent();
+          if (res.ok) showToast("Conectado y sincronizado con la base de datos");
+          else showToast("Error al conectar: " + res.error, "error");
+        }
+      });
+
+      contentBox.addEventListener("click", async e => {
+        const id = e.target.id;
+        if (id === "btn-db-save-resources") {
+          const res = await saveSnapshotToResourcesFile(getStoreSnapshot());
+          if (res.ok) {
+            renderAdminTabContent();
+            showToast(res.method === "picker" ? "Archivo resources/db.json guardado" : "Descargado db.json — colócalo en resources/db.json");
+          }
+        } else if (id === "btn-db-reload-resources") {
+          const res = await pullFromResourcesJson();
+          if (res.ok && res.data) {
+            try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (err) {}
+            applyStoreSnapshot(res.data);
+            saveToLocalStorageOnly();
+            await saveToIndexedDB(res.data);
+            updateDbStatusBadge();
+            renderAdminTabContent();
+            showToast("Catálogo recargado desde resources/db.json");
+          } else {
+            showToast("No se pudo leer resources/db.json: " + (res.error || ""), "error");
+          }
+        } else if (id === "btn-db-push") {
+          if (dbConfig.provider === "local") {
+            await saveToIndexedDB(getStoreSnapshot());
+            showToast("Guardado en IndexedDB local");
+            return;
+          }
+          const res = await pushSnapshotToCloud(getStoreSnapshot());
+          renderAdminTabContent();
+          if (res.ok) showToast("Datos subidos a la nube correctamente");
+          else showToast("Error al subir: " + res.error, "error");
+        } else if (id === "btn-db-pull") {
+          if (dbConfig.provider === "local") {
+            const d = await loadFromIndexedDB();
+            if (d && applyStoreSnapshot(d)) showToast("Datos restaurados desde IndexedDB");
+            else showToast("No hay datos previos en IndexedDB", "error");
+            return;
+          }
+          const res = await pullSnapshotFromCloud();
+          if (res.ok && res.data) {
+            applyStoreSnapshot(res.data);
+            saveToLocalStorageOnly();
+            await saveToIndexedDB(res.data);
+            renderAdminTabContent();
+            showToast("Datos descargados desde la nube");
+          } else if (res.ok) {
+            showToast("La base de datos en la nube aún está vacía", "error");
+          } else {
+            renderAdminTabContent();
+            showToast("Error al descargar: " + res.error, "error");
+          }
+        } else if (id === "btn-db-export") {
+          const blob = new Blob([JSON.stringify(getStoreSnapshot(), null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `majestic-tcg-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("Respaldo JSON descargado");
+        } else if (id === "btn-copy-sql") {
+          const tbl = dbConfig.supabaseTable || "majestic_store";
+          const sql = `create table if not exists ${tbl} (\n  id text primary key,\n  data jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table ${tbl} enable row level security;\ncreate policy "Public read/write" on ${tbl} for all using (true) with check (true);`;
+          copyTextFallback(sql);
+        } else if (id === "btn-copy-dbcfg") {
+          copyTextFallback("const DEFAULT_DB_CONFIG = " + JSON.stringify(dbConfig, null, 2) + ";");
         }
       });
     }
