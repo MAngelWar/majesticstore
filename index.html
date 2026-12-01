@@ -302,6 +302,13 @@
               <option value="price-desc">Precio: Mayor a menor</option>
               <option value="name-asc">Nombre: A - Z</option>
             </select>
+
+            <button id="btn-toggle-adv-filters" type="button"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-sm font-semibold text-gray-200 hover:text-gold-400 transition-colors shrink-0">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-400"></i>
+              <span>Filtros</span>
+              <span id="adv-filter-count" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-gold-500 text-obsidian-950 text-[11px] font-bold flex items-center justify-center">0</span>
+            </button>
           </div>
         </div>
 
@@ -319,6 +326,132 @@
             <input id="toggle-instock" type="checkbox" class="w-4 h-4 rounded border-obsidian-600 bg-obsidian-800 text-gold-500 focus:ring-gold-500" />
             <span>Solo en stock</span>
           </label>
+        </div>
+
+        <div id="adv-filters-panel" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-obsidian-950/80 border border-obsidian-700/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-obsidian-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-400"></i>
+              <h3 class="text-sm font-bold text-white">Filtro Avanzado de Cartas y Productos</h3>
+            </div>
+            <button id="btn-clear-adv-filters" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300">
+              Limpiar filtros avanzados
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Precio mín (USD)</label>
+              <input id="af-price-min" type="number" step="0.01" min="0" placeholder="0.00"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Precio máx (USD)</label>
+              <input id="af-price-max" type="number" step="0.01" min="0" placeholder="Sin límite"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Marca / TCG</label>
+              <select id="af-brand" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Etiqueta / Rareza</label>
+              <select id="af-badge" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Stock mínimo</label>
+              <input id="af-stock-min" type="number" min="0" placeholder="0"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Tipo de carta</label>
+              <select id="af-card-type" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todos</option>
+                <option value="monstruo">Monstruo</option>
+                <option value="magica">Mágica / Spell</option>
+                <option value="trampa">Trampa / Trap</option>
+                <option value="efecto">Efecto</option>
+                <option value="normal">Normal</option>
+                <option value="fusion">Fusión</option>
+                <option value="sincronia">Sincronía / Synchro</option>
+                <option value="xyz">Xyz</option>
+                <option value="enlace">Enlace / Link</option>
+                <option value="pendulo">Péndulo / Pendulum</option>
+                <option value="ritual">Ritual</option>
+                <option value="cantante">Cantante / Tuner</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Atributo</label>
+              <select id="af-attribute" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todos</option>
+                <option value="luz">LUZ / LIGHT</option>
+                <option value="oscuridad">OSCURIDAD / DARK</option>
+                <option value="fuego">FUEGO / FIRE</option>
+                <option value="agua">AGUA / WATER</option>
+                <option value="viento">VIENTO / WIND</option>
+                <option value="tierra">TIERRA / EARTH</option>
+                <option value="divino">DIVINO / DIVINE</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Raza / Subtipo</label>
+              <input id="af-race" type="text" list="af-race-list" placeholder="Ej. Dragón, Quick-Play"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              <datalist id="af-race-list"></datalist>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Sección YDK</label>
+              <select id="af-ydk-section" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+                <option value="Main">Main Deck</option>
+                <option value="Extra">Extra Deck</option>
+                <option value="Side">Side Deck</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Nivel mín</label>
+                <input id="af-lvl-min" type="number" min="0" max="13" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Nivel máx</label>
+                <input id="af-lvl-max" type="number" min="0" max="13" placeholder="13"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">ATK mín</label>
+                <input id="af-atk-min" type="number" min="0" step="100" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">ATK máx</label>
+                <input id="af-atk-max" type="number" min="0" step="100" placeholder="5000"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">DEF mín</label>
+                <input id="af-def-min" type="number" min="0" step="100" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">DEF máx</label>
+                <input id="af-def-max" type="number" min="0" step="100" placeholder="5000"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -812,12 +945,31 @@
 
     const PRODUCTS = [];
 
+    const DEFAULT_ADV_FILTERS = {
+      priceMin: "",
+      priceMax: "",
+      brand: "",
+      badge: "",
+      stockMin: "",
+      cardType: "",
+      attribute: "",
+      race: "",
+      ydkSection: "",
+      lvlMin: "",
+      lvlMax: "",
+      atkMin: "",
+      atkMax: "",
+      defMin: "",
+      defMax: ""
+    };
+
     const state = {
       category: "all",
       search: "",
       sort: "featured",
       inStockOnly: false,
       wishlistOnly: false,
+      adv: { ...DEFAULT_ADV_FILTERS },
       cart: {},
       wishlist: [],
     };
@@ -865,6 +1017,57 @@
       }, 2600);
     }
 
+    function refreshAdvFilterOptions() {
+      const brandSel = document.getElementById("af-brand");
+      const badgeSel = document.getElementById("af-badge");
+      const raceList = document.getElementById("af-race-list");
+      if (brandSel) {
+        const cur = state.adv.brand;
+        const brands = Array.from(new Set(PRODUCTS.map(p => p.brand).filter(Boolean))).sort();
+        brandSel.innerHTML = '<option value="">Todas</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join("");
+        brandSel.value = cur;
+      }
+      if (badgeSel) {
+        const cur = state.adv.badge;
+        const badges = Array.from(new Set(PRODUCTS.map(p => p.badge).filter(Boolean))).sort();
+        badgeSel.innerHTML = '<option value="">Todas</option>' + badges.map(b => `<option value="${b}">${b}</option>`).join("");
+        badgeSel.value = cur;
+      }
+      if (raceList) {
+        const races = Array.from(new Set(PRODUCTS.map(p => p.specs && p.specs["Raza"]).filter(Boolean))).sort();
+        raceList.innerHTML = races.map(r => `<option value="${r}"></option>`).join("");
+      }
+    }
+
+    function updateAdvFilterBadge() {
+      const count = Object.values(state.adv).filter(v => String(v).trim() !== "").length;
+      const badge = document.getElementById("adv-filter-count");
+      if (!badge) return;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function getCardNumericStat(p, kind) {
+      const specs = p.specs || {};
+      if (kind === "lvl") {
+        const raw = specs["Nivel"] ?? specs["Rango"] ?? specs["Link"] ?? specs["Nivel / Link"];
+        if (raw == null) return null;
+        const n = parseInt(raw, 10);
+        return Number.isNaN(n) ? null : n;
+      }
+      const ad = specs["ATK / DEF"];
+      if (!ad) return null;
+      const parts = String(ad).split("/");
+      const raw = kind === "atk" ? parts[0] : parts[1];
+      if (!raw) return null;
+      const n = parseInt(raw.trim(), 10);
+      return Number.isNaN(n) ? null : n;
+    }
+
     function getFilteredProducts() {
       let list = PRODUCTS.filter(p => p.visible !== false);
       if (state.category !== "all") list = list.filter(p => p.category === state.category);
@@ -872,13 +1075,79 @@
       if (state.wishlistOnly) list = list.filter(p => state.wishlist.includes(p.id));
       if (state.search.trim() !== "") {
         const q = state.search.trim().toLowerCase();
-        list = list.filter(p =>
-          p.name.toLowerCase().includes(q) ||
-          p.categoryLabel.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
-        );
+        list = list.filter(p => {
+          const specText = p.specs ? Object.values(p.specs).join(" ").toLowerCase() : "";
+          return (p.name || "").toLowerCase().includes(q) ||
+            (p.categoryLabel || "").toLowerCase().includes(q) ||
+            (p.brand || "").toLowerCase().includes(q) ||
+            (p.description || "").toLowerCase().includes(q) ||
+            specText.includes(q);
+        });
       }
+
+      const a = state.adv;
+      if (a.priceMin !== "") list = list.filter(p => Number(p.price) >= Number(a.priceMin));
+      if (a.priceMax !== "") list = list.filter(p => Number(p.price) <= Number(a.priceMax));
+      if (a.brand !== "") list = list.filter(p => p.brand === a.brand);
+      if (a.badge !== "") list = list.filter(p => p.badge === a.badge);
+      if (a.stockMin !== "") list = list.filter(p => Number(p.stock) >= Number(a.stockMin));
+
+      if (a.cardType !== "") {
+        const typeSynonyms = {
+          monstruo: ["monstruo", "monster"],
+          magica: ["mágica", "magica", "spell"],
+          trampa: ["trampa", "trap"],
+          efecto: ["efecto", "effect"],
+          normal: ["normal"],
+          fusion: ["fusión", "fusion"],
+          sincronia: ["sincronía", "sincronia", "synchro"],
+          xyz: ["xyz"],
+          enlace: ["enlace", "link"],
+          pendulo: ["péndulo", "pendulo", "pendulum"],
+          ritual: ["ritual"],
+          cantante: ["cantante", "tuner"]
+        };
+        const keys = typeSynonyms[a.cardType] || [a.cardType];
+        list = list.filter(p => {
+          const t = ((p.specs && p.specs["Tipo"]) || "").toLowerCase();
+          return keys.some(k => t.includes(k));
+        });
+      }
+
+      if (a.attribute !== "") {
+        const attrSynonyms = {
+          luz: ["luz", "light"],
+          oscuridad: ["oscuridad", "dark"],
+          fuego: ["fuego", "fire"],
+          agua: ["agua", "water"],
+          viento: ["viento", "wind"],
+          tierra: ["tierra", "earth"],
+          divino: ["divino", "divine"]
+        };
+        const keys = attrSynonyms[a.attribute] || [a.attribute];
+        list = list.filter(p => {
+          const attr = ((p.specs && p.specs["Atributo"]) || "").toLowerCase();
+          return keys.some(k => attr.includes(k));
+        });
+      }
+
+      if (a.race.trim() !== "") {
+        const rq = a.race.trim().toLowerCase();
+        list = list.filter(p => ((p.specs && p.specs["Raza"]) || "").toLowerCase().includes(rq));
+      }
+
+      if (a.ydkSection !== "") {
+        const sq = a.ydkSection.toLowerCase();
+        list = list.filter(p => ((p.specs && p.specs["Sección YDK"]) || "").toLowerCase().includes(sq));
+      }
+
+      if (a.lvlMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "lvl"); return n !== null && n >= Number(a.lvlMin); });
+      if (a.lvlMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "lvl"); return n !== null && n <= Number(a.lvlMax); });
+      if (a.atkMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "atk"); return n !== null && n >= Number(a.atkMin); });
+      if (a.atkMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "atk"); return n !== null && n <= Number(a.atkMax); });
+      if (a.defMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "def"); return n !== null && n >= Number(a.defMin); });
+      if (a.defMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "def"); return n !== null && n <= Number(a.defMax); });
+
       if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
       else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
       else if (state.sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name));
@@ -932,6 +1201,7 @@
     }
 
     function renderProducts() {
+      refreshAdvFilterOptions();
       const grid = document.getElementById("product-grid");
       const empty = document.getElementById("empty-state");
       const countEl = document.getElementById("catalog-count");
@@ -1338,6 +1608,42 @@
         }
       });
 
+      const advFieldMap = [
+        ["af-price-min", "priceMin"], ["af-price-max", "priceMax"],
+        ["af-brand", "brand"], ["af-badge", "badge"], ["af-stock-min", "stockMin"],
+        ["af-card-type", "cardType"], ["af-attribute", "attribute"],
+        ["af-race", "race"], ["af-ydk-section", "ydkSection"],
+        ["af-lvl-min", "lvlMin"], ["af-lvl-max", "lvlMax"],
+        ["af-atk-min", "atkMin"], ["af-atk-max", "atkMax"],
+        ["af-def-min", "defMin"], ["af-def-max", "defMax"]
+      ];
+
+      function clearAdvFilters() {
+        state.adv = { ...DEFAULT_ADV_FILTERS };
+        advFieldMap.forEach(([id]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        updateAdvFilterBadge();
+        renderProducts();
+      }
+
+      document.getElementById("btn-toggle-adv-filters").addEventListener("click", () => {
+        document.getElementById("adv-filters-panel").classList.toggle("hidden");
+      });
+      document.getElementById("btn-clear-adv-filters").addEventListener("click", clearAdvFilters);
+
+      advFieldMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ev = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(ev, e => {
+          state.adv[key] = e.target.value;
+          updateAdvFilterBadge();
+          renderProducts();
+        });
+      });
+
       document.getElementById("btn-reset-filters").addEventListener("click", () => {
         state.category = "all";
         state.search = "";
@@ -1348,6 +1654,7 @@
         clearBtn.classList.add("hidden");
         document.getElementById("sort-select").value = "featured";
         document.getElementById("toggle-instock").checked = false;
+        clearAdvFilters();
         renderCategoryTabs();
         updateBadges();
         renderProducts();
