@@ -654,7 +654,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-admin-reset-data" type="button" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-300">
-            Restaurar demo
+            Recargar resources/db.json
           </button>
           <button id="btn-admin-logout" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
             Cerrar sesión
@@ -711,164 +711,7 @@
       accesorios: "resources/accesorios.jpg"
     };
 
-    const PRODUCTS = [
-      {
-        id: "ygo-card-01",
-        name: "S:P Little Knight — Secret Rare (1st Ed.)",
-        category: "cartas",
-        categoryLabel: "Cartas Sueltas",
-        price: 28.50,
-        stock: 3,
-        badge: "Competitivo",
-        brand: "Yu-Gi-Oh! TCG",
-        specs: { "Estado": "Near Mint (NM)", "Rareza": "Secret Rare", "Idioma": "Inglés", "Protección": "Incluye Toploader" },
-        description: "Staple de Extra Deck indispensable en el formato actual. Verificada original y enviada con doble protección.",
-        image: "https://images.ygoprodeck.com/images/cards/29301450.jpg"
-      },
-      {
-        id: "ygo-card-02",
-        name: "Ash Blossom & Joyous Spring — Quarter Century",
-        category: "cartas",
-        categoryLabel: "Cartas Sueltas",
-        price: 19.00,
-        stock: 4,
-        badge: "QCSR",
-        brand: "Yu-Gi-Oh! TCG",
-        specs: { "Estado": "Near Mint (NM)", "Rareza": "Quarter Century Secret", "Idioma": "Inglés", "Edición": "25th Anniversary" },
-        description: "Handtrap clásica en acabado Quarter Century Secret Rare para brillar en tu mazo o carpeta de colección.",
-        image: "https://images.ygoprodeck.com/images/cards/14558127.jpg"
-      },
-      {
-        id: "ygo-card-03",
-        name: "Infinite Impermanence — Ultra Rare",
-        category: "cartas",
-        categoryLabel: "Cartas Sueltas",
-        price: 9.50,
-        stock: 6,
-        badge: "Staple",
-        brand: "Yu-Gi-Oh! TCG",
-        specs: { "Estado": "Near Mint (NM)", "Rareza": "Ultra Rare", "Idioma": "Español / Inglés", "Stock": "Playset disponible" },
-        description: "Carta trampa versátil jugable desde la mano. Ideal para completar tu side o main deck.",
-        image: "https://images.ygoprodeck.com/images/cards/10045474.jpg"
-      },
-      {
-        id: "seal-01",
-        name: "Booster Pack — Edición Coleccionista (Sobre x9)",
-        category: "sellados",
-        categoryLabel: "Sobres y Sellados",
-        price: 5.50,
-        stock: 18,
-        badge: "Sellado",
-        brand: "TCG Oficial",
-        specs: { "Contenido": "9 cartas por sobre", "Sellado": "Fábrica original", "Garantía": "1 Foil por sobre", "Idioma": "Inglés" },
-        description: "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
-        image: IMG.cartas
-      },
-      {
-        id: "seal-02",
-        name: "Structure Deck — Trono Arcano (Caja Sellada)",
-        category: "sellados",
-        categoryLabel: "Sobres y Sellados",
-        price: 14.00,
-        stock: 0,
-        badge: "Agotado",
-        brand: "Yu-Gi-Oh! TCG",
-        specs: { "Contenido": "46 cartas + tapete guía", "Sellado": "Caja original", "Nivel": "Listo para jugar", "Idioma": "Español" },
-        description: "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
-        image: IMG.hero
-      },
-      {
-        id: "slv-01",
-        name: "Forros Matte Obsidian — Tamaño Japonés (60 u.)",
-        category: "forros",
-        categoryLabel: "Forros / Sleeves",
-        price: 7.50,
-        stock: 15,
-        badge: "Top Ventas",
-        brand: "Majestic Pro",
-        specs: { "Medida": "62 × 89 mm (Yu-Gi-Oh!)", "Cantidad": "60 protectores", "Acabado": "Matte texturizado", "Libre de PVC": "Sí, archivo seguro" },
-        description: "Barajeo suave sin reflejos, esquinas reforzadas y opacidad total para torneos oficiales.",
-        image: IMG.forros
-      },
-      {
-        id: "slv-02",
-        name: "Forros Royal Gold — Tamaño Estándar (100 u.)",
-        category: "forros",
-        categoryLabel: "Forros / Sleeves",
-        price: 11.00,
-        stock: 10,
-        badge: "100 uds",
-        brand: "Majestic Pro",
-        specs: { "Medida": "66 × 91 mm (MTG / Pokémon)", "Cantidad": "100 protectores", "Acabado": "Dorado satinado", "Grosor": "120 micras" },
-        description: "Diseñados para mazos de 60 a 100 cartas con ajuste firme y excelente resistencia al desgaste.",
-        image: IMG.forros
-      },
-      {
-        id: "slv-03",
-        name: "Inner Sleeves Perfect Fit — Carga Superior (100 u.)",
-        category: "forros",
-        categoryLabel: "Forros / Sleeves",
-        price: 4.50,
-        stock: 22,
-        badge: "Doble Forro",
-        brand: "Majestic Pro",
-        specs: { "Medida": "60 × 87 mm / 64 × 89 mm", "Cantidad": "100 fundas internas", "Transparencia": "Cristal HD", "Uso": "Doble protección" },
-        description: "Primera capa ultra delgada para sellar tus cartas contra polvo y humedad antes del sleeve principal.",
-        image: IMG.forros
-      },
-      {
-        id: "dbx-01",
-        name: "Deckbox Magnético Esmeralda & Oro (100+)",
-        category: "deckboxes",
-        categoryLabel: "Deckboxes",
-        price: 24.00,
-        stock: 7,
-        badge: "Premium",
-        brand: "Majestic Vault",
-        specs: { "Capacidad": "100+ cartas doble forro", "Material": "Cuero PU + microfibra", "Cierre": "4 imanes neodimio", "Color": "Esmeralda / Oro" },
-        description: "Interior aterciopelado que evita rayones y tapa abatible de acceso rápido durante la partida.",
-        image: IMG.deckboxes
-      },
-      {
-        id: "dbx-02",
-        name: "Deckbox Doble + Bandeja de Dados",
-        category: "deckboxes",
-        categoryLabel: "Deckboxes",
-        price: 34.00,
-        stock: 4,
-        badge: "2 Mazos",
-        brand: "Majestic Vault",
-        specs: { "Capacidad": "200+ cartas + dados", "Compartimentos": "2 mazos + cajón extraíble", "Material": "Cuero sintético rígido", "Cierre": "Magnético reforzado" },
-        description: "Transporta Main Deck, Extra Deck, Side Deck y tus dados en una sola caja compacta y resistente.",
-        image: IMG.deckboxes
-      },
-      {
-        id: "acc-01",
-        name: "Playmat Neopreno Bordes Cosidos — Obsidian",
-        category: "accesorios",
-        categoryLabel: "Accesorios",
-        price: 22.00,
-        stock: 8,
-        badge: "Antideslizante",
-        brand: "Majestic Arena",
-        specs: { "Dimensiones": "60 × 35 cm", "Grosor": "3 mm neopreno", "Bordes": "Costura anti-deshilache", "Base": "Goma antideslizante" },
-        description: "Superficie suave de baja fricción para deslizar cartas con facilidad y base firme sobre cualquier mesa.",
-        image: IMG.accesorios
-      },
-      {
-        id: "acc-02",
-        name: "Carpeta Binder con Cierre — 9 Bolsillos (360 Cartas)",
-        category: "accesorios",
-        categoryLabel: "Accesorios",
-        price: 29.00,
-        stock: 5,
-        badge: "360 espacios",
-        brand: "Majestic Vault",
-        specs: { "Capacidad": "360 cartas (carga lateral)", "Páginas": "20 hojas negras sin ácido", "Cierre": "Cremallera perimetral", "Compatible": "Doble forro" },
-        description: "Protege tu colección de cambios y tradeos con bolsillos laterales que impiden que las cartas se salgan.",
-        image: IMG.accesorios
-      }
-    ];
+    const PRODUCTS = [];
 
     const state = {
       category: "all",
@@ -1604,82 +1447,15 @@
       }
     ];
 
-    const DEFAULT_CATEGORIES = [
-      { id: "cartas", label: "Cartas Sueltas", badge: "Singles & Foil", subtitle: "Staples competitivas, Secret Rares y cartas de colección.", image: IMG.cartas, visible: true },
-      { id: "sellados", label: "Sobres y Sellados", badge: "Sellado Oficial", subtitle: "Booster packs y decks preconstruidos sellados de fábrica.", image: IMG.hero, visible: true },
-      { id: "forros", label: "Forros / Sleeves", badge: "Japanese & Standard", subtitle: "Matte antideslizantes, outer sleeves y perfect fit.", image: IMG.forros, visible: true },
-      { id: "deckboxes", label: "Deckboxes", badge: "Cierre Magnético", subtitle: "Cajas rígidas y dobles con espacio para dados y tokens.", image: IMG.deckboxes, visible: true },
-      { id: "accesorios", label: "Accesorios", badge: "Torneo & Archivo", subtitle: "Neopreno con bordes cosidos, binders y dados metálicos.", image: IMG.accesorios, visible: true }
-    ];
+    const DEFAULT_CATEGORIES = [];
 
-    const DEFAULT_BANNERS = [
-      {
-        id: "bnr-1",
-        active: true,
-        badge: "OFERTA ESPECIAL",
-        title: "Combo Competitivo: Forros Matte + Deckbox Magnético",
-        subtitle: "Llévate protección completa de torneo con 15% de descuento al armar tu combo esta semana.",
-        ctaText: "Ver Forros y Deckboxes",
-        ctaUrl: "#catalogo",
-        theme: "gold",
-        image: IMG.deckboxes
-      },
-      {
-        id: "bnr-2",
-        active: true,
-        badge: "NUEVO STOCK",
-        title: "Singles Verificadas & Quarter Century Secret Rare",
-        subtitle: "Ya disponibles S:P Little Knight, Ash Blossom y staples de formato en estado Near Mint.",
-        ctaText: "Explorar Cartas",
-        ctaUrl: "#catalogo",
-        theme: "arcane",
-        image: IMG.cartas
-      },
-      {
-        id: "bnr-3",
-        active: true,
-        badge: "TORNEO OTS",
-        title: "Sábado de Duelos — Inscripción Abierta",
-        subtitle: "Participa este fin de semana, recibe sobres OTS por inscripción y compite por premios del Top 4.",
-        ctaText: "Ver Publicaciones",
-        ctaUrl: "#publicaciones",
-        theme: "emerald",
-        image: IMG.hero
-      }
-    ];
+    const DEFAULT_BANNERS = [];
 
-    const DEFAULT_POSTS = [
-      {
-        id: "post-1",
-        title: "Torneo Local OTS — Sábado 4:00 PM",
-        category: "Torneo",
-        date: "2026-12-05",
-        summary: "Inscripción $10 USD con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes.",
-        url: "#catalogo",
-        status: "Publicado"
-      },
-      {
-        id: "post-2",
-        title: "Nueva remesa de Singles y Quarter Century",
-        category: "Noticia",
-        date: "2026-12-01",
-        summary: "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck.",
-        url: "#catalogo",
-        status: "Publicado"
-      }
-    ];
+    const DEFAULT_POSTS = [];
 
-    const DEFAULT_LINKS = [
-      { id: "lnk-1", label: "Canal de WhatsApp — Pedidos", url: "https://wa.me/5350000000", icon: "message-circle", visible: true },
-      { id: "lnk-2", label: "Comunidad Discord Majestic", url: "https://discord.com", icon: "users", visible: true },
-      { id: "lnk-3", label: "Base de Cartas YGOPRODeck", url: "https://ygoprodeck.com", icon: "external-link", visible: true }
-    ];
+    const DEFAULT_LINKS = [];
 
-    const DEFAULT_USERS = [
-      { id: "usr-1", username: "admin", name: "Administrador Principal", role: "Admin", contact: "admin@majestictcg.com", status: "Activo" },
-      { id: "usr-2", username: "carlos_duel", name: "Carlos Pérez", role: "Cliente VIP", contact: "@carlosp", status: "Activo" },
-      { id: "usr-3", username: "elena_judge", name: "Elena Gómez", role: "Moderador", contact: "@elenajudge", status: "Activo" }
-    ];
+    const DEFAULT_USERS = [];
 
     const adminState = {
       isAuthenticated: false,
@@ -2000,23 +1776,26 @@
 
     async function initDatabaseSync() {
       updateDbStatusBadge();
+      if (dbConfig.provider === "resources") {
+        const res = await pullFromResourcesJson();
+        if (res.ok && res.data) {
+          try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (e) {}
+          applyStoreSnapshot(res.data);
+          saveToLocalStorageOnly();
+          await saveToIndexedDB(res.data);
+          updateDbStatusBadge();
+          if (adminState.isAuthenticated && adminState.activeTab === "database") {
+            renderAdminTabContent();
+          }
+          return;
+        }
+      }
       const idbData = await loadFromIndexedDB();
-      if (idbData && !localStorage.getItem("majestic_tcg_products")) {
+      if (idbData && PRODUCTS.length === 0) {
         applyStoreSnapshot(idbData);
         saveToLocalStorageOnly();
       }
-      if (dbConfig.provider === "resources") {
-        let isDirty = false;
-        try { isDirty = localStorage.getItem("majestic_tcg_local_dirty") === "1"; } catch (e) {}
-        if (!isDirty) {
-          const res = await pullFromResourcesJson();
-          if (res.ok && res.data) {
-            applyStoreSnapshot(res.data);
-            saveToLocalStorageOnly();
-            await saveToIndexedDB(res.data);
-          }
-        }
-      } else if (dbConfig.provider !== "local") {
+      if (dbConfig.provider !== "local" && dbConfig.provider !== "resources") {
         const res = await pullSnapshotFromCloud();
         if (res.ok && res.data) {
           applyStoreSnapshot(res.data);
@@ -2876,33 +2655,20 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         showToast("Sesión cerrada");
       });
 
-      document.getElementById("btn-admin-reset-data").addEventListener("click", () => {
-        try {
-          localStorage.removeItem("majestic_tcg_products");
-          localStorage.removeItem("majestic_tcg_banners");
-        localStorage.removeItem("majestic_tcg_categories");
-        adminState.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-        renderCategoryShowcase();
-        renderCategoryTabs();
-          localStorage.removeItem("majestic_tcg_posts");
-          localStorage.removeItem("majestic_tcg_links");
-          localStorage.removeItem("majestic_tcg_users");
-        } catch (err) {}
-        adminState.banners = JSON.parse(JSON.stringify(DEFAULT_BANNERS));
-        adminState.carouselIndex = 0;
-        adminState.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
-        adminState.links = JSON.parse(JSON.stringify(DEFAULT_LINKS));
-        adminState.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
-        adminState.themes = JSON.parse(JSON.stringify(DEFAULT_THEMES));
-        adminState.activeThemeId = "obsidian-gold";
-        localStorage.removeItem("majestic_tcg_themes");
-        localStorage.removeItem("majestic_tcg_active_theme");
-        applyTheme(getActiveTheme());
-        renderPromoBanner();
-        renderPublicPosts();
-        renderPublicLinks();
-        renderAdminTabContent();
-        showToast("Datos de demostración restaurados");
+      document.getElementById("btn-admin-reset-data").addEventListener("click", async () => {
+        const res = await pullFromResourcesJson();
+        if (res.ok && res.data) {
+          try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (err) {}
+          adminState.carouselIndex = 0;
+          applyStoreSnapshot(res.data);
+          saveToLocalStorageOnly();
+          await saveToIndexedDB(res.data);
+          updateDbStatusBadge();
+          renderAdminTabContent();
+          showToast("Datos recargados desde resources/db.json");
+        } else {
+          showToast("No se pudo cargar resources/db.json: " + (res.error || ""), "error");
+        }
       });
 
       document.getElementById("admin-tabs").addEventListener("click", e => {
