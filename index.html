@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
@@ -141,7 +141,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
         <img src="resources/logo.jpg" alt="MAJESTIC Logo"
-          class="w-11 h-11 rounded-xl object-contain bg-black/80 p-0.5 border border-gold-500/40 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform" />
+          width="44" height="44" class="w-11 h-11 rounded-xl object-contain bg-black/80 p-0.5 border border-gold-500/40 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform" />
         <div class="leading-tight">
           <span class="block text-lg font-extrabold tracking-wider text-white">MAJESTIC</span>
           <span class="block text-[10px] font-semibold tracking-[0.18em] text-gold-400 uppercase">Comunidad y Tienda TCG</span>
@@ -269,66 +269,8 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <button type="button" data-quick-cat="cartas"
-          class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
-          <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
-            <img src="resources/cartas.jpg"
-              alt="Cartas Sueltas y Sobres TCG"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-gold-500/30 text-gold-400 text-xs font-semibold">Singles &amp; Foil</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">Cartas Sueltas</h3>
-            <p class="text-xs text-gray-400 mt-1">Staples competitivas, Secret Rares y cartas de colección.</p>
-          </div>
-        </button>
-
-        <button type="button" data-quick-cat="forros"
-          class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
-          <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
-            <img src="resources/forros.jpg"
-              alt="Forros y Sleeves para cartas"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-arcane-400/30 text-arcane-400 text-xs font-semibold">Japanese &amp; Standard</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">Forros / Sleeves</h3>
-            <p class="text-xs text-gray-400 mt-1">Matte antideslizantes, outer sleeves y perfect fit.</p>
-          </div>
-        </button>
-
-        <button type="button" data-quick-cat="deckboxes"
-          class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
-          <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
-            <img src="resources/deckboxes.jpg"
-              alt="Deckboxes magnéticos de cuero"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-emerald-400/30 text-emerald-400 text-xs font-semibold">Cierre Magnético</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">Deckboxes</h3>
-            <p class="text-xs text-gray-400 mt-1">Cajas rígidas y dobles con espacio para dados y tokens.</p>
-          </div>
-        </button>
-
-        <button type="button" data-quick-cat="accesorios"
-          class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
-          <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
-            <img src="resources/accesorios.jpg"
-              alt="Playmats, carpetas y dados"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-sky-400/30 text-sky-300 text-xs font-semibold">Torneo &amp; Archivo</span>
-          </div>
-          <div class="p-4">
-            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">Playmats y Carpetas</h3>
-            <p class="text-xs text-gray-400 mt-1">Neopreno con bordes cosidos, binders y dados metálicos.</p>
-          </div>
-        </button>
+      <div id="category-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Rendered by JS -->
       </div>
     </section>
 
@@ -494,7 +436,7 @@
   <footer class="border-t border-obsidian-800 bg-obsidian-950 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
       <div class="flex items-center gap-3">
-        <img src="resources/logo.jpg" alt="MAJESTIC Logo" class="w-9 h-9 rounded-lg object-contain bg-black/80 p-0.5 border border-gold-500/30" />
+        <img src="resources/logo.jpg" alt="MAJESTIC Logo" width="36" height="36" class="w-9 h-9 rounded-lg object-contain bg-black/80 p-0.5 border border-gold-500/30" />
         <span class="font-extrabold text-white tracking-wider">MAJESTIC</span>
         <span>·</span>
         <span>Comunidad y Tienda TCG</span>
@@ -723,6 +665,7 @@
       <!-- Admin Tabs -->
       <div class="px-5 py-3 border-b border-obsidian-700/80 bg-obsidian-900 flex flex-wrap gap-2" id="admin-tabs">
         <button type="button" data-admin-tab="products" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Productos</button>
+        <button type="button" data-admin-tab="categories" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Categorías</button>
         <button type="button" data-admin-tab="banner" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Banner Publicitario</button>
         <button type="button" data-admin-tab="posts" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
         <button type="button" data-admin-tab="links" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
@@ -966,7 +909,7 @@
     }
 
     function getFilteredProducts() {
-      let list = PRODUCTS.slice();
+      let list = PRODUCTS.filter(p => p.visible !== false);
       if (state.category !== "all") list = list.filter(p => p.category === state.category);
       if (state.inStockOnly) list = list.filter(p => p.stock > 0);
       if (state.wishlistOnly) list = list.filter(p => state.wishlist.includes(p.id));
@@ -985,13 +928,50 @@
       return list;
     }
 
+    function renderCategoryShowcase() {
+      const grid = document.getElementById("category-showcase-grid");
+      if (!grid) return;
+      const visibleCats = adminState.categories.filter(c => c.visible !== false);
+      grid.innerHTML = visibleCats.slice(0, 4).map(c => `
+        <button type="button" data-quick-cat="${c.id}"
+          class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
+          <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
+            <img src="${c.image || IMG.cartas}" alt="${c.label}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-transparent"></div>
+            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/80 border border-gold-500/30 text-gold-400 text-xs font-semibold">${c.badge || c.label}</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-white group-hover:text-gold-400 transition-colors">${c.label}</h3>
+            <p class="text-xs text-gray-400 mt-1">${c.subtitle || ""}</p>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll("[data-quick-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.quickCat;
+          state.wishlistOnly = false;
+          renderCategoryTabs();
+          updateBadges();
+          renderProducts();
+          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
     function renderCategoryTabs() {
-      document.querySelectorAll(".cat-tab").forEach(btn => {
-        const active = btn.dataset.cat === state.category;
-        btn.className = active
+      const container = document.getElementById("category-tabs");
+      if (!container) return;
+      const visibleCats = adminState.categories.filter(c => c.visible !== false);
+      const allTabs = [{ id: "all", label: "Todos" }, ...visibleCats];
+      container.innerHTML = allTabs.map(c => {
+        const active = c.id === state.category;
+        const cls = active
           ? "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-obsidian-950 shadow-md shadow-gold-500/20 transition-all"
           : "cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 border border-obsidian-700 transition-all";
-      });
+        return `<button type="button" data-cat="${c.id}" class="${cls}">${c.label}</button>`;
+      }).join("");
     }
 
     function renderProducts() {
@@ -1501,6 +1481,9 @@
       // Inicializar secciones públicas dinámicas y Admin
       applyTheme(getActiveTheme());
       updateTopCupRateLabel();
+      renderCategoryShowcase();
+      renderCategoryTabs();
+      renderProducts();
       renderPromoBanner();
       renderPublicPosts();
       renderPublicLinks();
@@ -1605,6 +1588,14 @@
       }
     ];
 
+    const DEFAULT_CATEGORIES = [
+      { id: "cartas", label: "Cartas Sueltas", badge: "Singles & Foil", subtitle: "Staples competitivas, Secret Rares y cartas de colección.", image: IMG.cartas, visible: true },
+      { id: "sellados", label: "Sobres y Sellados", badge: "Sellado Oficial", subtitle: "Booster packs y decks preconstruidos sellados de fábrica.", image: IMG.hero, visible: true },
+      { id: "forros", label: "Forros / Sleeves", badge: "Japanese & Standard", subtitle: "Matte antideslizantes, outer sleeves y perfect fit.", image: IMG.forros, visible: true },
+      { id: "deckboxes", label: "Deckboxes", badge: "Cierre Magnético", subtitle: "Cajas rígidas y dobles con espacio para dados y tokens.", image: IMG.deckboxes, visible: true },
+      { id: "accesorios", label: "Accesorios", badge: "Torneo & Archivo", subtitle: "Neopreno con bordes cosidos, binders y dados metálicos.", image: IMG.accesorios, visible: true }
+    ];
+
     const DEFAULT_BANNERS = [
       {
         id: "bnr-1",
@@ -1683,6 +1674,8 @@
       editingUserId: null,
       editingBannerId: null,
       carouselIndex: 0,
+      editingCategoryId: null,
+      categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
       banners: JSON.parse(JSON.stringify(DEFAULT_BANNERS)),
       posts: JSON.parse(JSON.stringify(DEFAULT_POSTS)),
       links: JSON.parse(JSON.stringify(DEFAULT_LINKS)),
@@ -1700,6 +1693,11 @@
           PRODUCTS.length = 0;
           parsed.forEach(item => PRODUCTS.push(item));
         }
+      }
+      const savedCats = localStorage.getItem("majestic_tcg_categories");
+      if (savedCats) {
+        const parsedC = JSON.parse(savedCats);
+        if (Array.isArray(parsedC) && parsedC.length > 0) adminState.categories = parsedC;
       }
       const savedBanners = localStorage.getItem("majestic_tcg_banners");
       if (savedBanners) {
@@ -1727,6 +1725,7 @@
     function persistAdminData() {
       try {
         localStorage.setItem("majestic_tcg_products", JSON.stringify(PRODUCTS));
+        localStorage.setItem("majestic_tcg_categories", JSON.stringify(adminState.categories));
         localStorage.setItem("majestic_tcg_banners", JSON.stringify(adminState.banners));
         localStorage.setItem("majestic_tcg_posts", JSON.stringify(adminState.posts));
         localStorage.setItem("majestic_tcg_links", JSON.stringify(adminState.links));
@@ -1972,11 +1971,7 @@
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               <div class="grid grid-cols-2 gap-2">
                 <select id="ap-cat" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="cartas" ${editing?.category === 'cartas' ? 'selected' : ''}>Cartas Sueltas</option>
-                  <option value="sellados" ${editing?.category === 'sellados' ? 'selected' : ''}>Sobres y Sellados</option>
-                  <option value="forros" ${editing?.category === 'forros' ? 'selected' : ''}>Forros / Sleeves</option>
-                  <option value="deckboxes" ${editing?.category === 'deckboxes' ? 'selected' : ''}>Deckboxes</option>
-                  <option value="accesorios" ${editing?.category === 'accesorios' ? 'selected' : ''}>Accesorios</option>
+                  ${adminState.categories.map(c => `<option value="${c.id}" ${editing?.category === c.id ? 'selected' : ''}>${c.label}</option>`).join("")}
                 </select>
                 <input id="ap-brand" type="text" placeholder="Marca / TCG" value="${editing ? editing.brand : 'Majestic Pro'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
@@ -1993,6 +1988,10 @@
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               <textarea id="ap-desc" rows="3" placeholder="Descripción breve"
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">${editing ? editing.description : ''}</textarea>
+              <label class="inline-flex items-center gap-2 text-xs text-gray-200 cursor-pointer">
+                <input id="ap-visible" type="checkbox" ${editing ? (editing.visible !== false ? 'checked' : '') : 'checked'} class="w-4 h-4 rounded text-emerald-500" />
+                <span>Producto público en tienda</span>
+              </label>
               <div class="flex gap-2">
                 <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
                   ${editing ? "Guardar cambios" : "Agregar producto"}
@@ -2022,9 +2021,64 @@
                       <p class="text-xs text-gray-400">${p.categoryLabel} · <strong class="text-gold-400">${formatMoney(p.price)}</strong> · Stock: ${p.stock}</p>
                     </div>
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 cursor-pointer text-xs">
+                      <input type="checkbox" data-ap-toggle="${p.id}" ${p.visible !== false ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-emerald-500" />
+                      <span class="${p.visible !== false ? 'text-emerald-300 font-semibold' : 'text-gray-400'}">${p.visible !== false ? 'Público' : 'Oculto'}</span>
+                    </label>
                     <button type="button" data-ap-edit="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-xs text-white">Editar</button>
                     <button type="button" data-ap-del="${p.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (tab === "categories") {
+        const ed = adminState.categories.find(c => c.id === adminState.editingCategoryId);
+        box.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form id="admin-category-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-white text-sm">${ed ? "Editar categoría" : "Nueva categoría"}</h4>
+                <label class="inline-flex items-center gap-1.5 text-xs text-gray-200 cursor-pointer">
+                  <input id="ac-visible" type="checkbox" ${ed ? (ed.visible !== false ? "checked" : "") : "checked"} class="w-4 h-4 rounded text-emerald-500" />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <input id="ac-label" type="text" required placeholder="Nombre de categoría (ej. Playmats)" value="${ed ? ed.label.replace(/"/g, '&quot;') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="ac-badge" type="text" placeholder="Etiqueta corta (ej. Torneo & Archivo)" value="${ed ? (ed.badge || '') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <textarea id="ac-subtitle" rows="2" placeholder="Descripción breve"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">${ed ? (ed.subtitle || '') : ''}</textarea>
+              <input id="ac-image" type="text" placeholder="URL de imagen (opcional)" value="${ed ? (ed.image || '') : ''}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                  ${ed ? "Guardar cambios" : "Crear categoría"}
+                </button>
+                ${ed ? `<button type="button" id="ac-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+              </div>
+            </form>
+
+            <div class="lg:col-span-2 space-y-2.5">
+              ${adminState.categories.map(c => `
+                <div class="p-3.5 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${c.image || IMG.cartas}" alt="" class="w-14 h-11 rounded-xl object-cover bg-obsidian-950 shrink-0" />
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-white truncate">${c.label} <span class="text-xs font-normal text-gold-400">(${c.badge || c.id})</span></p>
+                      <p class="text-xs text-gray-400 truncate">${c.subtitle || ""}</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 cursor-pointer text-xs">
+                      <input type="checkbox" data-ac-toggle="${c.id}" ${c.visible !== false ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-emerald-500" />
+                      <span class="${c.visible !== false ? 'text-emerald-300 font-semibold' : 'text-gray-400'}">${c.visible !== false ? 'Visible' : 'Oculta'}</span>
+                    </label>
+                    <button type="button" data-ac-edit="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
+                    <button type="button" data-ac-del="${c.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>
                   </div>
                 </div>
               `).join("")}
@@ -2401,6 +2455,10 @@
         try {
           localStorage.removeItem("majestic_tcg_products");
           localStorage.removeItem("majestic_tcg_banners");
+        localStorage.removeItem("majestic_tcg_categories");
+        adminState.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+        renderCategoryShowcase();
+        renderCategoryTabs();
           localStorage.removeItem("majestic_tcg_posts");
           localStorage.removeItem("majestic_tcg_links");
           localStorage.removeItem("majestic_tcg_users");
@@ -2447,6 +2505,27 @@
           showToast("Producto eliminado");
         } else if (t.id === "ap-cancel") {
           adminState.editingProductId = null;
+          renderAdminTabContent();
+        }
+        // Categorías
+        else if (t.dataset.acEdit) {
+          adminState.editingCategoryId = t.dataset.acEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.acDel) {
+          if (adminState.categories.length <= 1) {
+            showToast("Debe existir al menos una categoría", "error");
+            return;
+          }
+          adminState.categories = adminState.categories.filter(c => c.id !== t.dataset.acDel);
+          if (state.category === t.dataset.acDel) state.category = "all";
+          persistAdminData();
+          renderCategoryShowcase();
+          renderCategoryTabs();
+          renderProducts();
+          renderAdminTabContent();
+          showToast("Categoría eliminada");
+        } else if (t.id === "ac-cancel") {
+          adminState.editingCategoryId = null;
           renderAdminTabContent();
         }
         // Banners Carrusel
@@ -2538,19 +2617,21 @@
             showToast(`Tasa actualizada: 1 USD = ${val} CUP`);
           }
         } else if (fid === "admin-product-form") {
-          const catMap = { cartas: "Cartas Sueltas", sellados: "Sobres y Sellados", forros: "Forros / Sleeves", deckboxes: "Deckboxes", accesorios: "Accesorios" };
           const cat = document.getElementById("ap-cat").value;
-          const imgVal = document.getElementById("ap-image").value.trim() || IMG[cat] || IMG.cartas;
+          const catObj = adminState.categories.find(c => c.id === cat);
+          const catLabel = catObj ? catObj.label : cat;
+          const imgVal = document.getElementById("ap-image").value.trim() || (catObj && catObj.image) || IMG[cat] || IMG.cartas;
           const data = {
             id: adminState.editingProductId || ("prod-" + Date.now()),
             name: document.getElementById("ap-name").value.trim(),
             category: cat,
-            categoryLabel: catMap[cat] || "Otros",
+            categoryLabel: catLabel,
             price: parseFloat(document.getElementById("ap-price").value) || 0,
             stock: parseInt(document.getElementById("ap-stock").value, 10) || 0,
             badge: document.getElementById("ap-badge").value.trim() || "Nuevo",
             brand: document.getElementById("ap-brand").value.trim() || "Majestic",
-            specs: { "Categoría": catMap[cat] || "TCG", "Garantía": "Original verificado" },
+            visible: document.getElementById("ap-visible").checked,
+            specs: { "Categoría": catLabel, "Garantía": "Original verificado" },
             description: document.getElementById("ap-desc").value.trim() || "Producto disponible en tienda.",
             image: imgVal
           };
@@ -2564,6 +2645,31 @@
             showToast("Producto agregado al catálogo");
           }
           persistAdminData();
+          renderProducts();
+          renderAdminTabContent();
+        } else if (fid === "admin-category-form") {
+          const label = document.getElementById("ac-label").value.trim();
+          const slug = adminState.editingCategoryId || label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || ("cat-" + Date.now());
+          const data = {
+            id: slug,
+            label: label,
+            badge: document.getElementById("ac-badge").value.trim() || label,
+            subtitle: document.getElementById("ac-subtitle").value.trim(),
+            image: document.getElementById("ac-image").value.trim() || IMG.cartas,
+            visible: document.getElementById("ac-visible").checked
+          };
+          if (adminState.editingCategoryId) {
+            adminState.categories = adminState.categories.map(c => c.id === adminState.editingCategoryId ? data : c);
+            PRODUCTS.forEach(p => { if (p.category === data.id) p.categoryLabel = data.label; });
+            adminState.editingCategoryId = null;
+            showToast("Categoría actualizada");
+          } else {
+            adminState.categories.push(data);
+            showToast("Categoría creada");
+          }
+          persistAdminData();
+          renderCategoryShowcase();
+          renderCategoryTabs();
           renderProducts();
           renderAdminTabContent();
         } else if (fid === "admin-banner-form") {
@@ -2696,6 +2802,26 @@
       contentBox.addEventListener("change", e => {
         if (e.target.id === "ab-image-preset" && e.target.value && IMG[e.target.value]) {
           document.getElementById("ab-image").value = IMG[e.target.value];
+        } else if (e.target.dataset.apToggle) {
+          const pid = e.target.dataset.apToggle;
+          const isVis = e.target.checked;
+          const prod = PRODUCTS.find(p => p.id === pid);
+          if (prod) prod.visible = isVis;
+          persistAdminData();
+          renderProducts();
+          renderAdminTabContent();
+          showToast(isVis ? "Producto visible en tienda" : "Producto ocultado");
+        } else if (e.target.dataset.acToggle) {
+          const cid = e.target.dataset.acToggle;
+          const isVis = e.target.checked;
+          adminState.categories = adminState.categories.map(c => c.id === cid ? { ...c, visible: isVis } : c);
+          if (!isVis && state.category === cid) state.category = "all";
+          persistAdminData();
+          renderCategoryShowcase();
+          renderCategoryTabs();
+          renderProducts();
+          renderAdminTabContent();
+          showToast(isVis ? "Categoría visible" : "Categoría oculta");
         } else if (e.target.dataset.postToggle) {
           const pid = e.target.dataset.postToggle;
           const isPub = e.target.checked;
