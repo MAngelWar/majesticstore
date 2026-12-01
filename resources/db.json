@@ -1,0 +1,461 @@
+{
+  "products": [
+    {
+      "id": "ygo-card-01",
+      "name": "S:P Little Knight — Secret Rare (1st Ed.)",
+      "category": "cartas",
+      "categoryLabel": "Cartas Sueltas",
+      "price": 28.5,
+      "stock": 3,
+      "badge": "Competitivo",
+      "brand": "Yu-Gi-Oh! TCG",
+      "specs": {
+        "Estado": "Near Mint (NM)",
+        "Rareza": "Secret Rare",
+        "Idioma": "Inglés",
+        "Protección": "Incluye Toploader"
+      },
+      "description": "Staple de Extra Deck indispensable en el formato actual. Verificada original y enviada con doble protección.",
+      "image": "https://images.ygoprodeck.com/images/cards/29301450.jpg"
+    },
+    {
+      "id": "ygo-card-02",
+      "name": "Ash Blossom & Joyous Spring — Quarter Century",
+      "category": "cartas",
+      "categoryLabel": "Cartas Sueltas",
+      "price": 19,
+      "stock": 4,
+      "badge": "QCSR",
+      "brand": "Yu-Gi-Oh! TCG",
+      "specs": {
+        "Estado": "Near Mint (NM)",
+        "Rareza": "Quarter Century Secret",
+        "Idioma": "Inglés",
+        "Edición": "25th Anniversary"
+      },
+      "description": "Handtrap clásica en acabado Quarter Century Secret Rare para brillar en tu mazo o carpeta de colección.",
+      "image": "https://images.ygoprodeck.com/images/cards/14558127.jpg"
+    },
+    {
+      "id": "ygo-card-03",
+      "name": "Infinite Impermanence — Ultra Rare",
+      "category": "cartas",
+      "categoryLabel": "Cartas Sueltas",
+      "price": 9.5,
+      "stock": 6,
+      "badge": "Staple",
+      "brand": "Yu-Gi-Oh! TCG",
+      "specs": {
+        "Estado": "Near Mint (NM)",
+        "Rareza": "Ultra Rare",
+        "Idioma": "Español / Inglés",
+        "Stock": "Playset disponible"
+      },
+      "description": "Carta trampa versátil jugable desde la mano. Ideal para completar tu side o main deck.",
+      "image": "https://images.ygoprodeck.com/images/cards/10045474.jpg"
+    },
+    {
+      "id": "seal-01",
+      "name": "Booster Pack — Edición Coleccionista (Sobre x9)",
+      "category": "sellados",
+      "categoryLabel": "Sobres y Sellados",
+      "price": 5.5,
+      "stock": 18,
+      "badge": "Sellado",
+      "brand": "TCG Oficial",
+      "specs": {
+        "Contenido": "9 cartas por sobre",
+        "Sellado": "Fábrica original",
+        "Garantía": "1 Foil por sobre",
+        "Idioma": "Inglés"
+      },
+      "description": "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
+      "image": "resources/cartas.jpg"
+    },
+    {
+      "id": "seal-02",
+      "name": "Structure Deck — Trono Arcano (Caja Sellada)",
+      "category": "sellados",
+      "categoryLabel": "Sobres y Sellados",
+      "price": 14,
+      "stock": 0,
+      "badge": "Agotado",
+      "brand": "Yu-Gi-Oh! TCG",
+      "specs": {
+        "Contenido": "46 cartas + tapete guía",
+        "Sellado": "Caja original",
+        "Nivel": "Listo para jugar",
+        "Idioma": "Español"
+      },
+      "description": "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
+      "image": "resources/hero.jpg"
+    },
+    {
+      "id": "slv-01",
+      "name": "Forros Matte Obsidian — Tamaño Japonés (60 u.)",
+      "category": "forros",
+      "categoryLabel": "Forros / Sleeves",
+      "price": 7.5,
+      "stock": 15,
+      "badge": "Top Ventas",
+      "brand": "Majestic Pro",
+      "specs": {
+        "Medida": "62 × 89 mm (Yu-Gi-Oh!)",
+        "Cantidad": "60 protectores",
+        "Acabado": "Matte texturizado",
+        "Libre de PVC": "Sí, archivo seguro"
+      },
+      "description": "Barajeo suave sin reflejos, esquinas reforzadas y opacidad total para torneos oficiales.",
+      "image": "resources/forros.jpg"
+    },
+    {
+      "id": "slv-02",
+      "name": "Forros Royal Gold — Tamaño Estándar (100 u.)",
+      "category": "forros",
+      "categoryLabel": "Forros / Sleeves",
+      "price": 11,
+      "stock": 10,
+      "badge": "100 uds",
+      "brand": "Majestic Pro",
+      "specs": {
+        "Medida": "66 × 91 mm (MTG / Pokémon)",
+        "Cantidad": "100 protectores",
+        "Acabado": "Dorado satinado",
+        "Grosor": "120 micras"
+      },
+      "description": "Diseñados para mazos de 60 a 100 cartas con ajuste firme y excelente resistencia al desgaste.",
+      "image": "resources/forros.jpg"
+    },
+    {
+      "id": "slv-03",
+      "name": "Inner Sleeves Perfect Fit — Carga Superior (100 u.)",
+      "category": "forros",
+      "categoryLabel": "Forros / Sleeves",
+      "price": 4.5,
+      "stock": 22,
+      "badge": "Doble Forro",
+      "brand": "Majestic Pro",
+      "specs": {
+        "Medida": "60 × 87 mm / 64 × 89 mm",
+        "Cantidad": "100 fundas internas",
+        "Transparencia": "Cristal HD",
+        "Uso": "Doble protección"
+      },
+      "description": "Primera capa ultra delgada para sellar tus cartas contra polvo y humedad antes del sleeve principal.",
+      "image": "resources/forros.jpg"
+    },
+    {
+      "id": "dbx-01",
+      "name": "Deckbox Magnético Esmeralda & Oro (100+)",
+      "category": "deckboxes",
+      "categoryLabel": "Deckboxes",
+      "price": 24,
+      "stock": 7,
+      "badge": "Premium",
+      "brand": "Majestic Vault",
+      "specs": {
+        "Capacidad": "100+ cartas doble forro",
+        "Material": "Cuero PU + microfibra",
+        "Cierre": "4 imanes neodimio",
+        "Color": "Esmeralda / Oro"
+      },
+      "description": "Interior aterciopelado que evita rayones y tapa abatible de acceso rápido durante la partida.",
+      "image": "resources/deckboxes.jpg"
+    },
+    {
+      "id": "dbx-02",
+      "name": "Deckbox Doble + Bandeja de Dados",
+      "category": "deckboxes",
+      "categoryLabel": "Deckboxes",
+      "price": 34,
+      "stock": 4,
+      "badge": "2 Mazos",
+      "brand": "Majestic Vault",
+      "specs": {
+        "Capacidad": "200+ cartas + dados",
+        "Compartimentos": "2 mazos + cajón extraíble",
+        "Material": "Cuero sintético rígido",
+        "Cierre": "Magnético reforzado"
+      },
+      "description": "Transporta Main Deck, Extra Deck, Side Deck y tus dados en una sola caja compacta y resistente.",
+      "image": "resources/deckboxes.jpg"
+    },
+    {
+      "id": "acc-01",
+      "name": "Playmat Neopreno Bordes Cosidos — Obsidian",
+      "category": "accesorios",
+      "categoryLabel": "Accesorios",
+      "price": 22,
+      "stock": 8,
+      "badge": "Antideslizante",
+      "brand": "Majestic Arena",
+      "specs": {
+        "Dimensiones": "60 × 35 cm",
+        "Grosor": "3 mm neopreno",
+        "Bordes": "Costura anti-deshilache",
+        "Base": "Goma antideslizante"
+      },
+      "description": "Superficie suave de baja fricción para deslizar cartas con facilidad y base firme sobre cualquier mesa.",
+      "image": "resources/accesorios.jpg"
+    },
+    {
+      "id": "acc-02",
+      "name": "Carpeta Binder con Cierre — 9 Bolsillos (360 Cartas)",
+      "category": "accesorios",
+      "categoryLabel": "Accesorios",
+      "price": 29,
+      "stock": 5,
+      "badge": "360 espacios",
+      "brand": "Majestic Vault",
+      "specs": {
+        "Capacidad": "360 cartas (carga lateral)",
+        "Páginas": "20 hojas negras sin ácido",
+        "Cierre": "Cremallera perimetral",
+        "Compatible": "Doble forro"
+      },
+      "description": "Protege tu colección de cambios y tradeos con bolsillos laterales que impiden que las cartas se salgan.",
+      "image": "resources/accesorios.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cartas",
+      "label": "Cartas Sueltas",
+      "badge": "Singles & Foil",
+      "subtitle": "Staples competitivas, Secret Rares y cartas de colección.",
+      "image": "resources/cartas.jpg",
+      "visible": true
+    },
+    {
+      "id": "sellados",
+      "label": "Sobres y Sellados",
+      "badge": "Sellado Oficial",
+      "subtitle": "Booster packs y decks preconstruidos sellados de fábrica.",
+      "image": "resources/hero.jpg",
+      "visible": true
+    },
+    {
+      "id": "forros",
+      "label": "Forros / Sleeves",
+      "badge": "Japanese & Standard",
+      "subtitle": "Matte antideslizantes, outer sleeves y perfect fit.",
+      "image": "resources/forros.jpg",
+      "visible": true
+    },
+    {
+      "id": "deckboxes",
+      "label": "Deckboxes",
+      "badge": "Cierre Magnético",
+      "subtitle": "Cajas rígidas y dobles con espacio para dados y tokens.",
+      "image": "resources/deckboxes.jpg",
+      "visible": true
+    },
+    {
+      "id": "accesorios",
+      "label": "Accesorios",
+      "badge": "Torneo & Archivo",
+      "subtitle": "Neopreno con bordes cosidos, binders y dados metálicos.",
+      "image": "resources/accesorios.jpg",
+      "visible": true
+    }
+  ],
+  "banners": [
+    {
+      "id": "bnr-1",
+      "active": true,
+      "badge": "OFERTA ESPECIAL",
+      "title": "Combo Competitivo: Forros Matte + Deckbox Magnético",
+      "subtitle": "Llévate protección completa de torneo con 15% de descuento al armar tu combo esta semana.",
+      "ctaText": "Ver Forros y Deckboxes",
+      "ctaUrl": "#catalogo",
+      "theme": "gold",
+      "image": "resources/deckboxes.jpg"
+    },
+    {
+      "id": "bnr-2",
+      "active": true,
+      "badge": "NUEVO STOCK",
+      "title": "Singles Verificadas & Quarter Century Secret Rare",
+      "subtitle": "Ya disponibles S:P Little Knight, Ash Blossom y staples de formato en estado Near Mint.",
+      "ctaText": "Explorar Cartas",
+      "ctaUrl": "#catalogo",
+      "theme": "arcane",
+      "image": "resources/cartas.jpg"
+    },
+    {
+      "id": "bnr-3",
+      "active": true,
+      "badge": "TORNEO OTS",
+      "title": "Sábado de Duelos — Inscripción Abierta",
+      "subtitle": "Participa este fin de semana, recibe sobres OTS por inscripción y compite por premios del Top 4.",
+      "ctaText": "Ver Publicaciones",
+      "ctaUrl": "#publicaciones",
+      "theme": "emerald",
+      "image": "resources/hero.jpg"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "title": "Torneo Local OTS — Sábado 4:00 PM",
+      "category": "Torneo",
+      "date": "2026-12-05",
+      "summary": "Inscripción $10 USD con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes.",
+      "url": "#catalogo",
+      "status": "Publicado"
+    },
+    {
+      "id": "post-2",
+      "title": "Nueva remesa de Singles y Quarter Century",
+      "category": "Noticia",
+      "date": "2026-12-01",
+      "summary": "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck.",
+      "url": "#catalogo",
+      "status": "Publicado"
+    }
+  ],
+  "links": [
+    {
+      "id": "lnk-1",
+      "label": "Canal de WhatsApp — Pedidos",
+      "url": "https://wa.me/5350000000",
+      "icon": "message-circle",
+      "visible": true
+    },
+    {
+      "id": "lnk-2",
+      "label": "Comunidad Discord Majestic",
+      "url": "https://discord.com",
+      "icon": "users",
+      "visible": true
+    },
+    {
+      "id": "lnk-3",
+      "label": "Base de Cartas YGOPRODeck",
+      "url": "https://ygoprodeck.com",
+      "icon": "external-link",
+      "visible": true
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-1",
+      "username": "admin",
+      "name": "Administrador Principal",
+      "role": "Admin",
+      "contact": "admin@majestictcg.com",
+      "status": "Activo"
+    },
+    {
+      "id": "usr-2",
+      "username": "carlos_duel",
+      "name": "Carlos Pérez",
+      "role": "Cliente VIP",
+      "contact": "@carlosp",
+      "status": "Activo"
+    },
+    {
+      "id": "usr-3",
+      "username": "elena_judge",
+      "name": "Elena Gómez",
+      "role": "Moderador",
+      "contact": "@elenajudge",
+      "status": "Activo"
+    }
+  ],
+  "themes": [
+    {
+      "id": "obsidian-gold",
+      "name": "Obsidian Gold (Clásico)",
+      "styleMode": "dark",
+      "builtIn": true,
+      "colors": {
+        "bgBody": "#07080d",
+        "bgSurface": "#0d0f17",
+        "bgCard": "#141724",
+        "bgElevated": "#1d2133",
+        "borderColor": "#1d2133",
+        "textPrimary": "#f3f4f6",
+        "textMuted": "#9ca3af",
+        "accentPrimary": "#d4af37",
+        "accentSecondary": "#8b5cf6",
+        "accentText": "#07080d"
+      }
+    },
+    {
+      "id": "frutiger-aero",
+      "name": "Frutiger Aero (Cristal 2000s)",
+      "styleMode": "aero",
+      "builtIn": true,
+      "colors": {
+        "bgBody": "#d8f3ff",
+        "bgSurface": "#ebf9ff",
+        "bgCard": "#ffffff",
+        "bgElevated": "#cceeff",
+        "borderColor": "#7dd3fc",
+        "textPrimary": "#0c2d48",
+        "textMuted": "#33658a",
+        "accentPrimary": "#0096d6",
+        "accentSecondary": "#10b981",
+        "accentText": "#ffffff"
+      }
+    },
+    {
+      "id": "cyber-neon",
+      "name": "Cyber Neon",
+      "styleMode": "dark",
+      "builtIn": true,
+      "colors": {
+        "bgBody": "#050510",
+        "bgSurface": "#0b0c1e",
+        "bgCard": "#121430",
+        "bgElevated": "#1d204a",
+        "borderColor": "#272b5c",
+        "textPrimary": "#f0f4ff",
+        "textMuted": "#94a3b8",
+        "accentPrimary": "#00f5d4",
+        "accentSecondary": "#f72585",
+        "accentText": "#050510"
+      }
+    },
+    {
+      "id": "bosque-esmeralda",
+      "name": "Bosque Esmeralda",
+      "styleMode": "dark",
+      "builtIn": true,
+      "colors": {
+        "bgBody": "#06120e",
+        "bgSurface": "#0b1d17",
+        "bgCard": "#112920",
+        "bgElevated": "#193b2e",
+        "borderColor": "#1d4234",
+        "textPrimary": "#ecfdf5",
+        "textMuted": "#86efac",
+        "accentPrimary": "#10b981",
+        "accentSecondary": "#fbbf24",
+        "accentText": "#06120e"
+      }
+    },
+    {
+      "id": "minimal-light",
+      "name": "Minimalista Claro",
+      "styleMode": "light",
+      "builtIn": true,
+      "colors": {
+        "bgBody": "#f1f5f9",
+        "bgSurface": "#ffffff",
+        "bgCard": "#ffffff",
+        "bgElevated": "#e2e8f0",
+        "borderColor": "#cbd5e1",
+        "textPrimary": "#0f172a",
+        "textMuted": "#475569",
+        "accentPrimary": "#2563eb",
+        "accentSecondary": "#7c3aed",
+        "accentText": "#ffffff"
+      }
+    }
+  ],
+  "activeThemeId": "obsidian-gold",
+  "cupRate": 985,
+  "updatedAt": "2026-12-01T16:31:26.000Z"
+}
