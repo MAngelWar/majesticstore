@@ -125,6 +125,84 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #d4af37;
     }
+
+    /* Rarity Foil Effects */
+    @keyframes holoSweep {
+      0% { background-position: -150% 0; }
+      100% { background-position: 250% 0; }
+    }
+    @keyframes qcsrPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(243, 208, 107, 0.45), 0 8px 26px -6px rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.65), 0 12px 32px -4px rgba(139, 92, 246, 0.4); }
+    }
+    .rarity-img-wrap {
+      position: relative;
+    }
+    .rarity-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .rarity-rare {
+      border-color: rgba(148, 163, 184, 0.45) !important;
+    }
+    .rarity-super {
+      border-color: rgba(56, 189, 248, 0.45) !important;
+    }
+    .rarity-super .rarity-img-wrap::after {
+      opacity: 0.45;
+      background: linear-gradient(115deg, transparent 25%, rgba(125, 211, 252, 0.35) 45%, rgba(255, 255, 255, 0.25) 50%, rgba(125, 211, 252, 0.35) 55%, transparent 75%);
+      background-size: 250% 100%;
+      animation: holoSweep 4.5s linear infinite;
+    }
+    .rarity-ultra {
+      border-color: rgba(243, 208, 107, 0.6) !important;
+      box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.25);
+    }
+    .rarity-ultra .rarity-img-wrap::after {
+      opacity: 0.55;
+      background: linear-gradient(120deg, transparent 20%, rgba(243, 208, 107, 0.42) 45%, rgba(255, 255, 255, 0.35) 50%, rgba(212, 175, 55, 0.42) 55%, transparent 80%);
+      background-size: 250% 100%;
+      animation: holoSweep 3.8s linear infinite;
+    }
+    .rarity-secret {
+      border-color: rgba(167, 139, 250, 0.65) !important;
+      box-shadow: 0 8px 28px -6px rgba(139, 92, 246, 0.3);
+    }
+    .rarity-secret .rarity-img-wrap::after {
+      opacity: 0.65;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 5px),
+        linear-gradient(115deg, transparent 20%, rgba(56, 189, 248, 0.35) 38%, rgba(167, 139, 250, 0.4) 50%, rgba(244, 114, 182, 0.35) 62%, transparent 80%);
+      background-size: auto, 260% 100%;
+      animation: holoSweep 3.2s linear infinite;
+    }
+    .rarity-qcsr {
+      border-color: rgba(243, 208, 107, 0.8) !important;
+      animation: qcsrPulse 3s ease-in-out infinite;
+    }
+    .rarity-qcsr .rarity-img-wrap::after {
+      opacity: 0.78;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 75% 65%, rgba(243,208,107,0.55) 0 1.5px, transparent 2px),
+        linear-gradient(125deg, transparent 15%, rgba(243, 208, 107, 0.48) 35%, rgba(56, 189, 248, 0.38) 48%, rgba(236, 72, 153, 0.38) 58%, rgba(243, 208, 107, 0.48) 70%, transparent 85%);
+      background-size: 90px 90px, 110px 110px, 260% 100%;
+      animation: holoSweep 2.6s linear infinite;
+    }
+    .rarity-ultimate {
+      border-color: rgba(245, 158, 11, 0.65) !important;
+      box-shadow: 0 8px 26px -6px rgba(245, 158, 11, 0.28);
+    }
+    .rarity-ultimate .rarity-img-wrap::after {
+      opacity: 0.55;
+      background: linear-gradient(130deg, transparent 25%, rgba(251, 191, 36, 0.45) 48%, rgba(255, 255, 255, 0.3) 52%, transparent 75%);
+      background-size: 240% 100%;
+      animation: holoSweep 3.5s linear infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold-500/30 selection:text-gold-400">
@@ -881,13 +959,25 @@
               class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white" />
           </div>
           <div>
-            <label class="block text-[11px] text-gray-400 mb-1">Si ya existe</label>
-            <select id="ydk-duplicate-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
-              <option value="add_stock">Sumar stock</option>
-              <option value="skip">Omitir</option>
-              <option value="overwrite">Actualizar info</option>
+            <label class="block text-[11px] text-gray-400 mb-1">Rareza</label>
+            <select id="ydk-default-rarity" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
+              <option value="Common">Common</option>
+              <option value="Rare">Rare</option>
+              <option value="Super Rare">Super Rare</option>
+              <option value="Ultra Rare">Ultra Rare</option>
+              <option value="Secret Rare">Secret Rare</option>
+              <option value="Ultimate Rare">Ultimate Rare</option>
+              <option value="Quarter Century">Quarter Century</option>
             </select>
           </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-400 mb-1">Si la carta ya existe</label>
+          <select id="ydk-duplicate-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
+            <option value="add_stock">Sumar stock</option>
+            <option value="skip">Omitir</option>
+            <option value="overwrite">Actualizar info</option>
+          </select>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
@@ -1200,6 +1290,59 @@
       }).join("");
     }
 
+    function getRarityInfo(p) {
+      const raw = (p.rarity || (p.specs && p.specs["Rareza"]) || "").trim();
+      const key = raw.toLowerCase();
+      if (!raw) return { label: "", cardClass: "", badgeClass: "" };
+      if (key.includes("quarter") || key.includes("qcsr")) {
+        return {
+          label: raw,
+          cardClass: "rarity-qcsr",
+          badgeClass: "bg-gradient-to-r from-amber-400/90 via-fuchsia-400/90 to-cyan-300/90 text-obsidian-950 border-white/60 shadow-sm"
+        };
+      }
+      if (key.includes("secret")) {
+        return {
+          label: raw,
+          cardClass: "rarity-secret",
+          badgeClass: "bg-arcane-500/90 text-white border-arcane-400/70"
+        };
+      }
+      if (key.includes("ultimate") || key.includes("collector")) {
+        return {
+          label: raw,
+          cardClass: "rarity-ultimate",
+          badgeClass: "bg-amber-500/90 text-obsidian-950 border-amber-300/70"
+        };
+      }
+      if (key.includes("ultra")) {
+        return {
+          label: raw,
+          cardClass: "rarity-ultra",
+          badgeClass: "bg-gold-500/90 text-obsidian-950 border-gold-400/80"
+        };
+      }
+      if (key.includes("super")) {
+        return {
+          label: raw,
+          cardClass: "rarity-super",
+          badgeClass: "bg-sky-500/85 text-white border-sky-300/70"
+        };
+      }
+      if (key.includes("rare") || key.includes("rara")) {
+        return {
+          label: raw,
+          cardClass: "rarity-rare",
+          badgeClass: "bg-slate-300/90 text-obsidian-950 border-white/60"
+        };
+      }
+      return {
+        label: raw,
+        cardClass: "",
+        badgeClass: "bg-obsidian-950/85 text-gray-200 border-obsidian-600"
+      };
+    }
+
     function renderProducts() {
       refreshAdvFilterOptions();
       const grid = document.getElementById("product-grid");
@@ -1221,16 +1364,24 @@
         const isFav = state.wishlist.includes(p.id);
         const outOfStock = p.stock <= 0;
         const inCartQty = state.cart[p.id] || 0;
+        const rInfo = getRarityInfo(p);
 
         return `
-          <article class="group flex flex-col rounded-2xl bg-obsidian-800/90 border border-obsidian-700 hover:border-gold-500/50 overflow-hidden transition-all card-glow">
-            <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden cursor-pointer" data-action="view" data-id="${p.id}">
+          <article class="group flex flex-col rounded-2xl bg-obsidian-800/90 border border-obsidian-700 hover:border-gold-500/50 overflow-hidden transition-all card-glow ${rInfo.cardClass}">
+            <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden cursor-pointer rarity-img-wrap" data-action="view" data-id="${p.id}">
               <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="w-full h-full ${p.category === 'cartas' ? 'object-contain p-2 bg-obsidian-950' : 'object-cover'} group-hover:scale-105 transition-transform duration-500 ${outOfStock ? "opacity-50 grayscale" : ""}" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/90 via-transparent to-transparent"></div>
 
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold ${outOfStock ? "bg-rose-500/90 text-white" : "bg-obsidian-950/85 text-gold-400 border border-gold-500/30"}">
-                ${outOfStock ? "Agotado" : p.badge}
-              </span>
+              <div class="absolute top-3 left-3 z-10 flex flex-col items-start gap-1">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${outOfStock ? "bg-rose-500/90 text-white" : "bg-obsidian-950/85 text-gold-400 border border-gold-500/30"}">
+                  ${outOfStock ? "Agotado" : p.badge}
+                </span>
+                ${rInfo.label ? `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${rInfo.badgeClass}">
+                    ${rInfo.label}
+                  </span>
+                ` : ''}
+              </div>
 
               <button type="button" data-action="wishlist" data-id="${p.id}" aria-label="Guardar en favoritos"
                 class="absolute top-3 right-3 p-2 rounded-xl bg-obsidian-950/80 border border-obsidian-700 hover:border-rose-400/50 transition-colors ${isFav ? "text-rose-400" : "text-gray-300 hover:text-rose-400"}">
@@ -1426,13 +1577,17 @@
         </div>
       `).join("");
 
+      const rInfo = getRarityInfo(p);
       document.getElementById("product-modal-body").innerHTML = `
-        <div class="bg-obsidian-950 flex items-center justify-center p-3 md:p-4 shrink-0">
-          <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="max-h-48 sm:max-h-56 md:max-h-[65vh] w-auto max-w-full ${p.category === 'cartas' ? 'object-contain' : 'object-cover rounded-xl'}" />
+        <div class="bg-obsidian-950 flex items-center justify-center p-3 md:p-4 shrink-0 ${rInfo.cardClass}">
+          <div class="rarity-img-wrap rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="max-h-48 sm:max-h-56 md:max-h-[65vh] w-auto max-w-full ${p.category === 'cartas' ? 'object-contain' : 'object-cover rounded-xl'}" />
+          </div>
         </div>
         <div class="p-4 sm:p-6 space-y-3 md:overflow-y-auto">
-          <div class="flex items-center gap-2 pr-10">
+          <div class="flex flex-wrap items-center gap-2 pr-10">
             <span class="px-2.5 py-0.5 rounded-md bg-arcane-500/20 text-arcane-400 text-[11px] font-bold">${p.categoryLabel}</span>
+            ${rInfo.label ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${rInfo.badgeClass}">${rInfo.label}</span>` : ''}
             <span class="text-xs text-gray-400">${p.brand}</span>
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-white leading-snug pr-6">${p.name}</h3>
@@ -2538,13 +2693,23 @@
                 <input id="ap-brand" type="text" placeholder="Marca / TCG" value="${editing ? editing.brand : 'Majestic Pro'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               </div>
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <input id="ap-price" type="number" step="0.01" min="0" required placeholder="Precio" value="${editing ? editing.price : ''}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
                 <input id="ap-stock" type="number" min="0" required placeholder="Stock" value="${editing ? editing.stock : '5'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
                 <input id="ap-badge" type="text" placeholder="Etiqueta" value="${editing ? editing.badge : 'Nuevo'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <select id="ap-rarity" aria-label="Rareza" class="px-2.5 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="">Sin rareza</option>
+                  <option value="Common" ${(editing?.rarity || editing?.specs?.Rareza) === 'Common' ? 'selected' : ''}>Common</option>
+                  <option value="Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Rare' ? 'selected' : ''}>Rare</option>
+                  <option value="Super Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Super Rare' ? 'selected' : ''}>Super Rare</option>
+                  <option value="Ultra Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Ultra Rare' ? 'selected' : ''}>Ultra Rare</option>
+                  <option value="Secret Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Secret Rare' ? 'selected' : ''}>Secret Rare</option>
+                  <option value="Ultimate Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Ultimate Rare' ? 'selected' : ''}>Ultimate Rare</option>
+                  <option value="Quarter Century" ${((editing?.rarity || editing?.specs?.Rareza) || '').includes('Quarter') ? 'selected' : ''}>Quarter Century</option>
+                </select>
               </div>
               <input id="ap-image" type="text" placeholder="URL de imagen (opcional)" value="${editing ? editing.image : ''}"
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
@@ -3328,6 +3493,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             price: parseFloat(document.getElementById("ap-price").value) || 0,
             stock: parseInt(document.getElementById("ap-stock").value, 10) || 0,
             badge: document.getElementById("ap-badge").value.trim() || "Nuevo",
+            rarity: document.getElementById("ap-rarity") ? document.getElementById("ap-rarity").value : "",
             brand: document.getElementById("ap-brand").value.trim() || "Majestic",
             visible: document.getElementById("ap-visible").checked,
             specs: { "Categoría": catLabel, "Garantía": "Original verificado" },
@@ -3949,6 +4115,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                 price: basePrice,
                 stock: entry.count,
                 badge: badge,
+                rarity: document.getElementById("ydk-default-rarity") ? document.getElementById("ydk-default-rarity").value : "Common",
                 brand: "Yu-Gi-Oh! TCG",
                 visible: isVisible,
                 specs: specs,
