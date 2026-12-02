@@ -72,7 +72,8 @@
         "Idioma": "Inglés"
       },
       "description": "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
-      "image": "cartas.jpg"
+      "image": "cartas.jpg",
+      "visible": false
     },
     {
       "id": "seal-02",
@@ -90,7 +91,8 @@
         "Idioma": "Español"
       },
       "description": "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
-      "image": "hero.jpg"
+      "image": "hero.jpg",
+      "visible": false
     },
     {
       "id": "slv-01",
@@ -108,7 +110,8 @@
         "Libre de PVC": "Sí, archivo seguro"
       },
       "description": "Barajeo suave sin reflejos, esquinas reforzadas y opacidad total para torneos oficiales.",
-      "image": "forros.jpg"
+      "image": "forros.jpg",
+      "visible": true
     },
     {
       "id": "slv-02",
@@ -126,7 +129,8 @@
         "Grosor": "120 micras"
       },
       "description": "Diseñados para mazos de 60 a 100 cartas con ajuste firme y excelente resistencia al desgaste.",
-      "image": "forros.jpg"
+      "image": "forros.jpg",
+      "visible": false
     },
     {
       "id": "slv-03",
@@ -144,7 +148,8 @@
         "Uso": "Doble protección"
       },
       "description": "Primera capa ultra delgada para sellar tus cartas contra polvo y humedad antes del sleeve principal.",
-      "image": "forros.jpg"
+      "image": "forros.jpg",
+      "visible": false
     },
     {
       "id": "dbx-01",
@@ -162,7 +167,8 @@
         "Color": "Esmeralda / Oro"
       },
       "description": "Interior aterciopelado que evita rayones y tapa abatible de acceso rápido durante la partida.",
-      "image": "deckboxes.jpg"
+      "image": "deckboxes.jpg",
+      "visible": false
     },
     {
       "id": "dbx-02",
@@ -180,7 +186,8 @@
         "Cierre": "Magnético reforzado"
       },
       "description": "Transporta Main Deck, Extra Deck, Side Deck y tus dados en una sola caja compacta y resistente.",
-      "image": "deckboxes.jpg"
+      "image": "deckboxes.jpg",
+      "visible": false
     },
     {
       "id": "acc-01",
@@ -290,6 +297,18 @@
       "theme": "emerald",
       "image": "hero.jpg",
       "openInNewTab": false
+    },
+    {
+      "id": "bnr-1796187008133",
+      "active": true,
+      "badge": "PROMO",
+      "theme": "gold",
+      "title": "El Cartón Dulce",
+      "subtitle": "Tienda de dulces y Articulos TCG",
+      "ctaText": "WhatsApp",
+      "ctaUrl": "https://wa.me/535 9437969",
+      "openInNewTab": true,
+      "image": "1024f0366f1fc1cd90252514721a1722.jpg"
     }
   ],
   "posts": [
@@ -457,5 +476,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T04:45:42.699Z"
+  "updatedAt": "2026-12-02T04:50:11.033Z"
 }
