@@ -26,7 +26,17 @@
       "contact": "+53 50000000",
       "status": "Activo",
       "phone": "+53 50000000"
+    },
+    {
+      "id": "usr-1796224770292",
+      "username": "mangelwar",
+      "name": "MAngelWar",
+      "phone": "+53 58774399",
+      "contact": "+53 58774399",
+      "password": "powerover",
+      "role": "Admin",
+      "status": "Activo"
     }
   ],
-  "updatedAt": "2026-12-01T16:31:26.000Z"
+  "updatedAt": "2026-12-02T15:20:22.322Z"
 }
