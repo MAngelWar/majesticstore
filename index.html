@@ -125,6 +125,106 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #d4af37;
     }
+
+    /* Rarity Foil Effects */
+    @keyframes holoSweep {
+      0% { background-position: -150% 0; }
+      100% { background-position: 250% 0; }
+    }
+    @keyframes qcsrPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(243, 208, 107, 0.45), 0 8px 26px -6px rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.65), 0 12px 32px -4px rgba(139, 92, 246, 0.4); }
+    }
+    .rarity-img-wrap {
+      position: relative;
+    }
+    .rarity-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .rarity-rare {
+      border-color: rgba(148, 163, 184, 0.45) !important;
+    }
+    .rarity-super {
+      border-color: rgba(56, 189, 248, 0.45) !important;
+    }
+    .rarity-super .rarity-img-wrap::after {
+      opacity: 0.45;
+      background: linear-gradient(115deg, transparent 25%, rgba(125, 211, 252, 0.35) 45%, rgba(255, 255, 255, 0.25) 50%, rgba(125, 211, 252, 0.35) 55%, transparent 75%);
+      background-size: 250% 100%;
+      animation: holoSweep 4.5s linear infinite;
+    }
+    .rarity-ultra {
+      border-color: rgba(243, 208, 107, 0.6) !important;
+      box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.25);
+    }
+    .rarity-ultra .rarity-img-wrap::after {
+      opacity: 0.55;
+      background: linear-gradient(120deg, transparent 20%, rgba(243, 208, 107, 0.42) 45%, rgba(255, 255, 255, 0.35) 50%, rgba(212, 175, 55, 0.42) 55%, transparent 80%);
+      background-size: 250% 100%;
+      animation: holoSweep 3.8s linear infinite;
+    }
+    .rarity-secret {
+      border-color: rgba(167, 139, 250, 0.65) !important;
+      box-shadow: 0 8px 28px -6px rgba(139, 92, 246, 0.3);
+    }
+    .rarity-secret .rarity-img-wrap::after {
+      opacity: 0.65;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 5px),
+        linear-gradient(115deg, transparent 20%, rgba(56, 189, 248, 0.35) 38%, rgba(167, 139, 250, 0.4) 50%, rgba(244, 114, 182, 0.35) 62%, transparent 80%);
+      background-size: auto, 260% 100%;
+      animation: holoSweep 3.2s linear infinite;
+    }
+    .rarity-qcsr {
+      border-color: rgba(243, 208, 107, 0.8) !important;
+      animation: qcsrPulse 3s ease-in-out infinite;
+    }
+    .rarity-qcsr .rarity-img-wrap::after {
+      opacity: 0.78;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.45) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 75% 65%, rgba(243,208,107,0.55) 0 1.5px, transparent 2px),
+        linear-gradient(125deg, transparent 15%, rgba(243, 208, 107, 0.48) 35%, rgba(56, 189, 248, 0.38) 48%, rgba(236, 72, 153, 0.38) 58%, rgba(243, 208, 107, 0.48) 70%, transparent 85%);
+      background-size: 90px 90px, 110px 110px, 260% 100%;
+      animation: holoSweep 2.6s linear infinite;
+    }
+    .rarity-ultimate {
+      border-color: rgba(245, 158, 11, 0.65) !important;
+      box-shadow: 0 8px 26px -6px rgba(245, 158, 11, 0.28);
+    }
+    .rarity-ultimate .rarity-img-wrap::after {
+      opacity: 0.55;
+      background: linear-gradient(130deg, transparent 25%, rgba(251, 191, 36, 0.45) 48%, rgba(255, 255, 255, 0.3) 52%, transparent 75%);
+      background-size: 240% 100%;
+      animation: holoSweep 3.5s linear infinite;
+    }
+    .rarity-gold {
+      border-color: rgba(234, 179, 8, 0.85) !important;
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35), 0 10px 26px -6px rgba(202, 138, 4, 0.35);
+    }
+    .rarity-gold .rarity-img-wrap::after {
+      opacity: 0.62;
+      background: linear-gradient(115deg, transparent 15%, rgba(250, 204, 21, 0.5) 42%, rgba(254, 240, 138, 0.55) 50%, rgba(202, 138, 4, 0.45) 58%, transparent 85%);
+      background-size: 240% 100%;
+      animation: holoSweep 3s linear infinite;
+    }
+    .rarity-platinum {
+      border-color: rgba(226, 232, 240, 0.85) !important;
+      box-shadow: 0 0 0 1px rgba(203, 213, 225, 0.4), 0 10px 28px -6px rgba(148, 163, 184, 0.35);
+    }
+    .rarity-platinum .rarity-img-wrap::after {
+      opacity: 0.65;
+      background-image:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.09) 0px, rgba(255,255,255,0.09) 1px, transparent 1px, transparent 6px),
+        linear-gradient(120deg, transparent 20%, rgba(241, 245, 249, 0.6) 46%, rgba(186, 230, 253, 0.45) 52%, rgba(226, 232, 240, 0.55) 58%, transparent 80%);
+      background-size: auto, 250% 100%;
+      animation: holoSweep 2.9s linear infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold-500/30 selection:text-gold-400">
@@ -195,6 +295,11 @@
   </header>
 
   <main class="flex-1">
+    <!-- Promo Banner Section (Managed from Admin) -->
+    <section id="promo-banner-section" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-2">
+      <!-- Rendered by JS -->
+    </section>
+
     <!-- Hero Section -->
     <section id="inicio" class="relative overflow-hidden border-b border-obsidian-800">
       <div class="absolute inset-0">
@@ -205,7 +310,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/70 to-transparent"></div>
       </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
         <div class="max-w-2xl space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-800/90 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide uppercase">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -251,11 +356,6 @@
       </div>
     </section>
 
-    <!-- Promo Banner Section (Managed from Admin) -->
-    <section id="promo-banner-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-      <!-- Rendered by JS -->
-    </section>
-
     <!-- Category Showcase Cards -->
     <section id="categorias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -270,7 +370,7 @@
         </button>
       </div>
 
-      <div id="category-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div id="category-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
         <!-- Rendered by JS -->
       </div>
     </section>
@@ -302,6 +402,13 @@
               <option value="price-desc">Precio: Mayor a menor</option>
               <option value="name-asc">Nombre: A - Z</option>
             </select>
+
+            <button id="btn-toggle-adv-filters" type="button"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-sm font-semibold text-gray-200 hover:text-gold-400 transition-colors shrink-0">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-400"></i>
+              <span>Filtros</span>
+              <span id="adv-filter-count" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-gold-500 text-obsidian-950 text-[11px] font-bold flex items-center justify-center">0</span>
+            </button>
           </div>
         </div>
 
@@ -319,6 +426,132 @@
             <input id="toggle-instock" type="checkbox" class="w-4 h-4 rounded border-obsidian-600 bg-obsidian-800 text-gold-500 focus:ring-gold-500" />
             <span>Solo en stock</span>
           </label>
+        </div>
+
+        <div id="adv-filters-panel" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-obsidian-950/80 border border-obsidian-700/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-obsidian-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-400"></i>
+              <h3 class="text-sm font-bold text-white">Filtro Avanzado de Cartas y Productos</h3>
+            </div>
+            <button id="btn-clear-adv-filters" type="button" class="text-xs font-semibold text-rose-400 hover:text-rose-300">
+              Limpiar filtros avanzados
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Precio mín (USD)</label>
+              <input id="af-price-min" type="number" step="0.01" min="0" placeholder="0.00"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Precio máx (USD)</label>
+              <input id="af-price-max" type="number" step="0.01" min="0" placeholder="Sin límite"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Marca / TCG</label>
+              <select id="af-brand" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Etiqueta / Rareza</label>
+              <select id="af-badge" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Stock mínimo</label>
+              <input id="af-stock-min" type="number" min="0" placeholder="0"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Tipo de carta</label>
+              <select id="af-card-type" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todos</option>
+                <option value="monstruo">Monstruo</option>
+                <option value="magica">Mágica / Spell</option>
+                <option value="trampa">Trampa / Trap</option>
+                <option value="efecto">Efecto</option>
+                <option value="normal">Normal</option>
+                <option value="fusion">Fusión</option>
+                <option value="sincronia">Sincronía / Synchro</option>
+                <option value="xyz">Xyz</option>
+                <option value="enlace">Enlace / Link</option>
+                <option value="pendulo">Péndulo / Pendulum</option>
+                <option value="ritual">Ritual</option>
+                <option value="cantante">Cantante / Tuner</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Atributo</label>
+              <select id="af-attribute" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todos</option>
+                <option value="luz">LUZ / LIGHT</option>
+                <option value="oscuridad">OSCURIDAD / DARK</option>
+                <option value="fuego">FUEGO / FIRE</option>
+                <option value="agua">AGUA / WATER</option>
+                <option value="viento">VIENTO / WIND</option>
+                <option value="tierra">TIERRA / EARTH</option>
+                <option value="divino">DIVINO / DIVINE</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Raza / Subtipo</label>
+              <input id="af-race" type="text" list="af-race-list" placeholder="Ej. Dragón, Quick-Play"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              <datalist id="af-race-list"></datalist>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Sección YDK</label>
+              <select id="af-ydk-section" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+                <option value="">Todas</option>
+                <option value="Main">Main Deck</option>
+                <option value="Extra">Extra Deck</option>
+                <option value="Side">Side Deck</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Nivel mín</label>
+                <input id="af-lvl-min" type="number" min="0" max="13" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Nivel máx</label>
+                <input id="af-lvl-max" type="number" min="0" max="13" placeholder="13"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">ATK mín</label>
+                <input id="af-atk-min" type="number" min="0" step="100" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">ATK máx</label>
+                <input id="af-atk-max" type="number" min="0" step="100" placeholder="5000"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">DEF mín</label>
+                <input id="af-def-min" type="number" min="0" step="100" placeholder="0"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">DEF máx</label>
+                <input id="af-def-max" type="number" min="0" step="100" placeholder="5000"
+                  class="w-full px-2.5 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -503,14 +736,16 @@
   </div>
 
   <!-- Product Detail Modal -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div id="product-modal-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-2xl rounded-3xl bg-obsidian-900 border border-obsidian-700 overflow-hidden shadow-2xl">
-      <button id="btn-close-product-modal" type="button"
-        class="absolute top-4 right-4 z-10 p-2 rounded-xl bg-obsidian-950/80 text-gray-300 hover:text-white border border-obsidian-700">
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div id="product-modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div style="max-height: 85vh; max-height: 85dvh;" class="relative w-full max-w-3xl rounded-3xl bg-obsidian-900 border border-obsidian-700 overflow-hidden shadow-2xl flex flex-col">
+      <button id="btn-close-product-modal" type="button" aria-label="Cerrar producto"
+        class="absolute top-3 right-3 z-30 p-2 rounded-xl bg-obsidian-950/90 text-gray-200 hover:text-white border border-obsidian-600 shadow-lg">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2">
+      <div id="product-modal-body" class="flex-1 min-h-0 overflow-y-auto flex flex-col md:grid md:grid-cols-2">
+      </div>
+      <div id="product-modal-footer" class="p-3.5 sm:px-6 sm:py-4 border-t border-obsidian-800 bg-obsidian-950/95 shrink-0 flex items-center gap-3">
       </div>
     </div>
   </div>
@@ -729,11 +964,9 @@
           <p id="ydk-file-summary" class="text-[11px] text-gray-400">Selecciona un archivo .ydk exportado de EDOPro / YGOPro / Master Duel.</p>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-2">
-          <label class="block text-xs font-bold text-white">2. Base de datos de cartas (.cdb)</label>
-          <input id="cdb-file-input" type="file" accept=".cdb,.sqlite,.db"
-            class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-arcane-500 file:text-white hover:file:bg-arcane-400 cursor-pointer" />
-          <p id="cdb-file-summary" class="text-[11px] text-gray-400">Selecciona tu archivo <code class="text-gold-400">cards.cdb</code> para leer nombres, textos, ATK/DEF y tipos.</p>
+        <div class="p-3 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 flex items-center gap-2.5">
+          <i data-lucide="database" class="w-4 h-4 text-arcane-400 shrink-0"></i>
+          <p id="cdb-file-summary" class="text-[11px] text-gray-300">Cargando <code class="text-gold-400">cards.cdb</code> desde la raíz...</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -748,13 +981,27 @@
               class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white" />
           </div>
           <div>
-            <label class="block text-[11px] text-gray-400 mb-1">Si ya existe</label>
-            <select id="ydk-duplicate-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
-              <option value="add_stock">Sumar stock</option>
-              <option value="skip">Omitir</option>
-              <option value="overwrite">Actualizar info</option>
+            <label class="block text-[11px] text-gray-400 mb-1">Rareza</label>
+            <select id="ydk-default-rarity" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
+              <option value="Common">Common</option>
+              <option value="Rare">Rare</option>
+              <option value="Super Rare">Super Rare</option>
+              <option value="Ultra Rare">Ultra Rare</option>
+              <option value="Secret Rare">Secret Rare</option>
+              <option value="Ultimate Rare">Ultimate Rare</option>
+              <option value="Gold Rare">Gold Rare</option>
+              <option value="Platinum Rare">Platinum Rare</option>
+              <option value="Quarter Century">Quarter Century</option>
             </select>
           </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-gray-400 mb-1">Si la carta ya existe</label>
+          <select id="ydk-duplicate-mode" class="w-full px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white">
+            <option value="add_stock">Sumar stock</option>
+            <option value="skip">Omitir</option>
+            <option value="overwrite">Actualizar info</option>
+          </select>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
@@ -812,12 +1059,31 @@
 
     const PRODUCTS = [];
 
+    const DEFAULT_ADV_FILTERS = {
+      priceMin: "",
+      priceMax: "",
+      brand: "",
+      badge: "",
+      stockMin: "",
+      cardType: "",
+      attribute: "",
+      race: "",
+      ydkSection: "",
+      lvlMin: "",
+      lvlMax: "",
+      atkMin: "",
+      atkMax: "",
+      defMin: "",
+      defMax: ""
+    };
+
     const state = {
       category: "all",
       search: "",
       sort: "featured",
       inStockOnly: false,
       wishlistOnly: false,
+      adv: { ...DEFAULT_ADV_FILTERS },
       cart: {},
       wishlist: [],
     };
@@ -865,6 +1131,57 @@
       }, 2600);
     }
 
+    function refreshAdvFilterOptions() {
+      const brandSel = document.getElementById("af-brand");
+      const badgeSel = document.getElementById("af-badge");
+      const raceList = document.getElementById("af-race-list");
+      if (brandSel) {
+        const cur = state.adv.brand;
+        const brands = Array.from(new Set(PRODUCTS.map(p => p.brand).filter(Boolean))).sort();
+        brandSel.innerHTML = '<option value="">Todas</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join("");
+        brandSel.value = cur;
+      }
+      if (badgeSel) {
+        const cur = state.adv.badge;
+        const badges = Array.from(new Set(PRODUCTS.map(p => p.badge).filter(Boolean))).sort();
+        badgeSel.innerHTML = '<option value="">Todas</option>' + badges.map(b => `<option value="${b}">${b}</option>`).join("");
+        badgeSel.value = cur;
+      }
+      if (raceList) {
+        const races = Array.from(new Set(PRODUCTS.map(p => p.specs && p.specs["Raza"]).filter(Boolean))).sort();
+        raceList.innerHTML = races.map(r => `<option value="${r}"></option>`).join("");
+      }
+    }
+
+    function updateAdvFilterBadge() {
+      const count = Object.values(state.adv).filter(v => String(v).trim() !== "").length;
+      const badge = document.getElementById("adv-filter-count");
+      if (!badge) return;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function getCardNumericStat(p, kind) {
+      const specs = p.specs || {};
+      if (kind === "lvl") {
+        const raw = specs["Nivel"] ?? specs["Rango"] ?? specs["Link"] ?? specs["Nivel / Link"];
+        if (raw == null) return null;
+        const n = parseInt(raw, 10);
+        return Number.isNaN(n) ? null : n;
+      }
+      const ad = specs["ATK / DEF"];
+      if (!ad) return null;
+      const parts = String(ad).split("/");
+      const raw = kind === "atk" ? parts[0] : parts[1];
+      if (!raw) return null;
+      const n = parseInt(raw.trim(), 10);
+      return Number.isNaN(n) ? null : n;
+    }
+
     function getFilteredProducts() {
       let list = PRODUCTS.filter(p => p.visible !== false);
       if (state.category !== "all") list = list.filter(p => p.category === state.category);
@@ -872,13 +1189,79 @@
       if (state.wishlistOnly) list = list.filter(p => state.wishlist.includes(p.id));
       if (state.search.trim() !== "") {
         const q = state.search.trim().toLowerCase();
-        list = list.filter(p =>
-          p.name.toLowerCase().includes(q) ||
-          p.categoryLabel.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
-        );
+        list = list.filter(p => {
+          const specText = p.specs ? Object.values(p.specs).join(" ").toLowerCase() : "";
+          return (p.name || "").toLowerCase().includes(q) ||
+            (p.categoryLabel || "").toLowerCase().includes(q) ||
+            (p.brand || "").toLowerCase().includes(q) ||
+            (p.description || "").toLowerCase().includes(q) ||
+            specText.includes(q);
+        });
       }
+
+      const a = state.adv;
+      if (a.priceMin !== "") list = list.filter(p => Number(p.price) >= Number(a.priceMin));
+      if (a.priceMax !== "") list = list.filter(p => Number(p.price) <= Number(a.priceMax));
+      if (a.brand !== "") list = list.filter(p => p.brand === a.brand);
+      if (a.badge !== "") list = list.filter(p => p.badge === a.badge);
+      if (a.stockMin !== "") list = list.filter(p => Number(p.stock) >= Number(a.stockMin));
+
+      if (a.cardType !== "") {
+        const typeSynonyms = {
+          monstruo: ["monstruo", "monster"],
+          magica: ["mágica", "magica", "spell"],
+          trampa: ["trampa", "trap"],
+          efecto: ["efecto", "effect"],
+          normal: ["normal"],
+          fusion: ["fusión", "fusion"],
+          sincronia: ["sincronía", "sincronia", "synchro"],
+          xyz: ["xyz"],
+          enlace: ["enlace", "link"],
+          pendulo: ["péndulo", "pendulo", "pendulum"],
+          ritual: ["ritual"],
+          cantante: ["cantante", "tuner"]
+        };
+        const keys = typeSynonyms[a.cardType] || [a.cardType];
+        list = list.filter(p => {
+          const t = ((p.specs && p.specs["Tipo"]) || "").toLowerCase();
+          return keys.some(k => t.includes(k));
+        });
+      }
+
+      if (a.attribute !== "") {
+        const attrSynonyms = {
+          luz: ["luz", "light"],
+          oscuridad: ["oscuridad", "dark"],
+          fuego: ["fuego", "fire"],
+          agua: ["agua", "water"],
+          viento: ["viento", "wind"],
+          tierra: ["tierra", "earth"],
+          divino: ["divino", "divine"]
+        };
+        const keys = attrSynonyms[a.attribute] || [a.attribute];
+        list = list.filter(p => {
+          const attr = ((p.specs && p.specs["Atributo"]) || "").toLowerCase();
+          return keys.some(k => attr.includes(k));
+        });
+      }
+
+      if (a.race.trim() !== "") {
+        const rq = a.race.trim().toLowerCase();
+        list = list.filter(p => ((p.specs && p.specs["Raza"]) || "").toLowerCase().includes(rq));
+      }
+
+      if (a.ydkSection !== "") {
+        const sq = a.ydkSection.toLowerCase();
+        list = list.filter(p => ((p.specs && p.specs["Sección YDK"]) || "").toLowerCase().includes(sq));
+      }
+
+      if (a.lvlMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "lvl"); return n !== null && n >= Number(a.lvlMin); });
+      if (a.lvlMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "lvl"); return n !== null && n <= Number(a.lvlMax); });
+      if (a.atkMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "atk"); return n !== null && n >= Number(a.atkMin); });
+      if (a.atkMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "atk"); return n !== null && n <= Number(a.atkMax); });
+      if (a.defMin !== "") list = list.filter(p => { const n = getCardNumericStat(p, "def"); return n !== null && n >= Number(a.defMin); });
+      if (a.defMax !== "") list = list.filter(p => { const n = getCardNumericStat(p, "def"); return n !== null && n <= Number(a.defMax); });
+
       if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
       else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
       else if (state.sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name));
@@ -889,7 +1272,7 @@
       const grid = document.getElementById("category-showcase-grid");
       if (!grid) return;
       const visibleCats = adminState.categories.filter(c => c.visible !== false);
-      grid.innerHTML = visibleCats.slice(0, 4).map(c => `
+      grid.innerHTML = visibleCats.map(c => `
         <button type="button" data-quick-cat="${c.id}"
           class="group text-left rounded-2xl overflow-hidden bg-obsidian-800 border border-obsidian-700 hover:border-gold-500/50 transition-all card-glow">
           <div class="aspect-[4/3] overflow-hidden bg-obsidian-900 relative">
@@ -931,7 +1314,75 @@
       }).join("");
     }
 
+    function getRarityInfo(p) {
+      const raw = (p.rarity || (p.specs && p.specs["Rareza"]) || "").trim();
+      const key = raw.toLowerCase();
+      if (!raw) return { label: "", cardClass: "", badgeClass: "" };
+      if (key.includes("quarter") || key.includes("qcsr")) {
+        return {
+          label: raw,
+          cardClass: "rarity-qcsr",
+          badgeClass: "bg-gradient-to-r from-amber-400/90 via-fuchsia-400/90 to-cyan-300/90 text-obsidian-950 border-white/60 shadow-sm"
+        };
+      }
+      if (key.includes("secret")) {
+        return {
+          label: raw,
+          cardClass: "rarity-secret",
+          badgeClass: "bg-arcane-500/90 text-white border-arcane-400/70"
+        };
+      }
+      if (key.includes("platinum")) {
+        return {
+          label: raw,
+          cardClass: "rarity-platinum",
+          badgeClass: "bg-gradient-to-r from-slate-200 via-white to-sky-200 text-obsidian-950 border-white/80 shadow-sm"
+        };
+      }
+      if (key.includes("gold")) {
+        return {
+          label: raw,
+          cardClass: "rarity-gold",
+          badgeClass: "bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-obsidian-950 border-yellow-200/80 shadow-sm"
+        };
+      }
+      if (key.includes("ultimate") || key.includes("collector")) {
+        return {
+          label: raw,
+          cardClass: "rarity-ultimate",
+          badgeClass: "bg-amber-500/90 text-obsidian-950 border-amber-300/70"
+        };
+      }
+      if (key.includes("ultra")) {
+        return {
+          label: raw,
+          cardClass: "rarity-ultra",
+          badgeClass: "bg-gold-500/90 text-obsidian-950 border-gold-400/80"
+        };
+      }
+      if (key.includes("super")) {
+        return {
+          label: raw,
+          cardClass: "rarity-super",
+          badgeClass: "bg-sky-500/85 text-white border-sky-300/70"
+        };
+      }
+      if (key.includes("rare") || key.includes("rara")) {
+        return {
+          label: raw,
+          cardClass: "rarity-rare",
+          badgeClass: "bg-slate-300/90 text-obsidian-950 border-white/60"
+        };
+      }
+      return {
+        label: raw,
+        cardClass: "",
+        badgeClass: "bg-obsidian-950/85 text-gray-200 border-obsidian-600"
+      };
+    }
+
     function renderProducts() {
+      refreshAdvFilterOptions();
       const grid = document.getElementById("product-grid");
       const empty = document.getElementById("empty-state");
       const countEl = document.getElementById("catalog-count");
@@ -951,16 +1402,24 @@
         const isFav = state.wishlist.includes(p.id);
         const outOfStock = p.stock <= 0;
         const inCartQty = state.cart[p.id] || 0;
+        const rInfo = getRarityInfo(p);
 
         return `
-          <article class="group flex flex-col rounded-2xl bg-obsidian-800/90 border border-obsidian-700 hover:border-gold-500/50 overflow-hidden transition-all card-glow">
-            <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden cursor-pointer" data-action="view" data-id="${p.id}">
+          <article class="group flex flex-col rounded-2xl bg-obsidian-800/90 border border-obsidian-700 hover:border-gold-500/50 overflow-hidden transition-all card-glow ${rInfo.cardClass}">
+            <div class="relative aspect-[4/3] bg-obsidian-900 overflow-hidden cursor-pointer rarity-img-wrap" data-action="view" data-id="${p.id}">
               <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="w-full h-full ${p.category === 'cartas' ? 'object-contain p-2 bg-obsidian-950' : 'object-cover'} group-hover:scale-105 transition-transform duration-500 ${outOfStock ? "opacity-50 grayscale" : ""}" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900/90 via-transparent to-transparent"></div>
 
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold ${outOfStock ? "bg-rose-500/90 text-white" : "bg-obsidian-950/85 text-gold-400 border border-gold-500/30"}">
-                ${outOfStock ? "Agotado" : p.badge}
-              </span>
+              <div class="absolute top-3 left-3 z-10 flex flex-col items-start gap-1">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${outOfStock ? "bg-rose-500/90 text-white" : "bg-obsidian-950/85 text-gold-400 border border-gold-500/30"}">
+                  ${outOfStock ? "Agotado" : p.badge}
+                </span>
+                ${rInfo.label ? `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${rInfo.badgeClass}">
+                    ${rInfo.label}
+                  </span>
+                ` : ''}
+              </div>
 
               <button type="button" data-action="wishlist" data-id="${p.id}" aria-label="Guardar en favoritos"
                 class="absolute top-3 right-3 p-2 rounded-xl bg-obsidian-950/80 border border-obsidian-700 hover:border-rose-400/50 transition-colors ${isFav ? "text-rose-400" : "text-gray-300 hover:text-rose-400"}">
@@ -1156,32 +1615,34 @@
         </div>
       `).join("");
 
+      const rInfo = getRarityInfo(p);
       document.getElementById("product-modal-body").innerHTML = `
-        <div class="bg-obsidian-950 flex items-center justify-center">
-          <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="w-full h-full max-h-80 md:max-h-full ${p.category === 'cartas' ? 'object-contain p-4' : 'object-cover'}" />
-        </div>
-        <div class="p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-arcane-500/20 text-arcane-400 text-[11px] font-bold">${p.categoryLabel}</span>
-              <span class="text-xs text-gray-400">${p.brand}</span>
-            </div>
-            <h3 class="text-xl font-bold text-white leading-snug">${p.name}</h3>
-            <div class="flex flex-wrap items-baseline gap-2.5"><p class="text-2xl font-extrabold text-gold-400">${formatMoney(p.price)}</p><span class="text-sm font-bold text-gray-300 bg-obsidian-800 px-2.5 py-0.5 rounded-lg border border-obsidian-700">${formatCUP(p.price)}</span></div>
-            <p class="text-sm text-gray-300 leading-relaxed">${p.description}</p>
-            <div class="pt-2">${specRows}</div>
+        <div class="bg-obsidian-950 flex items-center justify-center p-3 md:p-4 shrink-0 ${rInfo.cardClass}">
+          <div class="rarity-img-wrap rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src=IMG.cartas;" class="max-h-48 sm:max-h-56 md:max-h-[65vh] w-auto max-w-full ${p.category === 'cartas' ? 'object-contain' : 'object-cover rounded-xl'}" />
           </div>
+        </div>
+        <div class="p-4 sm:p-6 space-y-3 md:overflow-y-auto">
+          <div class="flex flex-wrap items-center gap-2 pr-10">
+            <span class="px-2.5 py-0.5 rounded-md bg-arcane-500/20 text-arcane-400 text-[11px] font-bold">${p.categoryLabel}</span>
+            ${rInfo.label ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${rInfo.badgeClass}">${rInfo.label}</span>` : ''}
+            <span class="text-xs text-gray-400">${p.brand}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-white leading-snug pr-6">${p.name}</h3>
+          <div class="flex flex-wrap items-baseline gap-2.5"><p class="text-2xl font-extrabold text-gold-400">${formatMoney(p.price)}</p><span class="text-sm font-bold text-gray-300 bg-obsidian-800 px-2.5 py-0.5 rounded-lg border border-obsidian-700">${formatCUP(p.price)}</span></div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed whitespace-pre-line">${p.description}</p>
+          <div class="pt-2">${specRows}</div>
+        </div>
+      `;
 
-          <div class="pt-3 flex items-center gap-3">
-            <button type="button" id="modal-add-btn" data-id="${p.id}" ${outOfStock ? "disabled" : ""}
-              class="flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 ${outOfStock
-                ? "bg-obsidian-700 text-gray-500 cursor-not-allowed"
-                : "bg-gold-500 hover:bg-gold-400 text-obsidian-950"}">
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-              <span>${outOfStock ? "Agotado temporalmente" : "Agregar al carrito"}</span>
-            </button>
-          </div>
-        </div>
+      document.getElementById("product-modal-footer").innerHTML = `
+        <button type="button" id="modal-add-btn" data-id="${p.id}" ${outOfStock ? "disabled" : ""}
+          class="flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 ${outOfStock
+            ? "bg-obsidian-700 text-gray-500 cursor-not-allowed"
+            : "bg-gold-500 hover:bg-gold-400 text-obsidian-950"}">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>${outOfStock ? "Agotado temporalmente" : "Agregar al carrito"}</span>
+        </button>
       `;
 
       const modal = document.getElementById("product-modal");
@@ -1340,6 +1801,42 @@
         }
       });
 
+      const advFieldMap = [
+        ["af-price-min", "priceMin"], ["af-price-max", "priceMax"],
+        ["af-brand", "brand"], ["af-badge", "badge"], ["af-stock-min", "stockMin"],
+        ["af-card-type", "cardType"], ["af-attribute", "attribute"],
+        ["af-race", "race"], ["af-ydk-section", "ydkSection"],
+        ["af-lvl-min", "lvlMin"], ["af-lvl-max", "lvlMax"],
+        ["af-atk-min", "atkMin"], ["af-atk-max", "atkMax"],
+        ["af-def-min", "defMin"], ["af-def-max", "defMax"]
+      ];
+
+      function clearAdvFilters() {
+        state.adv = { ...DEFAULT_ADV_FILTERS };
+        advFieldMap.forEach(([id]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        updateAdvFilterBadge();
+        renderProducts();
+      }
+
+      document.getElementById("btn-toggle-adv-filters").addEventListener("click", () => {
+        document.getElementById("adv-filters-panel").classList.toggle("hidden");
+      });
+      document.getElementById("btn-clear-adv-filters").addEventListener("click", clearAdvFilters);
+
+      advFieldMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ev = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(ev, e => {
+          state.adv[key] = e.target.value;
+          updateAdvFilterBadge();
+          renderProducts();
+        });
+      });
+
       document.getElementById("btn-reset-filters").addEventListener("click", () => {
         state.category = "all";
         state.search = "";
@@ -1350,6 +1847,7 @@
         clearBtn.classList.add("hidden");
         document.getElementById("sort-select").value = "featured";
         document.getElementById("toggle-instock").checked = false;
+        clearAdvFilters();
         renderCategoryTabs();
         updateBadges();
         renderProducts();
@@ -2233,13 +2731,25 @@
                 <input id="ap-brand" type="text" placeholder="Marca / TCG" value="${editing ? editing.brand : 'Majestic Pro'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               </div>
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <input id="ap-price" type="number" step="0.01" min="0" required placeholder="Precio" value="${editing ? editing.price : ''}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
                 <input id="ap-stock" type="number" min="0" required placeholder="Stock" value="${editing ? editing.stock : '5'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
                 <input id="ap-badge" type="text" placeholder="Etiqueta" value="${editing ? editing.badge : 'Nuevo'}"
                   class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <select id="ap-rarity" aria-label="Rareza" class="px-2.5 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                  <option value="">Sin rareza</option>
+                  <option value="Common" ${(editing?.rarity || editing?.specs?.Rareza) === 'Common' ? 'selected' : ''}>Common</option>
+                  <option value="Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Rare' ? 'selected' : ''}>Rare</option>
+                  <option value="Super Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Super Rare' ? 'selected' : ''}>Super Rare</option>
+                  <option value="Ultra Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Ultra Rare' ? 'selected' : ''}>Ultra Rare</option>
+                  <option value="Secret Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Secret Rare' ? 'selected' : ''}>Secret Rare</option>
+                  <option value="Ultimate Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Ultimate Rare' ? 'selected' : ''}>Ultimate Rare</option>
+                  <option value="Gold Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Gold Rare' ? 'selected' : ''}>Gold Rare</option>
+                  <option value="Platinum Rare" ${(editing?.rarity || editing?.specs?.Rareza) === 'Platinum Rare' ? 'selected' : ''}>Platinum Rare</option>
+                  <option value="Quarter Century" ${((editing?.rarity || editing?.specs?.Rareza) || '').includes('Quarter') ? 'selected' : ''}>Quarter Century</option>
+                </select>
               </div>
               <input id="ap-image" type="text" placeholder="URL de imagen (opcional)" value="${editing ? editing.image : ''}"
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
@@ -3023,6 +3533,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             price: parseFloat(document.getElementById("ap-price").value) || 0,
             stock: parseInt(document.getElementById("ap-stock").value, 10) || 0,
             badge: document.getElementById("ap-badge").value.trim() || "Nuevo",
+            rarity: document.getElementById("ap-rarity") ? document.getElementById("ap-rarity").value : "",
             brand: document.getElementById("ap-brand").value.trim() || "Majestic",
             visible: document.getElementById("ap-visible").checked,
             specs: { "Categoría": catLabel, "Garantía": "Original verificado" },
@@ -3374,6 +3885,25 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
       sqlPromise: null
     };
 
+    async function tryAutoLoadRepoCdb() {
+      if (ydkImporter.cdbDb) return true;
+      const summaryEl = document.getElementById("cdb-file-summary");
+      if (summaryEl) summaryEl.textContent = "Cargando cards.cdb desde la raíz del sitio...";
+      try {
+        const res = await fetch("cards.cdb");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buf = await res.arrayBuffer();
+        const SQL = await getSqlJsInstance();
+        ydkImporter.cdbDb = new SQL.Database(new Uint8Array(buf));
+        ydkImporter.cdbFileName = "cards.cdb (repositorio)";
+        if (summaryEl) summaryEl.textContent = "Base cards.cdb cargada automáticamente desde el repositorio.";
+        return true;
+      } catch (err) {
+        if (summaryEl) summaryEl.textContent = "No se pudo cargar cards.cdb desde la raíz; se usará el respaldo online de YGOPRODeck.";
+        return false;
+      }
+    }
+
     function openYdkImportModal() {
       const m = document.getElementById("ydk-import-modal");
       if (!m) return;
@@ -3381,6 +3911,8 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
       if (prog) prog.classList.add("hidden");
       if (ydkImporter.cdbDb && ydkImporter.cdbFileName) {
         document.getElementById("cdb-file-summary").textContent = `Base .cdb cargada en memoria: ${ydkImporter.cdbFileName}`;
+      } else {
+        tryAutoLoadRepoCdb();
       }
       m.classList.remove("hidden");
       m.classList.add("flex");
@@ -3542,28 +4074,6 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         });
       }
 
-      const cdbInput = document.getElementById("cdb-file-input");
-      if (cdbInput) {
-        cdbInput.addEventListener("change", async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const summaryEl = document.getElementById("cdb-file-summary");
-          summaryEl.textContent = "Cargando base de datos .cdb...";
-          try {
-            const SQL = await getSqlJsInstance();
-            const buf = await file.arrayBuffer();
-            if (ydkImporter.cdbDb) ydkImporter.cdbDb.close();
-            ydkImporter.cdbDb = new SQL.Database(new Uint8Array(buf));
-            ydkImporter.cdbFileName = file.name;
-            summaryEl.textContent = `Base .cdb lista: ${file.name}`;
-            showToast(`Base .cdb cargada (${file.name})`);
-          } catch (err) {
-            summaryEl.textContent = "Error al leer .cdb: " + (err.message || err);
-            showToast("No se pudo abrir el archivo .cdb", "error");
-          }
-        });
-      }
-
       const form = document.getElementById("ydk-import-form");
       if (form) {
         form.addEventListener("submit", async e => {
@@ -3645,6 +4155,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                 price: basePrice,
                 stock: entry.count,
                 badge: badge,
+                rarity: document.getElementById("ydk-default-rarity") ? document.getElementById("ydk-default-rarity").value : "Common",
                 brand: "Yu-Gi-Oh! TCG",
                 visible: isVisible,
                 specs: specs,
