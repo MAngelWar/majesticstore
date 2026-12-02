@@ -293,8 +293,8 @@
       "theme": "emerald",
       "title": "El Cartón Dulce",
       "subtitle": "Somos \"El Cartón Dulce\", una tienda especializada en la venta de cartas originales de Yu-Gi-Oh y Pokémon. Además también vendemos dulces por encargo.",
-      "ctaText": "WhatsApp",
-      "ctaUrl": "https://whatsapp.com/channel/0029VbDnwlV7tkjIEAdWuF0a",
+      "ctaText": "Ver publicación",
+      "ctaUrl": "#publicaciones",
       "openInNewTab": true,
       "image": "carton_dulce.jpg"
     }
@@ -484,5 +484,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T06:01:46.047Z"
+  "updatedAt": "2026-12-02T06:04:08.663Z"
 }
