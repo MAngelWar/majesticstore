@@ -312,13 +312,13 @@
     },
     {
       "id": "post-1",
-      "title": "Torneo Local OTS — Sábado 9:00 AM",
+      "title": "Tarde de Duelos— Sábado 12:00 PM",
       "category": "Torneo",
       "status": "Publicado",
       "date": "2026-12-05",
       "url": "#torneo",
       "image": "1796188468218.jpg",
-      "summary": "Inscripción $100 CUP con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes."
+      "summary": "Sábado de Duelos, Únete a nosotros. Lugar de encuentro café El Chaplin"
     },
     {
       "id": "post-2",
@@ -474,5 +474,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T05:45:21.125Z"
+  "updatedAt": "2026-12-02T05:49:07.555Z"
 }
