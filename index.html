@@ -995,15 +995,21 @@
           </select>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-          <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
-            <input id="ydk-visible" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500" />
-            <span>Publicar cartas al instante</span>
+        <div class="flex flex-col gap-2 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs text-gold-400 font-semibold cursor-pointer">
+            <input id="ydk-tcgplayer-prices" type="checkbox" checked class="w-4 h-4 rounded text-gold-500" />
+            <span>Actualizar precios automáticamente desde TCGPlayer (vía YGOPRODeck)</span>
           </label>
-          <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
-            <input id="ydk-api-fallback" type="checkbox" checked class="w-4 h-4 rounded text-gold-500" />
-            <span>Respaldo online (YGOPRODeck) si falta en .cdb</span>
-          </label>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <input id="ydk-visible" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500" />
+              <span>Publicar cartas al instante</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+              <input id="ydk-api-fallback" type="checkbox" checked class="w-4 h-4 rounded text-gold-500" />
+              <span>Respaldo online si falta en .cdb</span>
+            </label>
+          </div>
         </div>
 
         <p id="ydk-import-progress" class="hidden text-xs text-gold-400 font-semibold"></p>
@@ -5285,6 +5291,7 @@
           const json = await res.json();
           if (Array.isArray(json.data)) {
             for (const c of json.data) {
+              const tcgRaw = c.card_prices && c.card_prices[0] ? parseFloat(c.card_prices[0].tcgplayer_price) : 0;
               result.set(Number(c.id), {
                 id: Number(c.id),
                 name: c.name,
@@ -5294,7 +5301,8 @@
                 apiRace: c.race || "",
                 apiLevel: c.level ?? c.linkval ?? null,
                 apiAtk: c.atk ?? null,
-                apiDef: c.def ?? null
+                apiDef: c.def ?? null,
+                tcgPrice: Number.isFinite(tcgRaw) && tcgRaw > 0 ? tcgRaw : 0
               });
             }
           }
@@ -5342,11 +5350,15 @@
             const entries = Array.from(ydkImporter.parsedDeck.map.values());
             const ids = entries.map(x => x.id);
             const cdbMap = queryCardsFromCdb(ydkImporter.cdbDb, ids);
-            const missingIds = ids.filter(id => !cdbMap.has(id));
+            const useTcgPrices = Boolean(document.getElementById("ydk-tcgplayer-prices")?.checked);
+            const useApiFallback = Boolean(document.getElementById("ydk-api-fallback")?.checked);
+            const idsToFetch = useTcgPrices ? ids : (useApiFallback ? ids.filter(id => !cdbMap.has(id)) : []);
             let apiMap = new Map();
-            if (missingIds.length > 0 && document.getElementById("ydk-api-fallback").checked) {
-              prog.textContent = `Consultando ${missingIds.length} carta(s) faltante(s) en internet...`;
-              apiMap = await fetchMissingFromYgoproApi(missingIds);
+            if (idsToFetch.length > 0) {
+              prog.textContent = useTcgPrices
+                ? `Obteniendo precios de TCGPlayer para ${idsToFetch.length} carta(s)...`
+                : `Consultando ${idsToFetch.length} carta(s) faltante(s) en internet...`;
+              apiMap = await fetchMissingFromYgoproApi(idsToFetch);
             }
 
             const basePrice = parseFloat(document.getElementById("ydk-default-price").value) || 0;
@@ -5395,6 +5407,7 @@
                 if (apiRow.apiAtk != null) specs["ATK / DEF"] = `${apiRow.apiAtk} / ${apiRow.apiDef ?? "-"}`;
               }
 
+              const finalPrice = (useTcgPrices && apiRow && apiRow.tcgPrice > 0) ? apiRow.tcgPrice : basePrice;
               const prodId = "ygo-" + id;
               const existingIdx = PRODUCTS.findIndex(p => p.id === prodId || p.name.toLowerCase() === cardName.toLowerCase());
               const cardObj = {
@@ -5402,7 +5415,7 @@
                 name: cardName,
                 category: catId,
                 categoryLabel: catLabel,
-                price: basePrice,
+                price: finalPrice,
                 stock: entry.count,
                 badge: badge,
                 rarity: document.getElementById("ydk-default-rarity") ? document.getElementById("ydk-default-rarity").value : "Common",
@@ -5417,6 +5430,7 @@
                 if (dupMode === "skip") continue;
                 if (dupMode === "add_stock") {
                   PRODUCTS[existingIdx].stock = (Number(PRODUCTS[existingIdx].stock) || 0) + entry.count;
+                  if (useTcgPrices && apiRow && apiRow.tcgPrice > 0) PRODUCTS[existingIdx].price = apiRow.tcgPrice;
                   updated++;
                 } else {
                   PRODUCTS[existingIdx] = { ...PRODUCTS[existingIdx], ...cardObj };
