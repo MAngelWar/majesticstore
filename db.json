@@ -345,10 +345,10 @@
     },
     {
       "id": "usr-2",
-      "username": "carlos_duel",
-      "name": "Carlos Pérez",
-      "role": "Cliente VIP",
-      "contact": "@carlosp",
+      "name": "MAngelWar",
+      "username": "mangelwar",
+      "contact": "@mangelwar",
+      "role": "Admin",
       "status": "Activo"
     },
     {
@@ -454,5 +454,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T02:10:16.110Z"
+  "updatedAt": "2026-12-02T02:11:33.229Z"
 }
