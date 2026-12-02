@@ -306,9 +306,9 @@
       "title": "El Cartón Dulce",
       "subtitle": "Tienda de dulces y Articulos TCG",
       "ctaText": "WhatsApp",
-      "ctaUrl": "https://wa.me/535 9437969",
+      "ctaUrl": "https://wa.me/5359437969",
       "openInNewTab": true,
-      "image": "1024f0366f1fc1cd90252514721a1722.jpg"
+      "image": "carton_dulce.jpg"
     }
   ],
   "posts": [
@@ -476,5 +476,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T04:50:11.033Z"
+  "updatedAt": "2026-12-02T04:53:23.769Z"
 }
