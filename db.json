@@ -32,7 +32,7 @@
         "Categoría": "Cartas Sueltas",
         "Garantía": "Original verificado"
       },
-      "description": "Handtrap clásica en acabado Quarter Century Secret Rare para brillar en tu mazo o carpeta de colección.",
+      "description": "Handtrap clásica en Gold Secret para brillar en tu mazo o carpeta de colección.",
       "image": "https://images.ygoprodeck.com/images/cards/14558127.jpg",
       "rarity": "Gold Rare",
       "visible": true
@@ -484,5 +484,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T06:04:27.242Z"
+  "updatedAt": "2026-12-02T06:13:46.111Z"
 }
