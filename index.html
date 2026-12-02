@@ -879,13 +879,13 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="admin-db-status-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300">BD: GitHub (db.json)</span>
+          <span id="admin-db-status-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300">BD: Sincronizada</span>
           <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <button id="btn-admin-github-publish" type="button" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-[11px] sm:text-xs font-bold transition-colors">
-              Publicar en GitHub
+              Publicar cambios
             </button>
             <button id="btn-admin-reset-data" type="button" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-[11px] sm:text-xs font-semibold text-gray-300">
-              Recargar db.json
+              Recargar JSON
             </button>
             <button id="btn-admin-logout" type="button" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] sm:text-xs font-semibold text-rose-300">
               Salir
@@ -1018,11 +1018,12 @@
     // Si completas estos datos aquí, todos los visitantes leerán el catálogo desde la nube.
     const DEFAULT_DB_CONFIG = {
       provider: "github", // "github" | "resources" | "local" | "firebase" | "supabase"
-      resourcesPath: "db.json",
+      productsPath: "productos.json",
+      postsPath: "publicaciones.json",
+      configPath: "config.json",
       githubOwner: "mangelwar",
       githubRepo: "majesticstore",
       githubBranch: "master",
-      githubPath: "db.json",
       firebaseUrl: "",   // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
       supabaseUrl: "",   // Ej: "https://xxxxx.supabase.co"
       supabaseKey: "",   // Anon public key de Supabase
@@ -2130,6 +2131,24 @@
       };
     }
 
+    function getProductsSnapshot() {
+      return { products: PRODUCTS, updatedAt: new Date().toISOString() };
+    }
+    function getPostsSnapshot() {
+      return { posts: adminState.posts, links: adminState.links, updatedAt: new Date().toISOString() };
+    }
+    function getConfigSnapshot() {
+      return {
+        categories: adminState.categories,
+        banners: adminState.banners,
+        users: adminState.users,
+        themes: adminState.themes,
+        activeThemeId: adminState.activeThemeId,
+        cupRate: adminState.cupRate,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
     function applyStoreSnapshot(snap) {
       if (!snap || typeof snap !== "object") return false;
       if (Array.isArray(snap.products) && snap.products.length > 0) {
@@ -2227,7 +2246,7 @@
       }
       if (!badge) return;
       const isDirty = (() => { try { return localStorage.getItem("majestic_tcg_local_dirty") === "1"; } catch (e) { return false; } })();
-      const provLabel = dbConfig.provider === "github" ? "GitHub (db.json)" : dbConfig.provider === "resources" ? "db.json" : dbConfig.provider === "firebase" ? "Firebase" : dbConfig.provider === "supabase" ? "Supabase" : "Local (IndexedDB)";
+      const provLabel = dbConfig.provider === "github" ? "Nube" : dbConfig.provider === "resources" ? "db.json" : dbConfig.provider === "firebase" ? "Firebase" : dbConfig.provider === "supabase" ? "Supabase" : "Local (IndexedDB)";
       if (dbSyncState.status === "syncing") {
         badge.textContent = `BD: Sincronizando (${provLabel})...`;
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300";
@@ -2235,7 +2254,7 @@
         badge.textContent = `BD: Error (${provLabel})`;
         badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 border border-rose-500/40 text-rose-300";
       } else if (dbConfig.provider === "github") {
-        badge.textContent = isDirty ? "BD: GitHub (cambios sin publicar)" : "BD: GitHub (db.json)";
+        badge.textContent = isDirty ? "BD: Cambios sin publicar" : "BD: Sincronizada";
         badge.className = isDirty
           ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300"
           : "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300";
@@ -2253,13 +2272,57 @@
       }
     }
 
-    async function pushSnapshotToGitHub(snapshot) {
+    async function pushSingleJsonToGitHub(filePath, dataObj) {
       const token = getGitHubToken().trim();
       const owner = (dbConfig.githubOwner || "").trim();
       const repo = (dbConfig.githubRepo || "").trim();
       const branch = (dbConfig.githubBranch || "master").trim();
-      const filePath = (dbConfig.githubPath || "db.json").trim().replace(/^\/+/, "");
+      const cleanPath = (filePath || "").trim().replace(/^\/+/, "");
 
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        sha = meta.sha || null;
+      } else if (getRes.status !== 404) {
+        const errObj = await getRes.json().catch(() => ({}));
+        throw new Error(errObj.message || `HTTP ${getRes.status}`);
+      }
+
+      const jsonStr = JSON.stringify(dataObj, null, 2);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binStr = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binStr += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      const contentB64 = btoa(binStr);
+
+      const body = {
+        message: `Actualizar ${cleanPath} desde Majestic Admin`,
+        content: contentB64,
+        branch: branch
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const errObj = await putRes.json().catch(() => ({}));
+        throw new Error(errObj.message || `HTTP ${putRes.status}`);
+      }
+    }
+
+    async function pushSnapshotToGitHub(_unused, onlyTarget = "all") {
+      const token = getGitHubToken().trim();
+      const owner = (dbConfig.githubOwner || "").trim();
+      const repo = (dbConfig.githubRepo || "").trim();
       if (!token) return { ok: false, error: "Falta tu GitHub Token en Admin → Base de Datos." };
       if (!owner || !repo) return { ok: false, error: "Falta Usuario o Repositorio de GitHub." };
 
@@ -2267,43 +2330,23 @@
       updateDbStatusBadge();
 
       try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
-        const headers = {
-          "Authorization": `Bearer ${token}`,
-          "Accept": "application/vnd.github+json",
-          "Content-Type": "application/json"
-        };
+        const prodFile = (dbConfig.productsPath || "productos.json").trim();
+        const postFile = (dbConfig.postsPath || "publicaciones.json").trim();
+        const cfgFile = (dbConfig.configPath || "config.json").trim();
 
-        let sha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
-        if (getRes.ok) {
-          const meta = await getRes.json();
-          sha = meta.sha || null;
-        } else if (getRes.status !== 404) {
-          const errObj = await getRes.json().catch(() => ({}));
-          throw new Error(errObj.message || `HTTP ${getRes.status}`);
+        if (onlyTarget === "all" || onlyTarget === "products") {
+          await pushSingleJsonToGitHub(prodFile, getProductsSnapshot());
+        }
+        if (onlyTarget === "all" || onlyTarget === "posts") {
+          await pushSingleJsonToGitHub(postFile, getPostsSnapshot());
+        }
+        if (onlyTarget === "all" || onlyTarget === "config") {
+          await pushSingleJsonToGitHub(cfgFile, getConfigSnapshot());
         }
 
-        const jsonStr = JSON.stringify(snapshot, null, 2);
-        const bytes = new TextEncoder().encode(jsonStr);
-        let binStr = "";
-        bytes.forEach(b => { binStr += String.fromCharCode(b); });
-        const contentB64 = btoa(binStr);
-
-        const body = {
-          message: `Actualizar ${filePath} desde Majestic Admin`,
-          content: contentB64,
-          branch: branch
-        };
-        if (sha) body.sha = sha;
-
-        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
-        if (!putRes.ok) {
-          const errObj = await putRes.json().catch(() => ({}));
-          throw new Error(errObj.message || `HTTP ${putRes.status}`);
+        if (onlyTarget === "all") {
+          try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (e) {}
         }
-
-        try { localStorage.removeItem("majestic_tcg_local_dirty"); } catch (e) {}
         dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
         updateDbStatusBadge();
         return { ok: true };
@@ -2529,16 +2572,35 @@
     }
 
     async function pullFromResourcesJson() {
-      const resPath = (dbConfig.resourcesPath || "db.json").trim();
+      const prodPath = (dbConfig.productsPath || "productos.json").trim();
+      const postPath = (dbConfig.postsPath || "publicaciones.json").trim();
+      const cfgPath = (dbConfig.configPath || "config.json").trim();
       try {
-        const res = await fetch(resPath, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        const [rProd, rPost, rCfg] = await Promise.all([
+          fetch(prodPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(postPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(cfgPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        if (rProd || rPost || rCfg) {
+          const merged = {
+            ...(rCfg || {}),
+            ...(rPost || {}),
+            ...(rProd || {})
+          };
+          dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
+          updateDbStatusBadge();
+          return { ok: true, data: merged };
+        }
+
+        const fallbackRes = await fetch("db.json", { cache: "no-store" });
+        if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+        const data = await fallbackRes.json();
         dbSyncState = { status: "synced", lastSync: new Date().toLocaleTimeString(), error: "" };
         updateDbStatusBadge();
         return { ok: true, data };
       } catch (err) {
-        return { ok: false, error: err.message || "No se pudo leer db.json" };
+        return { ok: false, error: err.message || "No se pudieron leer los archivos JSON" };
       }
     }
 
@@ -3523,7 +3585,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
               <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1">Proveedor de Base de Datos</label>
                 <select id="db-provider" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="github" ${dbConfig.provider === 'github' ? 'selected' : ''}>GitHub Repo directo (db.json en tu repositorio)</option>
+                  <option value="github" ${dbConfig.provider === 'github' ? 'selected' : ''}>Sincronización con llave.txt</option>
                   <option value="resources" ${dbConfig.provider === 'resources' ? 'selected' : ''}>Archivo local db.json (Descarga manual)</option>
                   <option value="local" ${dbConfig.provider === 'local' ? 'selected' : ''}>Solo navegador (IndexedDB + localStorage)</option>
                   <option value="firebase" ${dbConfig.provider === 'firebase' ? 'selected' : ''}>Firebase Realtime Database (Nube, sin SQL)</option>
@@ -3531,51 +3593,26 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                 </select>
               </div>
 
-              <div id="db-github-fields" class="space-y-2.5 ${dbConfig.provider === 'github' ? '' : 'hidden'}">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">Usuario GitHub</label>
-                    <input id="db-gh-owner" type="text" placeholder="mangelwar" value="${dbConfig.githubOwner || 'mangelwar'}"
-                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">Repositorio</label>
-                    <input id="db-gh-repo" type="text" placeholder="majesticstore" value="${dbConfig.githubRepo || 'majesticstore'}"
-                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                  </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">Rama (Branch)</label>
-                    <input id="db-gh-branch" type="text" placeholder="master" value="${dbConfig.githubBranch || 'master'}"
-                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">Archivo JSON</label>
-                    <input id="db-gh-path" type="text" placeholder="db.json" value="${dbConfig.githubPath || 'db.json'}"
-                      class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                  </div>
-                </div>
+              <div id="db-github-fields" class="space-y-3 ${dbConfig.provider === 'github' ? '' : 'hidden'}">
                 <div>
-                  <label class="block text-[11px] text-gray-400 mb-1">GitHub Personal Access Token (solo se guarda en tu navegador)</label>
+                  <label class="block text-[11px] text-gray-400 mb-1">Llave de acceso (<code class="text-gold-400">llave.txt</code>)</label>
                   <div class="flex items-center gap-2">
-                    <input id="db-gh-token" type="password" placeholder="github_pat_... o ghp_..." value="${getGitHubToken()}"
+                    <input id="db-gh-token" type="password" placeholder="Carga tu archivo llave.txt" value="${getGitHubToken()}"
                       class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                    <label title="Cargar token desde llave.txt"
+                    <label title="Cargar llave.txt"
                       class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 border border-obsidian-500 text-xs font-semibold text-gold-400 cursor-pointer transition-colors">
                       <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                       <span>Cargar llave.txt</span>
                       <input id="input-gh-key-file" type="file" accept=".txt,text/plain" class="hidden" />
                     </label>
                   </div>
-                  <p class="text-[11px] text-gray-400 mt-1">Crea un token en <a href="https://github.com/settings/tokens" target="_blank" rel="noopener" class="text-gold-400 underline">GitHub Tokens</a> con permiso <strong>Contents: Read and write</strong> para este repo.</p>
                 </div>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <button type="button" id="btn-db-github-push" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
-                    Publicar db.json en GitHub
+                  <button type="button" id="btn-db-github-push" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
+                    Publicar cambios
                   </button>
                   <button type="button" id="btn-db-reload-gh" class="px-3.5 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
-                    Recargar desde db.json
+                    Recargar datos
                   </button>
                 </div>
               </div>
@@ -3709,7 +3746,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         hdrGhBtn.addEventListener("click", async () => {
           const res = await pushSnapshotToGitHub(getStoreSnapshot());
           if (adminState.activeTab === "database") renderAdminTabContent();
-          if (res.ok) showToast("¡db.json publicado en GitHub! Espera ~1 min para verlo en vivo.");
+          if (res.ok) showToast("¡Cambios publicados! Espera ~1 min para verlos en vivo.");
           else showToast("Error GitHub: " + res.error, "error");
         });
       }
@@ -4174,11 +4211,12 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         e.preventDefault();
         dbConfig = {
           provider: document.getElementById("db-provider").value,
-          resourcesPath: (document.getElementById("db-resources-path")?.value || "db.json").trim(),
+          productsPath: (document.getElementById("db-path-products")?.value || "productos.json").trim(),
+          postsPath: (document.getElementById("db-path-posts")?.value || "publicaciones.json").trim(),
+          configPath: (document.getElementById("db-path-config")?.value || "config.json").trim(),
           githubOwner: (document.getElementById("db-gh-owner")?.value || "mangelwar").trim(),
           githubRepo: (document.getElementById("db-gh-repo")?.value || "majesticstore").trim(),
           githubBranch: (document.getElementById("db-gh-branch")?.value || "master").trim(),
-          githubPath: (document.getElementById("db-gh-path")?.value || "db.json").trim(),
           firebaseUrl: document.getElementById("db-firebase-url").value.trim(),
           supabaseUrl: document.getElementById("db-supabase-url").value.trim(),
           supabaseKey: document.getElementById("db-supabase-key").value.trim(),
@@ -4194,7 +4232,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         if (dbConfig.provider === "github") {
           saveToIndexedDB(getStoreSnapshot());
           renderAdminTabContent();
-          showToast("Configuración de GitHub guardada en este navegador");
+          showToast("Llave y configuración guardadas");
         } else if (dbConfig.provider === "resources") {
           saveToIndexedDB(getStoreSnapshot());
           renderAdminTabContent();
@@ -4237,7 +4275,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
         } else if (id === "btn-db-github-push") {
           const res = await pushSnapshotToGitHub(getStoreSnapshot());
           renderAdminTabContent();
-          if (res.ok) showToast("¡db.json publicado en GitHub! Espera ~1 min para verlo en vivo.");
+          if (res.ok) showToast("¡Cambios publicados! Espera ~1 min para verlos en vivo.");
           else showToast("Error GitHub: " + res.error, "error");
         } else if (id === "btn-db-reload-gh") {
           const res = await pullFromResourcesJson();

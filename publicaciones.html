@@ -131,7 +131,7 @@
             <span>Comunidad Majestic TCG</span>
           </span>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Publicaciones, Torneos y Anuncios</h1>
-          <p class="text-sm text-gray-400">Todas las noticias y eventos cargados desde <code class="text-gold-400">db.json</code>.</p>
+          <p class="text-sm text-gray-400">Todas las noticias y eventos cargados desde <code class="text-gold-400">publicaciones.json</code>.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative sm:w-64">
@@ -375,6 +375,14 @@
 
     async function loadPostsDatabase() {
       try {
+        const [rPost, rCfg] = await Promise.all([
+          fetch("publicaciones.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch("config.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+        if (rPost || rCfg) {
+          applyData({ ...(rCfg || {}), ...(rPost || {}) });
+          return;
+        }
         const res = await fetch("db.json", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
