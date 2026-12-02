@@ -192,13 +192,13 @@
       "badge": "Antideslizante",
       "brand": "Majestic Arena",
       "specs": {
-        "Dimensiones": "60 × 35 cm",
-        "Grosor": "3 mm neopreno",
-        "Bordes": "Costura anti-deshilache",
-        "Base": "Goma antideslizante"
+        "Categoría": "Accesorios",
+        "Garantía": "Original verificado"
       },
       "description": "Superficie suave de baja fricción para deslizar cartas con facilidad y base firme sobre cualquier mesa.",
-      "image": "accesorios.jpg"
+      "image": "accesorios.jpg",
+      "rarity": "Quarter Century",
+      "visible": true
     },
     {
       "id": "acc-02",
@@ -456,5 +456,5 @@
   ],
   "activeThemeId": "cyber-neon",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T03:35:46.035Z"
+  "updatedAt": "2026-12-02T03:41:17.281Z"
 }
