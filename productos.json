@@ -29,14 +29,13 @@
       "badge": "QCSR",
       "brand": "Yu-Gi-Oh! TCG",
       "specs": {
-        "Estado": "Near Mint (NM)",
-        "Rareza": "Quarter Century Secret",
-        "Idioma": "Inglés",
-        "Edición": "25th Anniversary"
+        "Categoría": "Cartas Sueltas",
+        "Garantía": "Original verificado"
       },
       "description": "Handtrap clásica en acabado Quarter Century Secret Rare para brillar en tu mazo o carpeta de colección.",
       "image": "https://images.ygoprodeck.com/images/cards/14558127.jpg",
-      "rarity": "Quarter Century Secret"
+      "rarity": "Gold Rare",
+      "visible": true
     },
     {
       "id": "ygo-card-03",
@@ -220,5 +219,5 @@
       "image": "accesorios.jpg"
     }
   ],
-  "updatedAt": "2026-12-02T14:50:59.723Z"
+  "updatedAt": "2026-12-02T14:52:15.595Z"
 }
