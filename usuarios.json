@@ -9,7 +9,7 @@
       "status": "Activo",
       "phone": "+53 50000000",
       "avatar": "",
-      "tag": "Staff"
+      "tag": "Campeón"
     },
     {
       "id": "usr-2",
@@ -32,7 +32,18 @@
       "phone": "+53 50000000",
       "avatar": "",
       "tag": ""
+    },
+    {
+      "id": "usr-1796226221419",
+      "username": "mangelwar",
+      "name": "MAngelWar",
+      "phone": "+53 58774399",
+      "contact": "+53 58774399",
+      "password": "1q2w3e4r",
+      "role": "Admin",
+      "status": "Activo",
+      "tag": "VIP"
     }
   ],
-  "updatedAt": "2026-12-02T14:43:17.550Z"
+  "updatedAt": "2026-12-02T15:44:16.636Z"
 }
