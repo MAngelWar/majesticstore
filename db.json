@@ -245,18 +245,10 @@
       "visible": true
     },
     {
-      "id": "deckboxes",
-      "label": "Deckboxes",
-      "badge": "Cierre Magnético",
-      "subtitle": "Cajas rígidas y dobles con espacio para dados y tokens.",
-      "image": "deckboxes.jpg",
-      "visible": true
-    },
-    {
       "id": "accesorios",
       "label": "Accesorios",
       "badge": "Torneo & Archivo",
-      "subtitle": "Neopreno con bordes cosidos, binders y dados metálicos.",
+      "subtitle": "Neopreno con bordes cosidos, binders y dados metálicos, Cajas rígidas y dobles con espacio para dados y tokens.",
       "image": "accesorios.jpg",
       "visible": true
     }
@@ -462,5 +454,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T01:39:16.210Z"
+  "updatedAt": "2026-12-02T01:56:01.964Z"
 }
