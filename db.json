@@ -275,28 +275,16 @@
       "openInNewTab": false
     },
     {
-      "id": "bnr-2",
-      "active": true,
-      "badge": "NUEVO STOCK",
-      "title": "Singles Verificadas & Quarter Century Secret Rare",
-      "subtitle": "Ya disponibles S:P Little Knight, Ash Blossom y staples de formato en estado Near Mint.",
-      "ctaText": "Explorar Cartas",
-      "ctaUrl": "#cat:cartas",
-      "theme": "arcane",
-      "image": "cartas.jpg",
-      "openInNewTab": false
-    },
-    {
       "id": "bnr-3",
       "active": true,
       "badge": "TORNEO OTS",
+      "theme": "emerald",
       "title": "Sábado de Duelos — Inscripción Abierta",
       "subtitle": "Participa este fin de semana, recibe sobres OTS por inscripción y compite por premios del Top 4.",
       "ctaText": "Ver Publicaciones",
       "ctaUrl": "#publicaciones",
-      "theme": "emerald",
-      "image": "hero.jpg",
-      "openInNewTab": false
+      "openInNewTab": false,
+      "image": "hero.jpg"
     },
     {
       "id": "bnr-1796187008133",
@@ -476,5 +464,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T04:56:58.351Z"
+  "updatedAt": "2026-12-02T05:01:57.210Z"
 }
