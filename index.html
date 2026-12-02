@@ -260,10 +260,13 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <button id="btn-open-auth" type="button" title="Mi Cuenta / Iniciar sesión"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-200 hover:text-gold-400 text-xs font-semibold transition-colors max-w-[110px] sm:max-w-[160px]">
-          <i data-lucide="user" class="w-4 h-4 text-gold-400 shrink-0"></i>
-          <span id="nav-auth-label" class="truncate hidden xs:inline sm:inline">Entrar</span>
+        <button id="btn-open-auth" type="button" title="Mi Cuenta / Perfil"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-200 hover:text-gold-400 text-xs font-semibold transition-colors max-w-[140px] sm:max-w-[200px]">
+          <span id="nav-auth-avatar-wrap" class="shrink-0 flex items-center justify-center">
+            <i data-lucide="user" class="w-4 h-4 text-gold-400"></i>
+          </span>
+          <span id="nav-auth-label" class="truncate">Entrar</span>
+          <span id="nav-auth-tag" class="hidden sm:inline-block shrink-0 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase"></span>
         </button>
 
         <button id="btn-open-admin" type="button" title="Panel de Administración"
@@ -1096,16 +1099,47 @@
 
       <!-- Logged-in Profile View -->
       <div id="auth-profile-view" class="hidden space-y-4">
-        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <p id="auth-prof-name" class="text-base font-bold text-white"></p>
-            <span id="auth-prof-role" class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-400 text-[11px] font-bold"></span>
+        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 flex items-center gap-3.5">
+          <div id="auth-prof-avatar-box" class="w-16 h-16 rounded-2xl bg-obsidian-950 border border-gold-500/40 overflow-hidden flex items-center justify-center shrink-0 text-xl font-extrabold text-gold-400">
           </div>
-          <p id="auth-prof-user" class="text-xs text-gray-400"></p>
-          <p id="auth-prof-phone" class="text-xs text-emerald-400 font-semibold"></p>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <p id="auth-prof-name" class="text-base font-bold text-white truncate"></p>
+              <span id="auth-prof-tag" class="hidden px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border"></span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-400">
+              <span id="auth-prof-user"></span>
+              <span>·</span>
+              <span id="auth-prof-role" class="text-gold-400 font-semibold"></span>
+            </div>
+            <p id="auth-prof-phone" class="text-xs text-emerald-400 font-semibold"></p>
+          </div>
         </div>
+
+        <form id="profile-avatar-form" class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 space-y-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Configurar Avatar</h4>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-xs font-semibold text-gold-400 cursor-pointer">
+              <i data-lucide="image-plus" class="w-4 h-4"></i>
+              <span>Subir foto</span>
+              <input id="prof-avatar-file" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" id="btn-prof-avatar-clear" class="px-3 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-700 border border-obsidian-600 text-xs text-gray-300">
+              Quitar avatar
+            </button>
+          </div>
+          <div>
+            <label class="block text-[11px] text-gray-400 mb-1">O pega una URL de imagen</label>
+            <input id="prof-avatar-url" type="text" placeholder="https://... o logo.jpg"
+              class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+            Guardar Avatar
+          </button>
+        </form>
+
         <div class="flex flex-col gap-2">
-          <button id="btn-auth-go-admin" type="button" class="hidden w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+          <button id="btn-auth-go-admin" type="button" class="hidden w-full py-2.5 rounded-xl bg-arcane-500 hover:bg-arcane-400 text-white font-bold text-xs">
             Abrir Panel de Administración
           </button>
           <button id="btn-auth-logout" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-xs">
@@ -2216,6 +2250,12 @@
     const DEFAULT_LINKS = [];
 
     const DEFAULT_USERS = [];
+    const DEFAULT_USER_TAGS = [
+      { id: "tag-vip", label: "VIP", color: "gold" },
+      { id: "tag-premium", label: "Premium", color: "arcane" },
+      { id: "tag-campeon", label: "Campeón", color: "emerald" },
+      { id: "tag-tcg", label: "TCG", color: "sky" }
+    ];
 
     const adminState = {
       isAuthenticated: false,
@@ -2237,6 +2277,8 @@
       posts: JSON.parse(JSON.stringify(DEFAULT_POSTS)),
       links: JSON.parse(JSON.stringify(DEFAULT_LINKS)),
       users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+      userTags: JSON.parse(JSON.stringify(DEFAULT_USER_TAGS)),
+      editingTagId: null,
       themes: JSON.parse(JSON.stringify(DEFAULT_THEMES)),
       activeThemeId: "obsidian-gold",
       cupRate: 985
@@ -2267,6 +2309,8 @@
       if (savedLinks) adminState.links = JSON.parse(savedLinks) || adminState.links;
       const savedUsers = localStorage.getItem("majestic_tcg_users");
       if (savedUsers) adminState.users = JSON.parse(savedUsers) || adminState.users;
+      const savedUserTags = localStorage.getItem("majestic_tcg_user_tags");
+      if (savedUserTags) adminState.userTags = JSON.parse(savedUserTags) || adminState.userTags;
       if (localStorage.getItem("majestic_tcg_admin_auth") === "1") adminState.isAuthenticated = true;
       const savedThemes = localStorage.getItem("majestic_tcg_themes");
       if (savedThemes) {
@@ -2319,6 +2363,7 @@
       return {
         categories: adminState.categories,
         banners: adminState.banners,
+        userTags: adminState.userTags,
         themes: adminState.themes,
         activeThemeId: adminState.activeThemeId,
         cupRate: adminState.cupRate,
@@ -2343,6 +2388,8 @@
       if (Array.isArray(snap.posts)) adminState.posts = snap.posts;
       if (Array.isArray(snap.links)) adminState.links = snap.links;
       if (Array.isArray(snap.users) && snap.users.length > 0) adminState.users = snap.users;
+      if (Array.isArray(snap.userTags) && snap.userTags.length > 0) adminState.userTags = snap.userTags;
+      if (typeof updateNavAuthUI === "function") updateNavAuthUI();
       if (Array.isArray(snap.themes) && snap.themes.length > 0) adminState.themes = snap.themes;
       if (snap.activeThemeId) adminState.activeThemeId = snap.activeThemeId;
       if (snap.cupRate && Number(snap.cupRate) > 0) adminState.cupRate = Number(snap.cupRate);
@@ -2367,6 +2414,7 @@
         localStorage.setItem("majestic_tcg_posts", JSON.stringify(adminState.posts));
         localStorage.setItem("majestic_tcg_links", JSON.stringify(adminState.links));
         localStorage.setItem("majestic_tcg_users", JSON.stringify(adminState.users));
+        localStorage.setItem("majestic_tcg_user_tags", JSON.stringify(adminState.userTags));
         localStorage.setItem("majestic_tcg_themes", JSON.stringify(adminState.themes));
         localStorage.setItem("majestic_tcg_active_theme", adminState.activeThemeId);
         localStorage.setItem("majestic_tcg_cup_rate", String(adminState.cupRate));
@@ -3549,45 +3597,98 @@
         `;
       } else if (tab === "users") {
         const ed = adminState.users.find(u => u.id === adminState.editingUserId);
+        const edTag = adminState.userTags.find(t => t.id === adminState.editingTagId);
         const rolesList = ["Usuario", "Cliente VIP", "Moderador", "Admin"];
         box.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <form id="admin-user-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
-              <h4 class="font-bold text-white text-sm">${ed ? "Editar usuario" : "Nuevo usuario"}</h4>
-              <input id="usr-name" type="text" required placeholder="Nombre completo" value="${ed ? ed.name.replace(/"/g, '&quot;') : ''}"
-                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-              <input id="usr-username" type="text" required placeholder="Usuario / Nick" value="${ed ? ed.username : ''}"
-                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-              <input id="usr-contact" type="text" required placeholder="+53 51234567" value="${ed ? (ed.phone || ed.contact || '+53 ') : '+53 '}"
-                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-              <input id="usr-password" type="password" placeholder="${ed ? 'Nueva contraseña (opcional)' : 'Contraseña'}" value=""
-                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-              <div class="grid grid-cols-2 gap-2">
-                <select id="usr-role" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  ${rolesList.map(r => `<option value="${r}" ${(ed ? ed.role : 'Usuario') === r ? 'selected' : ''}>${r}</option>`).join("")}
-                </select>
-                <select id="usr-status" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="Activo" ${ed?.status === 'Activo' ? 'selected' : ''}>Activo</option>
-                  <option value="Suspendido" ${ed?.status === 'Suspendido' ? 'selected' : ''}>Suspendido</option>
-                </select>
-              </div>
-              <div class="flex gap-2">
-                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Crear usuario"}</button>
-                ${ed ? `<button type="button" id="usr-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
-              </div>
-            </form>
+            <div class="space-y-5 h-fit">
+              <form id="admin-user-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3">
+                <h4 class="font-bold text-white text-sm">${ed ? "Editar usuario" : "Nuevo usuario"}</h4>
+                <input id="usr-name" type="text" required placeholder="Nombre completo" value="${ed ? ed.name.replace(/"/g, '&quot;') : ''}"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <input id="usr-username" type="text" required placeholder="Usuario / Nick" value="${ed ? ed.username : ''}"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <input id="usr-contact" type="text" required placeholder="+53 51234567" value="${ed ? (ed.phone || ed.contact || '+53 ') : '+53 '}"
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <input id="usr-password" type="password" placeholder="${ed ? 'Nueva contraseña (opcional)' : 'Contraseña'}" value=""
+                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="usr-role" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                    ${rolesList.map(r => `<option value="${r}" ${(ed ? ed.role : 'Usuario') === r ? 'selected' : ''}>${r}</option>`).join("")}
+                  </select>
+                  <select id="usr-status" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                    <option value="Activo" ${ed?.status === 'Activo' ? 'selected' : ''}>Activo</option>
+                    <option value="Suspendido" ${ed?.status === 'Suspendido' ? 'selected' : ''}>Suspendido</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-gray-400 mb-1">Etiqueta exclusiva (solo Admin)</label>
+                  <select id="usr-tag" class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                    <option value="">Sin etiqueta</option>
+                    ${adminState.userTags.map(t => `<option value="${t.label}" ${ed?.tag === t.label ? 'selected' : ''}>${t.label}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Crear usuario"}</button>
+                  ${ed ? `<button type="button" id="usr-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+                </div>
+              </form>
+
+              <form id="admin-tag-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3">
+                <h4 class="font-bold text-white text-sm">${edTag ? "Editar etiqueta" : "Gestionar Etiquetas"}</h4>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="tag-label" type="text" required placeholder="Ej. VIP, Campeón" value="${edTag ? edTag.label.replace(/"/g, '&quot;') : ''}"
+                    class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+                  <select id="tag-color" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
+                    <option value="gold" ${edTag?.color === 'gold' ? 'selected' : ''}>Dorado</option>
+                    <option value="arcane" ${edTag?.color === 'arcane' ? 'selected' : ''}>Violeta</option>
+                    <option value="emerald" ${edTag?.color === 'emerald' ? 'selected' : ''}>Esmeralda</option>
+                    <option value="sky" ${edTag?.color === 'sky' ? 'selected' : ''}>Azul / Cian</option>
+                    <option value="rose" ${edTag?.color === 'rose' ? 'selected' : ''}>Rojo / Rosa</option>
+                  </select>
+                </div>
+                <div class="flex gap-2">
+                  <button type="submit" class="flex-1 py-2 rounded-xl bg-arcane-500 hover:bg-arcane-400 text-white font-bold text-xs">${edTag ? "Guardar etiqueta" : "Agregar etiqueta"}</button>
+                  ${edTag ? `<button type="button" id="tag-cancel" class="px-3 py-2 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${adminState.userTags.map(t => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${getUserTagClass(t.label)}">
+                      <span>${t.label}</span>
+                      <button type="button" data-tag-edit="${t.id}" class="opacity-80 hover:opacity-100 underline">✎</button>
+                      <button type="button" data-tag-del="${t.id}" class="opacity-80 hover:opacity-100">×</button>
+                    </span>
+                  `).join("")}
+                </div>
+              </form>
+            </div>
+
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.users.map(u => `
                 <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <p class="font-bold text-white text-sm truncate">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
-                    <p class="text-xs text-gray-400 mt-0.5">${u.phone || u.contact || 'Sin teléfono'} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span></p>
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-obsidian-950 border border-obsidian-600 overflow-hidden flex items-center justify-center shrink-0 text-xs font-bold text-gold-400">
+                      ${u.avatar ? `<img src="${u.avatar}" alt="" class="w-full h-full object-cover" />` : (u.name || u.username || "U").slice(0, 2).toUpperCase()}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center flex-wrap gap-1.5">
+                        <p class="font-bold text-white text-sm truncate">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
+                        ${u.tag ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase border ${getUserTagClass(u.tag)}">${u.tag}</span>` : ''}
+                      </div>
+                      <p class="text-xs text-gray-400 mt-0.5">${u.phone || u.contact || 'Sin teléfono'} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span></p>
+                    </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                     <select data-usr-quick-role="${u.id}" aria-label="Cambiar rol de ${u.username}"
                       class="px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 text-xs font-semibold text-gold-400">
                       ${rolesList.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join("")}
                       ${!rolesList.includes(u.role) ? `<option value="${u.role}" selected>${u.role}</option>` : ''}
+                    </select>
+                    <select data-usr-quick-tag="${u.id}" aria-label="Asignar etiqueta a ${u.username}"
+                      class="px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 text-xs font-semibold text-arcane-400">
+                      <option value="">Sin etiqueta</option>
+                      ${adminState.userTags.map(t => `<option value="${t.label}" ${u.tag === t.label ? 'selected' : ''}>${t.label}</option>`).join("")}
+                      ${u.tag && !adminState.userTags.some(t => t.label === u.tag) ? `<option value="${u.tag}" selected>${u.tag}</option>` : ''}
                     </select>
                     <button type="button" data-usr-edit="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
                     ${u.username !== 'admin' ? `<button type="button" data-usr-del="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>` : ''}
@@ -4008,6 +4109,23 @@
           adminState.editingUserId = null;
           renderAdminTabContent();
         }
+        else if (t.dataset.tagEdit) {
+          adminState.editingTagId = t.dataset.tagEdit;
+          renderAdminTabContent();
+        } else if (t.dataset.tagDel) {
+          const delTag = adminState.userTags.find(x => x.id === t.dataset.tagDel);
+          adminState.userTags = adminState.userTags.filter(x => x.id !== t.dataset.tagDel);
+          if (delTag) {
+            adminState.users = adminState.users.map(u => u.tag === delTag.label ? { ...u, tag: "" } : u);
+          }
+          persistAdminData();
+          updateNavAuthUI();
+          renderAdminTabContent();
+          showToast("Etiqueta eliminada");
+        } else if (t.id === "tag-cancel") {
+          adminState.editingTagId = null;
+          renderAdminTabContent();
+        }
         // Temas
         else if (t.dataset.themeSelect) {
           adminState.activeThemeId = t.dataset.themeSelect;
@@ -4179,6 +4297,8 @@
             phone: rawPhone,
             contact: rawPhone,
             password: newPass || (existing && existing.password) || "",
+            avatar: (existing && existing.avatar) || "",
+            tag: document.getElementById("usr-tag") ? document.getElementById("usr-tag").value : ((existing && existing.tag) || ""),
             role: document.getElementById("usr-role").value,
             status: document.getElementById("usr-status").value
           };
@@ -4191,6 +4311,25 @@
             showToast("Usuario creado");
           }
           persistAdminData();
+          renderAdminTabContent();
+        } else if (fid === "admin-tag-form") {
+          const label = document.getElementById("tag-label").value.trim();
+          const color = document.getElementById("tag-color").value;
+          if (!label) return;
+          if (adminState.editingTagId) {
+            const oldTag = adminState.userTags.find(t => t.id === adminState.editingTagId);
+            adminState.userTags = adminState.userTags.map(t => t.id === adminState.editingTagId ? { ...t, label, color } : t);
+            if (oldTag && oldTag.label !== label) {
+              adminState.users = adminState.users.map(u => u.tag === oldTag.label ? { ...u, tag: label } : u);
+            }
+            adminState.editingTagId = null;
+            showToast("Etiqueta actualizada");
+          } else {
+            adminState.userTags.push({ id: "tag-" + Date.now(), label, color });
+            showToast("Etiqueta creada");
+          }
+          persistAdminData();
+          updateNavAuthUI();
           renderAdminTabContent();
         } else if (fid === "admin-new-theme-form") {
           const mode = document.getElementById("nt-mode").value;
@@ -4307,6 +4446,13 @@
           adminState.users = adminState.users.map(u => u.id === uid ? { ...u, role: newRole } : u);
           persistAdminData();
           showToast(`Rol actualizado a ${newRole}`);
+        } else if (e.target.dataset.usrQuickTag) {
+          const uid = e.target.dataset.usrQuickTag;
+          const newTag = e.target.value;
+          adminState.users = adminState.users.map(u => u.id === uid ? { ...u, tag: newTag } : u);
+          persistAdminData();
+          updateNavAuthUI();
+          showToast(newTag ? `Etiqueta "${newTag}" asignada` : "Etiqueta quitada");
         } else if (e.target.id === "theme-edit-mode") {
           const active = getActiveTheme();
           active.styleMode = e.target.value;
@@ -4481,16 +4627,65 @@
       if (savedUser) currentUser = JSON.parse(savedUser);
     } catch (e) {}
 
+    function getUserTagClass(tagLabel) {
+      const tObj = adminState.userTags.find(t => t.label.toLowerCase() === String(tagLabel || "").toLowerCase());
+      const color = tObj ? tObj.color : "gold";
+      const map = {
+        gold: "bg-gold-500/20 text-gold-400 border-gold-500/50",
+        arcane: "bg-arcane-500/20 text-arcane-400 border-arcane-500/50",
+        emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50",
+        sky: "bg-sky-500/20 text-sky-300 border-sky-500/50",
+        rose: "bg-rose-500/20 text-rose-300 border-rose-500/50"
+      };
+      return map[color] || map.gold;
+    }
+
+    function syncCurrentUserFromStore() {
+      if (!currentUser) return;
+      const fresh = adminState.users.find(u => u.id === currentUser.id || u.username === currentUser.username);
+      if (fresh) {
+        currentUser = {
+          ...currentUser,
+          role: fresh.role,
+          status: fresh.status,
+          name: fresh.name,
+          phone: fresh.phone || fresh.contact,
+          avatar: fresh.avatar || currentUser.avatar || "",
+          tag: fresh.tag || ""
+        };
+        try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (e) {}
+      }
+    }
+
     function updateNavAuthUI() {
+      syncCurrentUserFromStore();
       const lbl = document.getElementById("nav-auth-label");
+      const wrap = document.getElementById("nav-auth-avatar-wrap");
+      const tagEl = document.getElementById("nav-auth-tag");
       const mobBtn = document.getElementById("btn-mobile-auth");
       if (currentUser) {
         if (lbl) lbl.textContent = currentUser.username;
-        if (mobBtn) mobBtn.textContent = `Cuenta: @${currentUser.username} (${currentUser.role})`;
+        if (wrap) {
+          wrap.innerHTML = currentUser.avatar
+            ? `<img src="${currentUser.avatar}" alt="" class="w-5 h-5 rounded-full object-cover border border-gold-500/70" />`
+            : `<i data-lucide="user" class="w-4 h-4 text-gold-400"></i>`;
+        }
+        if (tagEl) {
+          if (currentUser.tag) {
+            tagEl.textContent = currentUser.tag;
+            tagEl.className = "hidden sm:inline-block shrink-0 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase border " + getUserTagClass(currentUser.tag);
+          } else {
+            tagEl.className = "hidden";
+          }
+        }
+        if (mobBtn) mobBtn.textContent = `Perfil: @${currentUser.username}${currentUser.tag ? ' [' + currentUser.tag + ']' : ''}`;
       } else {
         if (lbl) lbl.textContent = "Entrar";
+        if (wrap) wrap.innerHTML = `<i data-lucide="user" class="w-4 h-4 text-gold-400"></i>`;
+        if (tagEl) tagEl.className = "hidden";
         if (mobBtn) mobBtn.textContent = "Mi Cuenta / Iniciar sesión";
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     function openAuthModal(defaultTab = "login") {
@@ -4502,17 +4697,33 @@
       document.getElementById("user-reg-error").classList.add("hidden");
 
       if (currentUser) {
-        const fresh = adminState.users.find(u => u.id === currentUser.id || u.username === currentUser.username);
-        if (fresh) {
-          currentUser = { ...currentUser, role: fresh.role, status: fresh.status, name: fresh.name, phone: fresh.phone || fresh.contact };
-          try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (e) {}
-        }
+        syncCurrentUserFromStore();
         profView.classList.remove("hidden");
         formsView.classList.add("hidden");
         document.getElementById("auth-prof-name").textContent = currentUser.name;
         document.getElementById("auth-prof-role").textContent = currentUser.role || "Usuario";
         document.getElementById("auth-prof-user").textContent = "@" + currentUser.username;
         document.getElementById("auth-prof-phone").textContent = "Teléfono: " + (currentUser.phone || currentUser.contact || "");
+
+        const avBox = document.getElementById("auth-prof-avatar-box");
+        if (avBox) {
+          avBox.innerHTML = currentUser.avatar
+            ? `<img src="${currentUser.avatar}" alt="${currentUser.name}" class="w-full h-full object-cover" />`
+            : (currentUser.name || currentUser.username || "U").slice(0, 2).toUpperCase();
+        }
+        const urlInp = document.getElementById("prof-avatar-url");
+        if (urlInp) urlInp.value = (currentUser.avatar && !currentUser.avatar.startsWith("data:")) ? currentUser.avatar : "";
+
+        const tagEl = document.getElementById("auth-prof-tag");
+        if (tagEl) {
+          if (currentUser.tag) {
+            tagEl.textContent = currentUser.tag;
+            tagEl.className = "px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border " + getUserTagClass(currentUser.tag);
+          } else {
+            tagEl.className = "hidden";
+          }
+        }
+
         const goAdminBtn = document.getElementById("btn-auth-go-admin");
         if (goAdminBtn) goAdminBtn.classList.toggle("hidden", currentUser.role !== "Admin");
       } else {
@@ -4560,6 +4771,68 @@
       });
       document.getElementById("tab-auth-login").addEventListener("click", () => switchAuthTab("login"));
       document.getElementById("tab-auth-register").addEventListener("click", () => switchAuthTab("register"));
+
+      function saveUserAvatar(newAvatarUrl) {
+        if (!currentUser) return;
+        currentUser.avatar = newAvatarUrl;
+        adminState.users = adminState.users.map(u =>
+          (u.id === currentUser.id || u.username === currentUser.username) ? { ...u, avatar: newAvatarUrl } : u
+        );
+        try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (e) {}
+        persistAdminData();
+        updateNavAuthUI();
+        openAuthModal();
+      }
+
+      const avFileInp = document.getElementById("prof-avatar-file");
+      if (avFileInp) {
+        avFileInp.addEventListener("change", e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const size = 160;
+              const canvas = document.createElement("canvas");
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext("2d");
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+              saveUserAvatar(dataUrl);
+              showToast("Avatar actualizado");
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const avClearBtn = document.getElementById("btn-prof-avatar-clear");
+      if (avClearBtn) {
+        avClearBtn.addEventListener("click", () => {
+          saveUserAvatar("");
+          showToast("Avatar eliminado");
+        });
+      }
+
+      const avForm = document.getElementById("profile-avatar-form");
+      if (avForm) {
+        avForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const urlVal = (document.getElementById("prof-avatar-url")?.value || "").trim();
+          if (urlVal) {
+            saveUserAvatar(urlVal);
+            showToast("Avatar guardado");
+          } else {
+            showToast("Avatar guardado");
+          }
+        });
+      }
 
       document.getElementById("btn-auth-logout").addEventListener("click", () => {
         currentUser = null;
@@ -4615,6 +4888,8 @@
           username: matched.username,
           name: matched.name,
           phone: matched.phone || matched.contact || "",
+          avatar: matched.avatar || "",
+          tag: matched.tag || "",
           role: matched.role || "Usuario"
         };
         try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (err) {}
