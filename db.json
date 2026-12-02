@@ -299,6 +299,7 @@
       "status": "Publicado",
       "date": "2026-12-05",
       "url": "#torneo",
+      "image": "deckboxes.jpg",
       "summary": "Inscripción $100 CUP con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes."
     },
     {
@@ -454,5 +455,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T02:21:36.695Z"
+  "updatedAt": "2026-12-02T02:29:05.475Z"
 }
