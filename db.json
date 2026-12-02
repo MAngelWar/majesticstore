@@ -306,10 +306,11 @@
       "id": "post-2",
       "title": "Nueva remesa de Singles y Quarter Century",
       "category": "Noticia",
+      "status": "Publicado",
       "date": "2026-12-01",
-      "summary": "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck.",
       "url": "#catalogo",
-      "status": "Publicado"
+      "image": "1024f0366f1fc1cd90252514721a1722.jpg",
+      "summary": "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck."
     }
   ],
   "links": [
@@ -455,5 +456,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T02:29:05.475Z"
+  "updatedAt": "2026-12-02T03:31:41.265Z"
 }
