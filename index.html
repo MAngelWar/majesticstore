@@ -2111,7 +2111,11 @@
     let dbConfig = { ...DEFAULT_DB_CONFIG };
     try {
       const savedDbCfg = localStorage.getItem("majestic_tcg_db_config");
-      if (savedDbCfg) dbConfig = { ...DEFAULT_DB_CONFIG, ...JSON.parse(savedDbCfg) };
+      if (savedDbCfg) {
+        const parsedCfg = JSON.parse(savedDbCfg);
+        dbConfig = { ...DEFAULT_DB_CONFIG, ...parsedCfg };
+        if (dbConfig.provider === "resources") dbConfig.provider = "github";
+      }
     } catch (e) {}
 
     let dbSyncState = { status: "idle", lastSync: null, error: "" };
