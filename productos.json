@@ -412,18 +412,12 @@
       "price": 1.07,
       "stock": 1,
       "badge": "Single",
-      "rarity": "Common",
+      "rarity": "Rare",
       "brand": "Yu-Gi-Oh! TCG",
       "visible": true,
       "specs": {
-        "Código": "66214679",
-        "Sección YDK": "Main",
-        "Estado": "Near Mint (NM)",
-        "Tipo": "Monstruo / Efecto",
-        "Atributo": "OSCURIDAD",
-        "Raza": "Dragón",
-        "Nivel": "8",
-        "ATK / DEF": "3000 / 1800"
+        "Categoría": "Cartas Sueltas",
+        "Garantía": "Original verificado"
       },
       "description": "Once per turn, after resolving a Spell Card that was activated during your opponent's Main Phase: You can target 1 Level 4 DARK monster in your Graveyard; Special Summon that target. This card must be face-up on the field to activate and to resolve this effect.",
       "image": "https://images.ygoprodeck.com/images/cards/66214679.jpg"
@@ -1108,5 +1102,5 @@
       "image": "accesorios.jpg"
     }
   ],
-  "updatedAt": "2026-12-02T16:03:12.235Z"
+  "updatedAt": "2026-12-02T16:06:43.772Z"
 }
