@@ -259,7 +259,13 @@
         <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="btn-open-auth" type="button" title="Mi Cuenta / Iniciar sesión"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-200 hover:text-gold-400 text-xs font-semibold transition-colors max-w-[110px] sm:max-w-[160px]">
+          <i data-lucide="user" class="w-4 h-4 text-gold-400 shrink-0"></i>
+          <span id="nav-auth-label" class="truncate hidden xs:inline sm:inline">Entrar</span>
+        </button>
+
         <button id="btn-open-admin" type="button" title="Panel de Administración"
           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600/80 text-gray-200 hover:text-gold-400 text-xs font-semibold transition-colors">
           <i data-lucide="shield" class="w-4 h-4 text-gold-400"></i>
@@ -291,6 +297,7 @@
       <a href="#categorias" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Categorías</a>
       <a href="publicaciones.html" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Publicaciones</a>
       <a href="#faq" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200">Envíos y FAQ</a>
+      <button id="btn-mobile-auth" type="button" class="w-full text-left py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gray-200 font-semibold">Mi Cuenta / Iniciar sesión</button>
       <button id="btn-mobile-admin" type="button" class="w-full text-left py-2 px-3 rounded-lg hover:bg-obsidian-800 text-gold-400 font-semibold">Panel Admin</button>
     </div>
   </header>
@@ -1068,6 +1075,107 @@
     </div>
   </div>
 
+  <!-- User Auth Modal (Login / Register) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="auth-modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-obsidian-900 border border-obsidian-700 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="auth-modal-title" class="text-lg font-bold text-white">Cuenta MAJESTIC</h3>
+            <p class="text-xs text-gray-400">Accede o regístrate con tu número de Cuba (+53)</p>
+          </div>
+        </div>
+        <button id="btn-close-auth-modal" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Logged-in Profile View -->
+      <div id="auth-profile-view" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p id="auth-prof-name" class="text-base font-bold text-white"></p>
+            <span id="auth-prof-role" class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-400 text-[11px] font-bold"></span>
+          </div>
+          <p id="auth-prof-user" class="text-xs text-gray-400"></p>
+          <p id="auth-prof-phone" class="text-xs text-emerald-400 font-semibold"></p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button id="btn-auth-go-admin" type="button" class="hidden w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+            Abrir Panel de Administración
+          </button>
+          <button id="btn-auth-logout" type="button" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold text-xs">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth Tabs & Forms -->
+      <div id="auth-forms-view" class="space-y-4">
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-obsidian-950 border border-obsidian-800">
+          <button type="button" id="tab-auth-login" class="py-2 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 transition-colors">
+            Iniciar sesión
+          </button>
+          <button type="button" id="tab-auth-register" class="py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-colors">
+            Crear cuenta
+          </button>
+        </div>
+
+        <form id="user-login-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Usuario o teléfono</label>
+            <input id="login-identifier" type="text" required placeholder="tu_usuario o 5XXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Contraseña</label>
+            <input id="login-password" type="password" required placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <p id="user-login-error" class="hidden text-xs text-rose-400 font-medium"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm transition-colors">
+            Entrar
+          </button>
+        </form>
+
+        <form id="user-register-form" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre completo</label>
+            <input id="reg-name" type="text" required placeholder="Ej. Carlos Pérez"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Usuario / Nick</label>
+            <input id="reg-username" type="text" required placeholder="carlos_duel"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Teléfono (Cuba +53 obligatorio)</label>
+            <div class="flex items-center rounded-xl bg-obsidian-800 border border-obsidian-600 focus-within:border-gold-500 overflow-hidden">
+              <span class="px-3 py-2.5 bg-obsidian-950 text-gold-400 text-sm font-bold border-r border-obsidian-700 select-none">+53</span>
+              <input id="reg-phone" type="tel" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="51234567"
+                class="flex-1 min-w-0 px-3 py-2.5 bg-transparent text-sm text-white focus:outline-none" />
+            </div>
+            <p class="text-[11px] text-gray-400 mt-1">Ingresa los 8 dígitos de tu número móvil o fijo en Cuba.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Contraseña</label>
+            <input id="reg-password" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          </div>
+          <p id="user-reg-error" class="hidden text-xs text-rose-400 font-medium"></p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm transition-colors">
+            Crear cuenta (Usuario)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1082,6 +1190,7 @@
       productsPath: "productos.json",
       postsPath: "publicaciones.json",
       configPath: "config.json",
+      usersPath: "usuarios.json",
       githubOwner: "mangelwar",
       githubRepo: "majesticstore",
       githubBranch: "master",
@@ -1732,6 +1841,10 @@
     }
 
     function openCheckoutModal() {
+      const custNameInp = document.getElementById("cust-name");
+      if (custNameInp && !custNameInp.value.trim() && currentUser) {
+        custNameInp.value = `${currentUser.name} (${currentUser.phone || currentUser.username})`;
+      }
       document.getElementById("order-preview").textContent = buildOrderSummaryText();
       const modal = document.getElementById("checkout-modal");
       modal.classList.remove("hidden");
@@ -2206,10 +2319,15 @@
       return {
         categories: adminState.categories,
         banners: adminState.banners,
-        users: adminState.users,
         themes: adminState.themes,
         activeThemeId: adminState.activeThemeId,
         cupRate: adminState.cupRate,
+        updatedAt: new Date().toISOString()
+      };
+    }
+    function getUsersSnapshot() {
+      return {
+        users: adminState.users,
         updatedAt: new Date().toISOString()
       };
     }
@@ -2398,6 +2516,7 @@
         const prodFile = (dbConfig.productsPath || "productos.json").trim();
         const postFile = (dbConfig.postsPath || "publicaciones.json").trim();
         const cfgFile = (dbConfig.configPath || "config.json").trim();
+        const usrFile = (dbConfig.usersPath || "usuarios.json").trim();
 
         if (onlyTarget === "all" || onlyTarget === "products") {
           await pushSingleJsonToGitHub(prodFile, getProductsSnapshot());
@@ -2407,6 +2526,9 @@
         }
         if (onlyTarget === "all" || onlyTarget === "config") {
           await pushSingleJsonToGitHub(cfgFile, getConfigSnapshot());
+        }
+        if (onlyTarget === "all" || onlyTarget === "users") {
+          await pushSingleJsonToGitHub(usrFile, getUsersSnapshot());
         }
 
         if (onlyTarget === "all") {
@@ -2640,16 +2762,19 @@
       const prodPath = (dbConfig.productsPath || "productos.json").trim();
       const postPath = (dbConfig.postsPath || "publicaciones.json").trim();
       const cfgPath = (dbConfig.configPath || "config.json").trim();
+      const usrPath = (dbConfig.usersPath || "usuarios.json").trim();
       try {
-        const [rProd, rPost, rCfg] = await Promise.all([
+        const [rProd, rPost, rCfg, rUsr] = await Promise.all([
           fetch(prodPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
           fetch(postPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-          fetch(cfgPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+          fetch(cfgPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(usrPath, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
 
-        if (rProd || rPost || rCfg) {
+        if (rProd || rPost || rCfg || rUsr) {
           const merged = {
             ...(rCfg || {}),
+            ...(rUsr || {}),
             ...(rPost || {}),
             ...(rProd || {})
           };
@@ -3013,7 +3138,8 @@
     }
 
     function openAdminEntry() {
-      if (adminState.isAuthenticated) {
+      if (adminState.isAuthenticated || (currentUser && currentUser.role === "Admin")) {
+        adminState.isAuthenticated = true;
         openAdminPanel();
       } else {
         document.getElementById("admin-login-error").classList.add("hidden");
@@ -3423,6 +3549,7 @@
         `;
       } else if (tab === "users") {
         const ed = adminState.users.find(u => u.id === adminState.editingUserId);
+        const rolesList = ["Usuario", "Cliente VIP", "Moderador", "Admin"];
         box.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <form id="admin-user-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-3 h-fit">
@@ -3431,14 +3558,13 @@
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               <input id="usr-username" type="text" required placeholder="Usuario / Nick" value="${ed ? ed.username : ''}"
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-              <input id="usr-contact" type="text" placeholder="Email o WhatsApp" value="${ed ? ed.contact : ''}"
+              <input id="usr-contact" type="text" required placeholder="+53 51234567" value="${ed ? (ed.phone || ed.contact || '+53 ') : '+53 '}"
+                class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
+              <input id="usr-password" type="password" placeholder="${ed ? 'Nueva contraseña (opcional)' : 'Contraseña'}" value=""
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
               <div class="grid grid-cols-2 gap-2">
                 <select id="usr-role" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="Cliente" ${ed?.role === 'Cliente' ? 'selected' : ''}>Cliente</option>
-                  <option value="Cliente VIP" ${ed?.role === 'Cliente VIP' ? 'selected' : ''}>Cliente VIP</option>
-                  <option value="Moderador" ${ed?.role === 'Moderador' ? 'selected' : ''}>Moderador</option>
-                  <option value="Admin" ${ed?.role === 'Admin' ? 'selected' : ''}>Admin</option>
+                  ${rolesList.map(r => `<option value="${r}" ${(ed ? ed.role : 'Usuario') === r ? 'selected' : ''}>${r}</option>`).join("")}
                 </select>
                 <select id="usr-status" class="px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
                   <option value="Activo" ${ed?.status === 'Activo' ? 'selected' : ''}>Activo</option>
@@ -3453,11 +3579,16 @@
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.users.map(u => `
                 <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <p class="font-bold text-white text-sm">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
-                    <p class="text-xs text-gray-400 mt-0.5">${u.role} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span> · ${u.contact}</p>
+                  <div class="min-w-0">
+                    <p class="font-bold text-white text-sm truncate">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
+                    <p class="text-xs text-gray-400 mt-0.5">${u.phone || u.contact || 'Sin teléfono'} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span></p>
                   </div>
-                  <div class="flex gap-1.5 shrink-0">
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <select data-usr-quick-role="${u.id}" aria-label="Cambiar rol de ${u.username}"
+                      class="px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 text-xs font-semibold text-gold-400">
+                      ${rolesList.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join("")}
+                      ${!rolesList.includes(u.role) ? `<option value="${u.role}" selected>${u.role}</option>` : ''}
+                    </select>
                     <button type="button" data-usr-edit="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-obsidian-700 text-xs text-white">Editar</button>
                     ${u.username !== 'admin' ? `<button type="button" data-usr-del="${u.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-xs text-rose-300">Eliminar</button>` : ''}
                   </div>
@@ -4038,11 +4169,16 @@
           renderPublicLinks();
           renderAdminTabContent();
         } else if (fid === "admin-user-form") {
+          const existing = adminState.editingUserId ? adminState.users.find(u => u.id === adminState.editingUserId) : null;
+          const rawPhone = document.getElementById("usr-contact").value.trim();
+          const newPass = (document.getElementById("usr-password")?.value || "").trim();
           const data = {
             id: adminState.editingUserId || ("usr-" + Date.now()),
             name: document.getElementById("usr-name").value.trim(),
             username: document.getElementById("usr-username").value.trim(),
-            contact: document.getElementById("usr-contact").value.trim(),
+            phone: rawPhone,
+            contact: rawPhone,
+            password: newPass || (existing && existing.password) || "",
             role: document.getElementById("usr-role").value,
             status: document.getElementById("usr-status").value
           };
@@ -4165,6 +4301,12 @@
               showToast("Error al subir: " + lastErr, "error");
             }
           })();
+        } else if (e.target.dataset.usrQuickRole) {
+          const uid = e.target.dataset.usrQuickRole;
+          const newRole = e.target.value;
+          adminState.users = adminState.users.map(u => u.id === uid ? { ...u, role: newRole } : u);
+          persistAdminData();
+          showToast(`Rol actualizado a ${newRole}`);
         } else if (e.target.id === "theme-edit-mode") {
           const active = getActiveTheme();
           active.styleMode = e.target.value;
@@ -4330,6 +4472,215 @@
 
       initYdkImporter();
       initRepoUpdateUploader();
+      initUserAuth();
+    }
+
+    let currentUser = null;
+    try {
+      const savedUser = localStorage.getItem("majestic_tcg_current_user");
+      if (savedUser) currentUser = JSON.parse(savedUser);
+    } catch (e) {}
+
+    function updateNavAuthUI() {
+      const lbl = document.getElementById("nav-auth-label");
+      const mobBtn = document.getElementById("btn-mobile-auth");
+      if (currentUser) {
+        if (lbl) lbl.textContent = currentUser.username;
+        if (mobBtn) mobBtn.textContent = `Cuenta: @${currentUser.username} (${currentUser.role})`;
+      } else {
+        if (lbl) lbl.textContent = "Entrar";
+        if (mobBtn) mobBtn.textContent = "Mi Cuenta / Iniciar sesión";
+      }
+    }
+
+    function openAuthModal(defaultTab = "login") {
+      const modal = document.getElementById("auth-modal");
+      if (!modal) return;
+      const profView = document.getElementById("auth-profile-view");
+      const formsView = document.getElementById("auth-forms-view");
+      document.getElementById("user-login-error").classList.add("hidden");
+      document.getElementById("user-reg-error").classList.add("hidden");
+
+      if (currentUser) {
+        const fresh = adminState.users.find(u => u.id === currentUser.id || u.username === currentUser.username);
+        if (fresh) {
+          currentUser = { ...currentUser, role: fresh.role, status: fresh.status, name: fresh.name, phone: fresh.phone || fresh.contact };
+          try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (e) {}
+        }
+        profView.classList.remove("hidden");
+        formsView.classList.add("hidden");
+        document.getElementById("auth-prof-name").textContent = currentUser.name;
+        document.getElementById("auth-prof-role").textContent = currentUser.role || "Usuario";
+        document.getElementById("auth-prof-user").textContent = "@" + currentUser.username;
+        document.getElementById("auth-prof-phone").textContent = "Teléfono: " + (currentUser.phone || currentUser.contact || "");
+        const goAdminBtn = document.getElementById("btn-auth-go-admin");
+        if (goAdminBtn) goAdminBtn.classList.toggle("hidden", currentUser.role !== "Admin");
+      } else {
+        profView.classList.add("hidden");
+        formsView.classList.remove("hidden");
+        switchAuthTab(defaultTab);
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("user-login-form").classList.toggle("hidden", !isLogin);
+      document.getElementById("user-register-form").classList.toggle("hidden", isLogin);
+      document.getElementById("tab-auth-login").className = isLogin
+        ? "py-2 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 transition-colors"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-colors";
+      document.getElementById("tab-auth-register").className = !isLogin
+        ? "py-2 rounded-lg text-xs font-bold bg-gold-500 text-obsidian-950 transition-colors"
+        : "py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-white transition-colors";
+    }
+
+    function initUserAuth() {
+      updateNavAuthUI();
+      const openBtn = document.getElementById("btn-open-auth");
+      if (openBtn) openBtn.addEventListener("click", () => openAuthModal("login"));
+      const mobBtn = document.getElementById("btn-mobile-auth");
+      if (mobBtn) mobBtn.addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.add("hidden");
+        openAuthModal("login");
+      });
+      ["btn-close-auth-modal", "auth-modal-backdrop"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", closeAuthModal);
+      });
+      document.getElementById("tab-auth-login").addEventListener("click", () => switchAuthTab("login"));
+      document.getElementById("tab-auth-register").addEventListener("click", () => switchAuthTab("register"));
+
+      document.getElementById("btn-auth-logout").addEventListener("click", () => {
+        currentUser = null;
+        try { localStorage.removeItem("majestic_tcg_current_user"); } catch (e) {}
+        updateNavAuthUI();
+        closeAuthModal();
+        showToast("Sesión cerrada");
+      });
+
+      document.getElementById("btn-auth-go-admin").addEventListener("click", () => {
+        closeAuthModal();
+        adminState.isAuthenticated = true;
+        try { localStorage.setItem("majestic_tcg_admin_auth", "1"); } catch (e) {}
+        openAdminPanel();
+      });
+
+      document.getElementById("user-login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const errEl = document.getElementById("user-login-error");
+        errEl.classList.add("hidden");
+        const ident = document.getElementById("login-identifier").value.trim().toLowerCase();
+        const pass = document.getElementById("login-password").value;
+
+        let matched = adminState.users.find(u => {
+          const uName = (u.username || "").toLowerCase();
+          const uPhone = (u.phone || u.contact || "").replace(/\s+/g, "").toLowerCase();
+          const cleanIdent = ident.replace(/\s+/g, "");
+          return uName === cleanIdent || uPhone === cleanIdent || uPhone === ("+53" + cleanIdent);
+        });
+
+        if (!matched && ident === ADMIN_CREDS.user && pass === ADMIN_CREDS.pass) {
+          matched = { id: "usr-1", username: "admin", name: "Administrador Principal", role: "Admin", phone: "+53", status: "Activo" };
+        } else if (matched) {
+          const validPass = matched.username === ADMIN_CREDS.user
+            ? (pass === ADMIN_CREDS.pass || (matched.password && pass === matched.password))
+            : (matched.password && pass === matched.password);
+          if (!validPass) matched = null;
+        }
+
+        if (!matched) {
+          errEl.textContent = "Usuario, teléfono o contraseña incorrectos.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (matched.status === "Suspendido") {
+          errEl.textContent = "Tu cuenta está suspendida. Contacta al administrador.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        currentUser = {
+          id: matched.id,
+          username: matched.username,
+          name: matched.name,
+          phone: matched.phone || matched.contact || "",
+          role: matched.role || "Usuario"
+        };
+        try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (err) {}
+        if (currentUser.role === "Admin") {
+          adminState.isAuthenticated = true;
+          try { localStorage.setItem("majestic_tcg_admin_auth", "1"); } catch (err) {}
+        }
+        updateNavAuthUI();
+        closeAuthModal();
+        showToast(`Bienvenido, ${currentUser.name}`);
+      });
+
+      document.getElementById("user-register-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const errEl = document.getElementById("user-reg-error");
+        errEl.classList.add("hidden");
+
+        const name = document.getElementById("reg-name").value.trim();
+        const username = document.getElementById("reg-username").value.trim().replace(/\s+/g, "_");
+        const phoneDigits = document.getElementById("reg-phone").value.replace(/\D/g, "");
+        const password = document.getElementById("reg-password").value;
+
+        if (phoneDigits.length !== 8) {
+          errEl.textContent = "El número de teléfono de Cuba (+53) debe tener 8 dígitos.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const fullPhone = "+53 " + phoneDigits;
+        const exists = adminState.users.some(u =>
+          (u.username || "").toLowerCase() === username.toLowerCase() ||
+          (u.phone || u.contact || "").replace(/\D/g, "").endsWith(phoneDigits)
+        );
+        if (exists) {
+          errEl.textContent = "Ya existe una cuenta con ese usuario o número de teléfono.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const newUser = {
+          id: "usr-" + Date.now(),
+          username,
+          name,
+          phone: fullPhone,
+          contact: fullPhone,
+          password,
+          role: "Usuario",
+          status: "Activo"
+        };
+
+        adminState.users.push(newUser);
+        persistAdminData();
+        if (adminState.isAuthenticated && adminState.activeTab === "users") renderAdminTabContent();
+
+        currentUser = {
+          id: newUser.id,
+          username: newUser.username,
+          name: newUser.name,
+          phone: newUser.phone,
+          role: newUser.role
+        };
+        try { localStorage.setItem("majestic_tcg_current_user", JSON.stringify(currentUser)); } catch (err) {}
+        updateNavAuthUI();
+        closeAuthModal();
+        showToast("¡Cuenta creada con rol Usuario!");
+      });
     }
 
     function openRepoUploadModal() {
