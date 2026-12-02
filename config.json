@@ -99,6 +99,11 @@
       "id": "tag-tcg",
       "label": "TCG",
       "color": "sky"
+    },
+    {
+      "id": "tag-1796222802732",
+      "label": "Staff",
+      "color": "gold"
     }
   ],
   "themes": [
@@ -195,5 +200,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T15:44:14.550Z"
+  "updatedAt": "2026-12-02T14:46:50.457Z"
 }
