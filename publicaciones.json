@@ -8,7 +8,8 @@
       "summary": "Inscripción $10 USD con 2 sobres OTS incluidos. Premios al Top 4 y rifas entre participantes.",
       "url": "#catalogo",
       "status": "Publicado",
-      "image": "hero.jpg"
+      "image": "hero.jpg",
+      "promote": true
     },
     {
       "id": "post-2",
@@ -18,7 +19,8 @@
       "summary": "Ya disponibles copias verificadas de S:P Little Knight, Ash Blossom y staples de Side Deck.",
       "url": "#catalogo",
       "status": "Publicado",
-      "image": "cartas.jpg"
+      "image": "cartas.jpg",
+      "promote": true
     }
   ],
   "links": [
@@ -44,5 +46,5 @@
       "visible": true
     }
   ],
-  "updatedAt": "2026-12-02T14:26:48.816Z"
+  "updatedAt": "2026-12-01T16:31:26.000Z"
 }

@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -884,6 +885,10 @@
             <button id="btn-admin-github-publish" type="button" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-[11px] sm:text-xs font-bold transition-colors">
               Publicar cambios
             </button>
+            <button id="btn-admin-upload-files" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-[11px] sm:text-xs font-bold transition-colors">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+              <span>Subir archivos</span>
+            </button>
             <button id="btn-admin-reset-data" type="button" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-[11px] sm:text-xs font-semibold text-gray-300">
               Recargar JSON
             </button>
@@ -898,7 +903,6 @@
       <div class="px-3 sm:px-5 py-2.5 border-b border-obsidian-700/80 bg-obsidian-900 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap shrink-0" id="admin-tabs">
         <button type="button" data-admin-tab="products" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Productos</button>
         <button type="button" data-admin-tab="categories" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Categorías</button>
-        <button type="button" data-admin-tab="banner" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Banners</button>
         <button type="button" data-admin-tab="posts" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
         <button type="button" data-admin-tab="links" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
         <button type="button" data-admin-tab="users" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
@@ -1001,6 +1005,63 @@
           <button type="submit" id="btn-submit-ydk-import" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs flex items-center justify-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
             <span>Importar Cartas al Catálogo</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Repo Files / Update Upload Modal -->
+  <div id="repo-upload-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div id="repo-upload-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg rounded-3xl bg-obsidian-900 border border-obsidian-700 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Subir archivos de actualización</h3>
+            <p class="text-xs text-gray-400">Sube <code class="text-gold-400">index.html</code>, <code class="text-gold-400">publicaciones.html</code>, JSONs, imágenes o un <code class="text-gold-400">.zip</code> directo con tu llave</p>
+          </div>
+        </div>
+        <button id="btn-close-repo-upload" type="button" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="repo-upload-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Mensaje del commit</label>
+          <input id="repo-commit-msg" type="text" required value="Actualización desde Majestic Admin" placeholder="Ej. Nuevas cartas y corrección del catálogo"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500" />
+        </div>
+
+        <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 space-y-2">
+          <label class="block text-xs font-bold text-white">Archivos a subir (individuales o .zip)</label>
+          <input id="repo-update-files-input" type="file" multiple required
+            class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-obsidian-950 hover:file:bg-gold-400 cursor-pointer" />
+          <p id="repo-update-files-summary" class="text-[11px] text-gray-400">Puedes elegir varios archivos a la vez o el .zip completo de actualización.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Modo de publicación</label>
+          <select id="repo-upload-mode" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-800 border border-obsidian-600 text-xs text-white focus:outline-none focus:border-gold-500">
+            <option value="immediate">Publicar inmediatamente (sobrescribir archivos en la raíz)</option>
+            <option value="queue">Poner en cola (guardar en carpeta pendiente/ sin sobrescribir)</option>
+          </select>
+          <p id="repo-upload-mode-hint" class="text-[11px] text-gray-400 mt-1">Los archivos se subirán directamente a la raíz del sitio y reemplazarán los anteriores.</p>
+        </div>
+
+        <div id="repo-upload-log" class="hidden p-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-[11px] font-mono text-gray-300 max-h-40 overflow-y-auto space-y-1"></div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" id="btn-cancel-repo-upload" class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-200">
+            Cerrar
+          </button>
+          <button type="submit" id="btn-submit-repo-upload" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs flex items-center justify-center gap-2">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>Subir y actualizar</span>
           </button>
         </div>
       </form>
@@ -2724,7 +2785,7 @@
         bannerTimer = null;
       }
 
-      const slides = adminState.banners.filter(b => b.active);
+      const slides = adminState.posts.filter(p => p.status === "Publicado" && p.promote === true);
       if (slides.length === 0) {
         sec.innerHTML = "";
         sec.classList.add("hidden");
@@ -2733,50 +2794,44 @@
       sec.classList.remove("hidden");
 
       if (adminState.carouselIndex >= slides.length) adminState.carouselIndex = 0;
-      const b = slides[adminState.carouselIndex];
+      const p = slides[adminState.carouselIndex];
 
-      const themeOverlay = {
-        gold: "from-obsidian-950/95 via-obsidian-900/80 to-gold-500/20 border-gold-500/40",
-        arcane: "from-obsidian-950/95 via-obsidian-900/80 to-arcane-500/25 border-arcane-500/40",
-        emerald: "from-obsidian-950/95 via-obsidian-900/80 to-emerald-500/25 border-emerald-500/40"
+      const catThemeMap = {
+        Torneo: {
+          overlay: "from-obsidian-950/95 via-obsidian-900/85 to-emerald-500/25 border-emerald-500/40",
+          btn: "bg-emerald-500 hover:bg-emerald-400 text-obsidian-950"
+        },
+        Noticia: {
+          overlay: "from-obsidian-950/95 via-obsidian-900/85 to-arcane-500/25 border-arcane-500/40",
+          btn: "bg-arcane-500 hover:bg-arcane-400 text-white"
+        },
+        Oferta: {
+          overlay: "from-obsidian-950/95 via-obsidian-900/85 to-gold-500/25 border-gold-500/40",
+          btn: "bg-gold-500 hover:bg-gold-400 text-obsidian-950"
+        }
       };
-      const btnMap = {
-        gold: "bg-gold-500 hover:bg-gold-400 text-obsidian-950",
-        arcane: "bg-arcane-500 hover:bg-arcane-400 text-white",
-        emerald: "bg-emerald-500 hover:bg-emerald-400 text-obsidian-950"
-      };
-      const cls = themeOverlay[b.theme] || themeOverlay.gold;
-      const btnCls = btnMap[b.theme] || btnMap.gold;
-      const rawUrl = (b.ctaUrl || "").trim();
-      const isCatLink = rawUrl.startsWith("#cat:");
-      const normalizedUrl = !rawUrl
-        ? "#catalogo"
-        : (rawUrl.startsWith("#") || rawUrl.startsWith("/") || /^(https?:|mailto:|tel:)/i.test(rawUrl))
-          ? rawUrl
-          : "https://" + rawUrl;
-      const isExternal = /^(https?:)/i.test(normalizedUrl) || Boolean(b.openInNewTab);
-      const btnLabel = (b.ctaText || "").trim() || (rawUrl ? "Ver más" : "");
-      const bgImg = b.image || IMG.hero;
+      const styleCfg = catThemeMap[p.category] || catThemeMap.Oferta;
+      const bgImg = p.image || IMG.hero;
 
       sec.innerHTML = `
-        <div class="relative rounded-3xl overflow-hidden border ${cls.split(' ').pop()} shadow-2xl min-h-[220px] sm:min-h-[250px] flex items-center">
-          <img src="${bgImg}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover transition-all duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-r ${cls}"></div>
+        <div class="relative rounded-3xl overflow-hidden border ${styleCfg.overlay.split(' ').pop()} shadow-2xl h-[240px] sm:h-[250px] flex items-center">
+          <img src="${bgImg}" alt="${p.title}" onerror="this.onerror=null;this.src=IMG.hero;" class="absolute inset-0 w-full h-full object-cover transition-all duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-r ${styleCfg.overlay}"></div>
 
-          <div class="relative z-10 w-full px-6 sm:px-12 py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2.5 max-w-2xl">
-              <span class="inline-block px-2.5 py-1 rounded-lg bg-obsidian-950/85 border border-white/15 text-gold-400 text-[11px] font-bold uppercase tracking-wider">${b.badge || "PROMO"}</span>
-              <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-tight">${b.title}</h2>
-              <p class="text-sm text-gray-200 leading-relaxed">${b.subtitle}</p>
+          <div class="relative z-10 w-full px-10 sm:px-14 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-2xl min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-obsidian-950/85 border border-white/15 text-gold-400 text-[11px] font-bold uppercase tracking-wider">${p.category || "Anuncio"}</span>
+                ${p.date ? `<span class="text-[11px] text-gray-300 font-medium">${p.date}</span>` : ''}
+              </div>
+              <h2 class="text-lg sm:text-2xl font-extrabold text-white leading-snug line-clamp-2">${p.title}</h2>
+              <p class="text-xs sm:text-sm text-gray-200 leading-relaxed line-clamp-2">${p.summary || ""}</p>
             </div>
-            ${btnLabel ? `
-              <a id="banner-cta-btn" href="${isCatLink ? '#catalogo' : normalizedUrl}" ${isExternal && !isCatLink ? 'target="_blank" rel="noopener"' : ''}
-                ${isCatLink ? `data-banner-cat="${rawUrl.slice(5)}"` : ''}
-                class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all shadow-lg ${btnCls}">
-                <span>${btnLabel}</span>
-                <i data-lucide="${isExternal && !isCatLink ? 'external-link' : 'arrow-right'}" class="w-4 h-4"></i>
-              </a>
-            ` : ''}
+            <a id="banner-cta-btn" href="publicaciones.html#post=${encodeURIComponent(p.id)}"
+              class="self-start md:self-center shrink-0 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg ${styleCfg.btn}">
+              <span>Ver publicación</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
           </div>
 
           ${slides.length > 1 ? `
@@ -2840,17 +2895,22 @@
     function renderPublicPosts() {
       const grid = document.getElementById("public-posts-grid");
       if (!grid) return;
-      const published = adminState.posts.filter(p => p.status === "Publicado");
+      const published = adminState.posts
+        .filter(p => p.status === "Publicado")
+        .slice()
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       if (published.length === 0) {
         grid.innerHTML = `<p class="text-sm text-gray-500 col-span-full">No hay publicaciones activas en este momento.</p>`;
         return;
       }
-      grid.innerHTML = published.map(p => `
-        <article class="rounded-2xl bg-obsidian-800/80 border border-obsidian-700 hover:border-gold-500/40 transition-colors overflow-hidden flex flex-col justify-between">
+      const p = published[0];
+      const postHref = `publicaciones.html#post=${encodeURIComponent(p.id)}`;
+      grid.innerHTML = `
+        <article class="sm:col-span-2 rounded-2xl bg-obsidian-800/80 border border-obsidian-700 hover:border-gold-500/40 transition-colors overflow-hidden flex flex-col sm:flex-row">
           ${p.image ? `
-            <div data-open-post="${p.id}" class="aspect-[16/9] bg-obsidian-950 overflow-hidden cursor-pointer">
+            <a href="${postHref}" class="sm:w-64 shrink-0 aspect-[16/9] sm:aspect-auto bg-obsidian-950 overflow-hidden block">
               <img src="${p.image}" alt="${p.title}" onerror="this.parentElement.style.display='none';" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-            </div>
+            </a>
           ` : ''}
           <div class="p-5 flex-1 flex flex-col justify-between gap-3">
             <div class="space-y-2">
@@ -2858,17 +2918,24 @@
                 <span class="px-2.5 py-0.5 rounded-md bg-gold-500/15 text-gold-400 font-semibold">${p.category}</span>
                 <span class="text-gray-400">${p.date || ""}</span>
               </div>
-              <h3 data-open-post="${p.id}" class="font-bold text-white text-base cursor-pointer hover:text-gold-400 transition-colors">${p.title}</h3>
-              <p class="text-xs text-gray-300 leading-relaxed line-clamp-3">${p.summary}</p>
+              <a href="${postHref}" class="block font-bold text-white text-lg hover:text-gold-400 transition-colors">${p.title}</a>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">${p.summary}</p>
             </div>
-            <button type="button" data-open-post="${p.id}"
-              class="self-start inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300 transition-colors">
-              <span>Ver más</span>
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-            </button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <a href="${postHref}"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:text-gold-300 transition-colors">
+                <span>Leer publicación</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+              ${published.length > 1 ? `
+                <a href="publicaciones.html" class="text-[11px] text-gray-400 hover:text-white">
+                  +${published.length - 1} más en Publicaciones →
+                </a>
+              ` : ''}
+            </div>
           </div>
         </article>
-      `).join("");
+      `;
       if (window.lucide) lucide.createIcons();
     }
 
@@ -3272,6 +3339,10 @@
               </div>
               <textarea id="post-summary" rows="3" required placeholder="Resumen de la publicación"
                 class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">${ed ? ed.summary : ''}</textarea>
+              <label class="inline-flex items-center gap-2 text-xs text-gold-400 font-semibold cursor-pointer">
+                <input id="post-promote" type="checkbox" ${ed?.promote ? 'checked' : ''} class="w-4 h-4 rounded text-gold-500" />
+                <span>Publicitar en el banner carrusel</span>
+              </label>
               <div class="flex gap-2">
                 <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">${ed ? "Guardar" : "Publicar"}</button>
                 ${ed ? `<button type="button" id="post-cancel" class="px-3 py-2.5 rounded-xl bg-obsidian-700 text-xs text-white">Cancelar</button>` : ''}
@@ -3293,6 +3364,10 @@
                     </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 cursor-pointer text-xs">
+                      <input type="checkbox" data-post-promote="${p.id}" ${p.promote ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-gold-500" />
+                      <span class="${p.promote ? 'text-gold-400 font-semibold' : 'text-gray-400'}">Publicitar</span>
+                    </label>
                     <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-600 cursor-pointer text-xs">
                       <input type="checkbox" data-post-toggle="${p.id}" ${p.status === 'Publicado' ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-emerald-500" />
                       <span class="${p.status === 'Publicado' ? 'text-emerald-300 font-semibold' : 'text-gray-400'}">${p.status === 'Publicado' ? 'Pública' : 'Borrador'}</span>
@@ -3568,36 +3643,17 @@
           </div>
         `;
       } else if (tab === "database") {
-        const sqlSnippet = `create table if not exists ${dbConfig.supabaseTable || "majestic_store"} (
-  id text primary key,
-  data jsonb not null,
-  updated_at timestamptz default now()
-);
-alter table ${dbConfig.supabaseTable || "majestic_store"} enable row level security;
-create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store"} for all using (true) with check (true);`;
-        const configSnippet = JSON.stringify(dbConfig, null, 2);
         box.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <form id="admin-db-form" class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-4 h-fit">
               <div class="flex items-center justify-between">
-                <h4 class="font-bold text-white text-sm">Conexión a Base de Datos</h4>
+                <h4 class="font-bold text-white text-sm">Llave de Publicación</h4>
                 <span class="text-[11px] font-semibold ${dbSyncState.status === 'error' ? 'text-rose-400' : 'text-emerald-400'}">
-                  ${dbSyncState.lastSync ? 'Última sinc: ' + dbSyncState.lastSync : (dbConfig.provider === 'local' ? 'Modo Local Activo' : 'Listo')}
+                  ${dbSyncState.lastSync ? 'Última sinc: ' + dbSyncState.lastSync : 'Listo'}
                 </span>
               </div>
 
-              <div>
-                <label class="block text-xs font-semibold text-gray-300 mb-1">Proveedor de Base de Datos</label>
-                <select id="db-provider" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white">
-                  <option value="github" ${dbConfig.provider === 'github' ? 'selected' : ''}>Sincronización con llave.txt</option>
-                  <option value="resources" ${dbConfig.provider === 'resources' ? 'selected' : ''}>Archivo local db.json (Descarga manual)</option>
-                  <option value="local" ${dbConfig.provider === 'local' ? 'selected' : ''}>Solo navegador (IndexedDB + localStorage)</option>
-                  <option value="firebase" ${dbConfig.provider === 'firebase' ? 'selected' : ''}>Firebase Realtime Database (Nube, sin SQL)</option>
-                  <option value="supabase" ${dbConfig.provider === 'supabase' ? 'selected' : ''}>Supabase (PostgreSQL REST API)</option>
-                </select>
-              </div>
-
-              <div id="db-github-fields" class="space-y-3 ${dbConfig.provider === 'github' ? '' : 'hidden'}">
+              <div id="db-github-fields" class="space-y-3">
                 <div>
                   <label class="block text-[11px] text-gray-400 mb-1">Llave de acceso (<code class="text-gold-400">llave.txt</code>)</label>
                   <div class="flex items-center gap-2">
@@ -3611,7 +3667,13 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                     </label>
                   </div>
                 </div>
+
+                ${dbSyncState.error ? `<p class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">Error: ${dbSyncState.error}</p>` : ''}
+
                 <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
+                    Guardar llave
+                  </button>
                   <button type="button" id="btn-db-github-push" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
                     Publicar cambios
                   </button>
@@ -3619,60 +3681,6 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                     Recargar datos
                   </button>
                 </div>
-              </div>
-
-              <div id="db-resources-fields" class="space-y-2.5 ${dbConfig.provider === 'resources' ? '' : 'hidden'}">
-                <label class="block text-xs font-semibold text-gray-300">Ruta del archivo JSON local</label>
-                <input id="db-resources-path" type="text" placeholder="db.json" value="${dbConfig.resourcesPath || 'db.json'}"
-                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                <p class="text-[11px] text-gray-400">Al abrir la tienda se carga automáticamente <code class="text-gold-400">db.json</code>. Cuando edites algo en Admin, pulsa <strong>Guardar en db.json</strong> para actualizar el archivo.</p>
-                <div class="flex flex-wrap gap-2 pt-1">
-                  <button type="button" id="btn-db-save-resources" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-xs">
-                    Guardar en db.json
-                  </button>
-                  <button type="button" id="btn-db-reload-resources" class="px-3.5 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
-                    Recargar desde db.json
-                  </button>
-                </div>
-              </div>
-
-              <div id="db-firebase-fields" class="space-y-2 ${dbConfig.provider === 'firebase' ? '' : 'hidden'}">
-                <label class="block text-xs font-semibold text-gray-300">URL de Firebase Realtime Database</label>
-                <input id="db-firebase-url" type="url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" value="${dbConfig.firebaseUrl || ''}"
-                  class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                <p class="text-[11px] text-gray-400">En Firebase Console → Realtime Database → Reglas, asegúrate de permitir lectura pública (<code class="text-gold-400">.read: true</code>) para tus visitantes.</p>
-              </div>
-
-              <div id="db-supabase-fields" class="space-y-2.5 ${dbConfig.provider === 'supabase' ? '' : 'hidden'}">
-                <div>
-                  <label class="block text-xs font-semibold text-gray-300 mb-1">Supabase Project URL</label>
-                  <input id="db-supabase-url" type="url" placeholder="https://xxxxx.supabase.co" value="${dbConfig.supabaseUrl || ''}"
-                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-gray-300 mb-1">Supabase Anon Public Key</label>
-                  <input id="db-supabase-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." value="${dbConfig.supabaseKey || ''}"
-                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre de la tabla</label>
-                  <input id="db-supabase-table" type="text" placeholder="majestic_store" value="${dbConfig.supabaseTable || 'majestic_store'}"
-                    class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
-                </div>
-              </div>
-
-              ${dbSyncState.error ? `<p class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5">Error: ${dbSyncState.error}</p>` : ''}
-
-              <div class="flex flex-wrap gap-2 pt-1">
-                <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs">
-                  Guardar configuración
-                </button>
-                <button type="button" id="btn-db-push" class="py-2.5 px-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs">
-                  Subir a la nube
-                </button>
-                <button type="button" id="btn-db-pull" class="py-2.5 px-3.5 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-white font-semibold text-xs">
-                  Descargar
-                </button>
               </div>
             </form>
 
@@ -3691,22 +3699,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                 </div>
               </div>
 
-              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-white text-sm">SQL para Supabase (si usas Supabase)</h4>
-                  <button type="button" id="btn-copy-sql" class="px-2.5 py-1 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-[11px] font-semibold text-gold-400">Copiar SQL</button>
-                </div>
-                <pre class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-[11px] text-gray-300 overflow-x-auto font-mono">${sqlSnippet}</pre>
-              </div>
 
-              <div class="p-5 rounded-2xl bg-obsidian-800/70 border border-obsidian-700 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-white text-sm">Para GitHub Pages (todos los visitantes)</h4>
-                  <button type="button" id="btn-copy-dbcfg" class="px-2.5 py-1 rounded-lg bg-obsidian-700 hover:bg-obsidian-600 text-[11px] font-semibold text-gold-400">Copiar DEFAULT_DB_CONFIG</button>
-                </div>
-                <p class="text-[11px] text-gray-400">Pega esto en <code class="text-gold-400">DEFAULT_DB_CONFIG</code> dentro de <code class="text-gold-400">index.html</code> antes de subir a GitHub para que cualquier visitante cargue la base de datos automáticamente.</p>
-                <pre class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-[11px] text-gray-300 overflow-x-auto font-mono">const DEFAULT_DB_CONFIG = ${configSnippet};</pre>
-              </div>
             </div>
           </div>
         `;
@@ -4010,6 +4003,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             date: document.getElementById("post-date").value,
             url: document.getElementById("post-url").value.trim(),
             image: (document.getElementById("post-image")?.value || "").trim(),
+            promote: Boolean(document.getElementById("post-promote")?.checked),
             summary: document.getElementById("post-summary").value.trim()
           };
           if (adminState.editingPostId) {
@@ -4021,6 +4015,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
             showToast("Publicación creada");
           }
           persistAdminData();
+          renderPromoBanner();
           renderPublicPosts();
           renderAdminTabContent();
         } else if (fid === "admin-link-form") {
@@ -4130,11 +4125,20 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           renderProducts();
           renderAdminTabContent();
           showToast(isVis ? "Categoría visible" : "Categoría oculta");
+        } else if (e.target.dataset.postPromote) {
+          const pid = e.target.dataset.postPromote;
+          const isProm = e.target.checked;
+          adminState.posts = adminState.posts.map(p => p.id === pid ? { ...p, promote: isProm } : p);
+          persistAdminData();
+          renderPromoBanner();
+          renderAdminTabContent();
+          showToast(isProm ? "Publicación añadida al banner" : "Publicación quitada del banner");
         } else if (e.target.dataset.postToggle) {
           const pid = e.target.dataset.postToggle;
           const isPub = e.target.checked;
           adminState.posts = adminState.posts.map(p => p.id === pid ? { ...p, status: isPub ? "Publicado" : "Borrador" } : p);
           persistAdminData();
+          renderPromoBanner();
           renderPublicPosts();
           renderAdminTabContent();
           showToast(isPub ? "Publicación hecha pública" : "Publicación movida a borrador");
@@ -4167,14 +4171,6 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           applyTheme(active);
           persistAdminData();
           renderAdminTabContent();
-        } else if (e.target.id === "db-provider") {
-          const prov = e.target.value;
-          const ghBox = document.getElementById("db-github-fields");
-          if (ghBox) ghBox.classList.toggle("hidden", prov !== "github");
-          const resBox = document.getElementById("db-resources-fields");
-          if (resBox) resBox.classList.toggle("hidden", prov !== "resources");
-          document.getElementById("db-firebase-fields").classList.toggle("hidden", prov !== "firebase");
-          document.getElementById("db-supabase-fields").classList.toggle("hidden", prov !== "supabase");
         } else if (e.target.id === "input-gh-key-file" && e.target.files && e.target.files[0]) {
           const file = e.target.files[0];
           file.text().then(txt => {
@@ -4213,19 +4209,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
       contentBox.addEventListener("submit", async e => {
         if (e.target.id !== "admin-db-form") return;
         e.preventDefault();
-        dbConfig = {
-          provider: document.getElementById("db-provider").value,
-          productsPath: (document.getElementById("db-path-products")?.value || "productos.json").trim(),
-          postsPath: (document.getElementById("db-path-posts")?.value || "publicaciones.json").trim(),
-          configPath: (document.getElementById("db-path-config")?.value || "config.json").trim(),
-          githubOwner: (document.getElementById("db-gh-owner")?.value || "mangelwar").trim(),
-          githubRepo: (document.getElementById("db-gh-repo")?.value || "majesticstore").trim(),
-          githubBranch: (document.getElementById("db-gh-branch")?.value || "master").trim(),
-          firebaseUrl: document.getElementById("db-firebase-url").value.trim(),
-          supabaseUrl: document.getElementById("db-supabase-url").value.trim(),
-          supabaseKey: document.getElementById("db-supabase-key").value.trim(),
-          supabaseTable: document.getElementById("db-supabase-table").value.trim() || "majestic_store"
-        };
+        dbConfig.provider = "github";
         const ghTok = (document.getElementById("db-gh-token")?.value || "").trim();
         try {
           localStorage.setItem("majestic_tcg_db_config", JSON.stringify(dbConfig));
@@ -4233,24 +4217,9 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           else localStorage.removeItem("majestic_tcg_gh_token");
         } catch (err) {}
         updateDbStatusBadge();
-        if (dbConfig.provider === "github") {
-          saveToIndexedDB(getStoreSnapshot());
-          renderAdminTabContent();
-          showToast("Llave y configuración guardadas");
-        } else if (dbConfig.provider === "resources") {
-          saveToIndexedDB(getStoreSnapshot());
-          renderAdminTabContent();
-          showToast("Configurado para leer desde " + dbConfig.resourcesPath);
-        } else if (dbConfig.provider === "local") {
-          saveToIndexedDB(getStoreSnapshot());
-          renderAdminTabContent();
-          showToast("Modo Local (IndexedDB) guardado");
-        } else {
-          const res = await pushSnapshotToCloud(getStoreSnapshot());
-          renderAdminTabContent();
-          if (res.ok) showToast("Conectado y sincronizado con la base de datos");
-          else showToast("Error al conectar: " + res.error, "error");
-        }
+        saveToIndexedDB(getStoreSnapshot());
+        renderAdminTabContent();
+        showToast("Llave guardada en este navegador");
       });
 
       contentBox.addEventListener("click", async e => {
@@ -4354,18 +4323,183 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           a.remove();
           URL.revokeObjectURL(url);
           showToast("Respaldo JSON descargado");
-        } else if (id === "btn-copy-sql") {
-          const tbl = dbConfig.supabaseTable || "majestic_store";
-          const sql = `create table if not exists ${tbl} (\n  id text primary key,\n  data jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table ${tbl} enable row level security;\ncreate policy "Public read/write" on ${tbl} for all using (true) with check (true);`;
-          copyTextFallback(sql);
-        } else if (id === "btn-copy-dbcfg") {
-          copyTextFallback("const DEFAULT_DB_CONFIG = " + JSON.stringify(dbConfig, null, 2) + ";");
         } else if (id === "btn-open-ydk-import" || e.target.closest("#btn-open-ydk-import")) {
           openYdkImportModal();
         }
       });
 
       initYdkImporter();
+      initRepoUpdateUploader();
+    }
+
+    function openRepoUploadModal() {
+      const m = document.getElementById("repo-upload-modal");
+      if (!m) return;
+      const log = document.getElementById("repo-upload-log");
+      if (log) { log.innerHTML = ""; log.classList.add("hidden"); }
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeRepoUploadModal() {
+      const m = document.getElementById("repo-upload-modal");
+      if (!m) return;
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    async function uploadBytesToRepo(targetPath, uint8Bytes, commitMessage = "") {
+      const token = getGitHubToken().trim();
+      const owner = (dbConfig.githubOwner || "mangelwar").trim();
+      const repo = (dbConfig.githubRepo || "majesticstore").trim();
+      const branch = (dbConfig.githubBranch || "master").trim();
+      if (!token) return { ok: false, error: "Falta tu llave de acceso (cárgala en Base de Datos con llave.txt)." };
+
+      const cleanPath = targetPath.trim().replace(/^\/+/, "");
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        let sha = null;
+        const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (checkRes.ok) {
+          const meta = await checkRes.json();
+          sha = meta.sha || null;
+        }
+        let bin = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < uint8Bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, uint8Bytes.subarray(i, i + chunk));
+        }
+        const msgText = (commitMessage || "").trim() || `Actualizar ${cleanPath} desde Majestic Admin`;
+        const body = { message: `${msgText} (${cleanPath})`, content: btoa(bin), branch };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+        if (!putRes.ok) {
+          const errObj = await putRes.json().catch(() => ({}));
+          throw new Error(errObj.message || `HTTP ${putRes.status}`);
+        }
+        return { ok: true, path: cleanPath };
+      } catch (err) {
+        return { ok: false, error: err.message || "Error al subir" };
+      }
+    }
+
+    function initRepoUpdateUploader() {
+      const openBtn = document.getElementById("btn-admin-upload-files");
+      if (openBtn) openBtn.addEventListener("click", openRepoUploadModal);
+      ["btn-close-repo-upload", "btn-cancel-repo-upload", "repo-upload-backdrop"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", closeRepoUploadModal);
+      });
+
+      const fileInp = document.getElementById("repo-update-files-input");
+      if (fileInp) {
+        fileInp.addEventListener("change", () => {
+          const files = Array.from(fileInp.files || []);
+          const sum = document.getElementById("repo-update-files-summary");
+          if (!sum) return;
+          if (files.length === 0) sum.textContent = "Puedes elegir varios archivos a la vez o el .zip completo de actualización.";
+          else sum.textContent = `${files.length} archivo(s) seleccionado(s): ${files.map(f => f.name).join(", ")}`;
+        });
+      }
+
+      const modeSel = document.getElementById("repo-upload-mode");
+      const modeHint = document.getElementById("repo-upload-mode-hint");
+      if (modeSel && modeHint) {
+        modeSel.addEventListener("change", () => {
+          modeHint.textContent = modeSel.value === "queue"
+            ? "Los archivos se guardarán dentro de la carpeta pendiente/ sin sobrescribir la versión en vivo."
+            : "Los archivos se subirán directamente a la raíz del sitio y reemplazarán los anteriores.";
+        });
+      }
+
+      const form = document.getElementById("repo-upload-form");
+      if (form) {
+        form.addEventListener("submit", async e => {
+          e.preventDefault();
+          if (!getGitHubToken().trim()) {
+            showToast("Primero carga tu llave.txt en Admin → Base de Datos", "error");
+            return;
+          }
+          const files = Array.from(fileInp?.files || []);
+          if (files.length === 0) return;
+
+          const commitMsg = (document.getElementById("repo-commit-msg")?.value || "").trim() || "Actualización desde Majestic Admin";
+          const isQueue = document.getElementById("repo-upload-mode")?.value === "queue";
+          const folder = isQueue ? "pendiente" : "";
+          const log = document.getElementById("repo-upload-log");
+          const btn = document.getElementById("btn-submit-repo-upload");
+          btn.disabled = true;
+          log.classList.remove("hidden");
+          log.innerHTML = "";
+
+          const appendLog = (msg, isErr = false) => {
+            const p = document.createElement("div");
+            p.className = isErr ? "text-rose-400" : "text-emerald-300";
+            p.textContent = msg;
+            log.appendChild(p);
+            log.scrollTop = log.scrollHeight;
+          };
+
+          const queue = [];
+          try {
+            for (const f of files) {
+              if (f.name.toLowerCase().endsWith(".zip") && typeof JSZip !== "undefined") {
+                appendLog(`Descomprimiendo ${f.name}...`);
+                const zip = await JSZip.loadAsync(await f.arrayBuffer());
+                for (const [entryName, entry] of Object.entries(zip.files)) {
+                  if (entry.dir) continue;
+                  const cleanEntry = entryName.replace(/^\/+/, "");
+                  const target = folder ? `${folder}/${cleanEntry}` : cleanEntry;
+                  const bytes = await entry.async("uint8array");
+                  queue.push({ target, bytes });
+                }
+              } else {
+                const target = folder ? `${folder}/${f.name}` : f.name;
+                const bytes = new Uint8Array(await f.arrayBuffer());
+                queue.push({ target, bytes });
+              }
+            }
+
+            let okCount = 0;
+            for (const item of queue) {
+              appendLog(`Subiendo ${item.target}...`);
+              const res = await uploadBytesToRepo(item.target, item.bytes, commitMsg);
+              if (res.ok) {
+                okCount++;
+                appendLog(`✓ ${item.target} ${isQueue ? 'guardado en pendiente/' : 'publicado'}`);
+              } else {
+                appendLog(`✗ Error en ${item.target}: ${res.error}`, true);
+              }
+            }
+
+            if (okCount > 0) {
+              showToast(isQueue
+                ? `${okCount} archivo(s) guardado(s) en pendiente/`
+                : `${okCount} archivo(s) publicado(s) correctamente`);
+              if (!isQueue && queue.some(q => q.target.endsWith(".json"))) {
+                const r = await pullFromResourcesJson();
+                if (r.ok && r.data) {
+                  applyStoreSnapshot(r.data);
+                  saveToLocalStorageOnly();
+                }
+              }
+            }
+          } catch (err) {
+            appendLog("Error: " + (err.message || err), true);
+            showToast("Error al procesar archivos", "error");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
     }
 
     const ydkImporter = {
