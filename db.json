@@ -72,8 +72,7 @@
         "Idioma": "Inglés"
       },
       "description": "Sobres sellados de fábrica sin pesar ni manipular. Perfectos para draft o ampliar tu colección.",
-      "image": "cartas.jpg",
-      "visible": false
+      "image": "cartas.jpg"
     },
     {
       "id": "seal-02",
@@ -91,8 +90,7 @@
         "Idioma": "Español"
       },
       "description": "Mazo preconstruido completo ideal para iniciar o conseguir reimpresiones clave de torneo.",
-      "image": "hero.jpg",
-      "visible": false
+      "image": "hero.jpg"
     },
     {
       "id": "slv-01",
@@ -110,8 +108,7 @@
         "Libre de PVC": "Sí, archivo seguro"
       },
       "description": "Barajeo suave sin reflejos, esquinas reforzadas y opacidad total para torneos oficiales.",
-      "image": "forros.jpg",
-      "visible": true
+      "image": "forros.jpg"
     },
     {
       "id": "slv-02",
@@ -129,8 +126,7 @@
         "Grosor": "120 micras"
       },
       "description": "Diseñados para mazos de 60 a 100 cartas con ajuste firme y excelente resistencia al desgaste.",
-      "image": "forros.jpg",
-      "visible": false
+      "image": "forros.jpg"
     },
     {
       "id": "slv-03",
@@ -148,8 +144,7 @@
         "Uso": "Doble protección"
       },
       "description": "Primera capa ultra delgada para sellar tus cartas contra polvo y humedad antes del sleeve principal.",
-      "image": "forros.jpg",
-      "visible": false
+      "image": "forros.jpg"
     },
     {
       "id": "dbx-01",
@@ -167,8 +162,7 @@
         "Color": "Esmeralda / Oro"
       },
       "description": "Interior aterciopelado que evita rayones y tapa abatible de acceso rápido durante la partida.",
-      "image": "deckboxes.jpg",
-      "visible": false
+      "image": "deckboxes.jpg"
     },
     {
       "id": "dbx-02",
@@ -186,8 +180,7 @@
         "Cierre": "Magnético reforzado"
       },
       "description": "Transporta Main Deck, Extra Deck, Side Deck y tus dados en una sola caja compacta y resistente.",
-      "image": "deckboxes.jpg",
-      "visible": false
+      "image": "deckboxes.jpg"
     },
     {
       "id": "acc-01",
@@ -464,5 +457,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T04:44:42.225Z"
+  "updatedAt": "2026-12-02T04:45:42.699Z"
 }
