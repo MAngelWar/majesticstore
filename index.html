@@ -111,6 +111,8 @@
     .card-glow:hover {
       box-shadow: 0 12px 32px -8px rgba(212, 175, 55, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.35);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -838,7 +840,7 @@
       <ol class="space-y-2.5 text-sm text-gray-300 list-decimal list-inside">
         <li>Crea un repositorio público en GitHub (por ejemplo, <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">majestic-tcg</code>).</li>
         <li>Sube <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">index.html</code> en la raíz del repositorio junto con <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">publicaciones.html</code>, <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">db.json</code> y tus imágenes en la misma carpeta.</li>
-        <li>Ve a <strong>Settings → Pages</strong>, selecciona la rama <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">main</code> y carpeta <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">/ (root)</code>.</li>
+        <li>Ve a <strong>Settings → Pages</strong>, selecciona la rama <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">master</code> y carpeta <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">/ (root)</code>.</li>
         <li>Personaliza el array <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">PRODUCTS</code> y tu número <code class="px-1.5 py-0.5 rounded bg-obsidian-800 text-gold-400">WHATSAPP_NUMBER</code> dentro del script para actualizar precios o stock.</li>
       </ol>
       <div class="pt-2 flex justify-end">
@@ -888,53 +890,56 @@
   </div>
 
   <!-- Admin Dashboard Modal -->
-  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5">
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-5">
     <div id="admin-panel-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-6xl h-[92vh] rounded-3xl bg-obsidian-900 border border-obsidian-700 shadow-2xl flex flex-col overflow-hidden">
+    <div style="height: 100dvh;" class="relative w-full max-w-6xl sm:!h-[92vh] sm:rounded-3xl bg-obsidian-900 border-0 sm:border border-obsidian-700 shadow-2xl flex flex-col overflow-hidden">
       <!-- Admin Header -->
-      <div class="px-5 py-4 border-b border-obsidian-700 bg-obsidian-950/80 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gold-500 flex items-center justify-center text-obsidian-950">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base sm:text-lg font-bold text-white">Panel de Administración</h3>
-              <span id="admin-db-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300">BD: Local (IndexedDB)</span>
+      <div class="px-3.5 py-3 sm:px-5 sm:py-4 border-b border-obsidian-700 bg-obsidian-950/90 shrink-0 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gold-500 flex items-center justify-center text-obsidian-950">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </div>
-            <p class="text-xs text-gray-400">Gestión en vivo de catálogo, banner, publicaciones, enlaces y usuarios</p>
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-lg font-bold text-white truncate">Panel de Administración</h3>
+              <p class="hidden sm:block text-xs text-gray-400">Gestión en vivo de catálogo, banner, publicaciones, enlaces y usuarios</p>
+            </div>
           </div>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="btn-admin-github-publish" type="button" class="hidden px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-xs font-bold transition-colors">
-            Publicar en GitHub
-          </button>
-          <button id="btn-admin-reset-data" type="button" class="px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-xs font-semibold text-gray-300">
-            Recargar db.json
-          </button>
-          <button id="btn-admin-logout" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
-            Cerrar sesión
-          </button>
-          <button id="btn-close-admin-panel" type="button" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-obsidian-800">
+          <button id="btn-close-admin-panel" type="button" aria-label="Cerrar panel" class="p-2 rounded-xl bg-obsidian-800/80 text-gray-300 hover:text-white border border-obsidian-700 shrink-0">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="admin-db-status-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-obsidian-800 border border-obsidian-600 text-gray-300">BD: GitHub (db.json)</span>
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <button id="btn-admin-github-publish" type="button" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-[11px] sm:text-xs font-bold transition-colors">
+              Publicar en GitHub
+            </button>
+            <button id="btn-admin-reset-data" type="button" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-[11px] sm:text-xs font-semibold text-gray-300">
+              Recargar db.json
+            </button>
+            <button id="btn-admin-logout" type="button" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] sm:text-xs font-semibold text-rose-300">
+              Salir
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Admin Tabs -->
-      <div class="px-5 py-3 border-b border-obsidian-700/80 bg-obsidian-900 flex flex-wrap gap-2" id="admin-tabs">
-        <button type="button" data-admin-tab="products" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Productos</button>
-        <button type="button" data-admin-tab="categories" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Categorías</button>
-        <button type="button" data-admin-tab="banner" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Banner Publicitario</button>
-        <button type="button" data-admin-tab="posts" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
-        <button type="button" data-admin-tab="links" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
-        <button type="button" data-admin-tab="users" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
-        <button type="button" data-admin-tab="themes" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Temas</button>
-        <button type="button" data-admin-tab="database" class="admin-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Base de Datos</button>
+      <!-- Admin Tabs (Horizontal scroll on mobile, clean row on desktop) -->
+      <div class="px-3 sm:px-5 py-2.5 border-b border-obsidian-700/80 bg-obsidian-900 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap shrink-0" id="admin-tabs">
+        <button type="button" data-admin-tab="products" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Productos</button>
+        <button type="button" data-admin-tab="categories" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Categorías</button>
+        <button type="button" data-admin-tab="banner" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Banners</button>
+        <button type="button" data-admin-tab="posts" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Publicaciones</button>
+        <button type="button" data-admin-tab="links" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Enlaces</button>
+        <button type="button" data-admin-tab="users" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Usuarios</button>
+        <button type="button" data-admin-tab="themes" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Temas</button>
+        <button type="button" data-admin-tab="database" class="admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">Base de Datos</button>
       </div>
 
       <!-- Admin Body -->
-      <div id="admin-tab-content" class="flex-1 overflow-y-auto p-5">
+      <div id="admin-tab-content" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5">
         <!-- Rendered by JS -->
       </div>
     </div>
@@ -1047,7 +1052,7 @@
       resourcesPath: "db.json",
       githubOwner: "mangelwar",
       githubRepo: "majesticstore",
-      githubBranch: "main",
+      githubBranch: "master",
       githubPath: "db.json",
       firebaseUrl: "",   // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
       supabaseUrl: "",   // Ej: "https://xxxxx.supabase.co"
@@ -2278,7 +2283,7 @@
       const token = getGitHubToken().trim();
       const owner = (dbConfig.githubOwner || "").trim();
       const repo = (dbConfig.githubRepo || "").trim();
-      const branch = (dbConfig.githubBranch || "main").trim();
+      const branch = (dbConfig.githubBranch || "master").trim();
       const filePath = (dbConfig.githubPath || "db.json").trim().replace(/^\/+/, "");
 
       if (!token) return { ok: false, error: "Falta tu GitHub Token en Admin → Base de Datos." };
@@ -2788,8 +2793,11 @@
       document.querySelectorAll(".admin-tab").forEach(btn => {
         const active = btn.dataset.adminTab === adminState.activeTab;
         btn.className = active
-          ? "admin-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 transition-colors"
-          : "admin-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 border border-obsidian-700 transition-colors";
+          ? "admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian-950 shadow-sm transition-colors"
+          : "admin-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 hover:bg-obsidian-700 text-gray-300 border border-obsidian-700 transition-colors";
+        if (active && btn.scrollIntoView) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
       });
     }
 
@@ -2872,7 +2880,7 @@
                 </div>
               </form>
               ${PRODUCTS.map(p => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-800/60 border border-obsidian-700">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-2xl bg-obsidian-800/60 border border-obsidian-700">
                   <div class="flex items-center gap-3 min-w-0">
                     <img src="${p.image}" alt="" class="w-12 h-12 rounded-xl object-cover bg-obsidian-950 shrink-0" />
                     <div class="min-w-0">
@@ -2923,7 +2931,7 @@
 
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.categories.map(c => `
-                <div class="p-3.5 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                <div class="p-3.5 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
                     <img src="${c.image || IMG.cartas}" alt="" class="w-14 h-11 rounded-xl object-cover bg-obsidian-950 shrink-0" />
                     <div class="min-w-0">
@@ -3018,7 +3026,7 @@
 
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.banners.map((b, idx) => `
-                <div class="p-3.5 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                <div class="p-3.5 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
                     <img src="${b.image || IMG.hero}" alt="" class="w-16 h-12 rounded-xl object-cover bg-obsidian-950 shrink-0" />
                     <div class="min-w-0">
@@ -3071,7 +3079,7 @@
             </form>
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.posts.map(p => `
-                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-start justify-between gap-3">
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
                     <div class="flex items-center gap-2 text-xs">
                       <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-400 font-semibold">${p.category}</span>
@@ -3121,7 +3129,7 @@
             </form>
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.links.map(l => `
-                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="min-w-0">
                     <p class="font-bold text-white text-sm truncate">${l.label} ${!l.visible ? '<span class="text-xs text-gray-500">(Oculto)</span>' : ''}</p>
                     <p class="text-xs text-gold-400 truncate">${l.url}</p>
@@ -3166,7 +3174,7 @@
             </form>
             <div class="lg:col-span-2 space-y-2.5">
               ${adminState.users.map(u => `
-                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex items-center justify-between gap-3">
+                <div class="p-4 rounded-2xl bg-obsidian-800/60 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p class="font-bold text-white text-sm">${u.name} <span class="text-xs text-gray-400">(@${u.username})</span></p>
                     <p class="text-xs text-gray-400 mt-0.5">${u.role} · <span class="${u.status === 'Activo' ? 'text-emerald-400' : 'text-rose-400'}">${u.status}</span> · ${u.contact}</p>
@@ -3335,7 +3343,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
                 <div class="grid grid-cols-2 gap-2">
                   <div>
                     <label class="block text-[11px] text-gray-400 mb-1">Rama (Branch)</label>
-                    <input id="db-gh-branch" type="text" placeholder="main" value="${dbConfig.githubBranch || 'main'}"
+                    <input id="db-gh-branch" type="text" placeholder="master" value="${dbConfig.githubBranch || 'master'}"
                       class="w-full px-3 py-2 rounded-xl bg-obsidian-900 border border-obsidian-600 text-xs text-white" />
                   </div>
                   <div>
@@ -3916,7 +3924,7 @@ create policy "Public read/write" on ${dbConfig.supabaseTable || "majestic_store
           resourcesPath: (document.getElementById("db-resources-path")?.value || "db.json").trim(),
           githubOwner: (document.getElementById("db-gh-owner")?.value || "mangelwar").trim(),
           githubRepo: (document.getElementById("db-gh-repo")?.value || "majesticstore").trim(),
-          githubBranch: (document.getElementById("db-gh-branch")?.value || "main").trim(),
+          githubBranch: (document.getElementById("db-gh-branch")?.value || "master").trim(),
           githubPath: (document.getElementById("db-gh-path")?.value || "db.json").trim(),
           firebaseUrl: document.getElementById("db-firebase-url").value.trim(),
           supabaseUrl: document.getElementById("db-supabase-url").value.trim(),
