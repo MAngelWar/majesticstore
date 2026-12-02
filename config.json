@@ -79,32 +79,6 @@
       "openInNewTab": false
     }
   ],
-  "users": [
-    {
-      "id": "usr-1",
-      "username": "admin",
-      "name": "Administrador Principal",
-      "role": "Admin",
-      "contact": "admin@majestictcg.com",
-      "status": "Activo"
-    },
-    {
-      "id": "usr-2",
-      "username": "carlos_duel",
-      "name": "Carlos Pérez",
-      "role": "Cliente VIP",
-      "contact": "@carlosp",
-      "status": "Activo"
-    },
-    {
-      "id": "usr-3",
-      "username": "elena_judge",
-      "name": "Elena Gómez",
-      "role": "Moderador",
-      "contact": "@elenajudge",
-      "status": "Activo"
-    }
-  ],
   "themes": [
     {
       "id": "obsidian-gold",
