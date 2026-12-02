@@ -302,7 +302,7 @@
       "id": "bnr-1796187008133",
       "active": true,
       "badge": "PROMO",
-      "theme": "gold",
+      "theme": "emerald",
       "title": "El Cartón Dulce",
       "subtitle": "Tienda de dulces y Articulos TCG",
       "ctaText": "WhatsApp",
@@ -476,5 +476,5 @@
   ],
   "activeThemeId": "obsidian-gold",
   "cupRate": 985,
-  "updatedAt": "2026-12-02T04:53:23.769Z"
+  "updatedAt": "2026-12-02T04:54:40.070Z"
 }
